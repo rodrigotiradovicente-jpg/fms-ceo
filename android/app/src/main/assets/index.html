@@ -2652,14 +2652,14 @@ function runLeagueJornada(s, L, d){
 }
 
 /* --- clasificación al Internacional (mismo sistema que el gestor original) --- */
-// votación de terceros (FMS Internacional con 7 ligas): votas, pero como en la Red Bull Internacional decide la fama
+// votación de terceros (FMS Internacional con 7 ligas): tu voto empuja, pero como en la Red Bull Internacional pesa más la fama
 function intlVoteCands(s){ const keys=natKeys(s); if(keys.length!==7 || !keys.every(k=>s.leagues[k].finished)) return null;
   const st=k=>s.leagues[k].finalStandings; const D=s.defendingChampion && fby(s.defendingChampion) ? s.defendingChampion : null; let ex=null, extra=null;
   if(D){ keys.forEach(k=>{ const i=st(k).indexOf(D); if(i>=0 && i<=2 && ex==null){ ex=k; } }); }
   const top2=keys.flatMap(k=>[st(k)[0],st(k)[1]]); const need = D ? 1 : 2;
   return {ids:keys.filter(k=>k!==ex).map(k=>st(k)[2]).filter(id=>id && id!==D && !top2.includes(id)), need}; }
 function intlVoteResolve(s, cands, need){ const I=s.intl; if(I.ivote && I.ivote.ids && I.ivote.ids.length) return I.ivote.ids.slice(0,need);
-  const chosen=shuffle(cands.slice()).sort((a,b)=>fby(b).fama-fby(a).fama).slice(0,need); I.ivote={ids:chosen, cands:cands.slice(), user:(state.ui.iVotes||[]).slice()}; return chosen; }
+  const chosen=voteRank(cands, state.ui.iVotes).slice(0,need); I.ivote={ids:chosen, cands:cands.slice(), user:(state.ui.iVotes||[]).slice()}; return chosen; }
 function intlNeedsVote(s){ return !!(s.intlEnabled && !s.intl.played && !(s.intl.ivote && s.intl.ivote.ids) && intlVoteCands(s)); }
 function showIntlVote(){ const s=cur(); const c=intlVoteCands(s); if(!c || !intlNeedsVote(s)) return; const v=state.ui.iVotes||(state.ui.iVotes=[]);
   const from=id=>{ const k=natKeys(s).find(k=>s.leagues[k].finalStandings[2]===id); return k?ldef(k).short:''; };
@@ -2711,6 +2711,9 @@ function intlQualifiers(s){
   const out=[...top2]; if(extra) out.push(extra); out.push(...wcs);
   return {ids:out, note:`Top 2 de cada liga. ${note} Comodines (mejores terceros): ${wcs.map(fname).join(', ')}.`, wildcards:wcs};
 }
+// votaciones (Red Bull Internacional y terceros del Internacional): manda la fama, pero tu voto empuja y el público puede dar alguna sorpresa
+var VOTE_PUSH=8, VOTE_NOISE=4;
+function voteRank(cands, votes){ const p={}; cands.forEach(id=>p[id]=fby(id).fama + ((votes||[]).includes(id)?VOTE_PUSH:0) + rnd(-VOTE_NOISE,VOTE_NOISE)); return cands.slice().sort((a,b)=>p[b]-p[a]); }
 // el hype es de todas las FMS: cada evento reparte la mitad de lo que gana entre las demás ligas activas
 function fmsHypeShare(s, key, gain){ const others=s.activeKeys.filter(k=>k!==key && s.leagues[k] && !s.leagues[k].finished); if(!others.length || !gain) return;
   const g=gain*0.5/others.length; others.forEach(k=>{ s.leagues[k].hype=clamp(s.leagues[k].hype+g, 0, 100); }); }
@@ -2897,6 +2900,13 @@ function advance(mode){
 }
 
 var WIN_LV_LOW=0.4, WIN_LV_HIGH=0.12;   // nivel por batalla de liga ganada (al cerrar la temporada)
+// evolución entre temporadas: cada freestyler tiene un nivel y una fama de referencia (nb, fb) a los que tiende. La referencia se mueve poco a poco
+// con lo que consigue, así que se puede crecer (o caer), pero con los años ya no acaban todos en 97 ni los no fichados olvidados
+var EVO_PULL=0.25, EVO_ADAPT=0.12, EVO_FAMA_DROP=10, EVO_COOL=0.2;
+function evoInit(f){ if(f.nb==null) f.nb=f.nivel; if(f.fb==null) f.fb=f.fama; }
+function evoReset(f){ delete f.nb; delete f.fb; }   // al editar a mano a un competidor, lo que pongas es su nueva referencia
+function evoLv(f, n){ return Math.round(clamp(n, Math.min(35, f.nb), 97)); }   // el mínimo es 35, salvo para los que ya son peores (Khan, DangerAK…)
+function evoFama(f, d){ return Math.round(clamp(f.fama + (d>0 ? d*clamp((99-f.fama)/25, 0.2, 1) : d), 5, 99)); }   // cuanto más famoso, más cuesta subir
 function endSeason(s){
   salaryRaise(s);
   try{ ascResolveEnd(s); }catch(e){ console.error(e); }
@@ -2917,17 +2927,20 @@ function endSeason(s){
   // evolución de freestylers
   const signed=new Set(s.activeKeys.flatMap(k=>s.leagues[k].competitors));
   state.freestylers.forEach(f=>{
-    f.nivel = Math.round(clamp(f.nivel + rnd(-3,4), 35, 97));
-    if(!signed.has(f.id)) f.fama = Math.round(clamp(f.fama - 1, 5, 99));
+    evoInit(f); const n0=f.nivel;
+    f.nivel = evoLv(f, n0 + rnd(-3,3) + (f.nb-n0)*EVO_PULL); f.nb = Math.round((f.nb + (n0-f.nb)*EVO_ADAPT)*100)/100;
+    if(!signed.has(f.id) && f.fama > f.fb-EVO_FAMA_DROP) f.fama = Math.round(clamp(f.fama - 1, 5, 99));
   });
   // batallas de liga ganadas: los de menos de 80 de nivel suben bastante más que los que ya están arriba
   { const wins={}; s.activeKeys.forEach(k=>{ (s.leagues[k].rounds||[]).flat().forEach(m=>{ if(m && m.b && !m.ep && m.result && m.result.winner) wins[m.result.winner]=(wins[m.result.winner]||0)+1; }); });
-    Object.entries(wins).forEach(([id,w])=>{ const f=fby(id); if(!f) return; const g=Math.round(w*(f.nivel<80 ? WIN_LV_LOW : WIN_LV_HIGH)); if(g) f.nivel=Math.round(clamp(f.nivel+g, 35, 97)); }); }
+    Object.entries(wins).forEach(([id,w])=>{ const f=fby(id); if(!f) return; const g=Math.round(w*(f.nivel<80 ? WIN_LV_LOW : WIN_LV_HIGH)); if(g) f.nivel=evoLv(f, f.nivel+g); }); }
   s.activeKeys.forEach(k=>{
     const st=s.leagues[k].finalStandings;
-    st.forEach((id,i)=>{ const f=fby(id); const delta = i===0?8:(i<3?4:(i>=st.length-2 && !isWS(k)?-3:1)); f.fama=Math.round(clamp(f.fama+delta,5,99)); });
+    st.forEach((id,i)=>{ const f=fby(id); const delta = i===0?8:(i<3?4:(i>=st.length-2 && !isWS(k)?-3:1)); f.fama=evoFama(f, delta); });
   });
-  if(s.intl.champion){ const f=fby(s.intl.champion); f.fama=Math.round(clamp(f.fama+12,5,99)); }
+  if(s.intl.champion){ const f=fby(s.intl.champion); f.fama=evoFama(f, 12); }
+  state.freestylers.forEach(f=>{ if(f.fama<=f.fb) return;   // la fama ganada se asienta en parte (sube la referencia) y el resto se enfría
+    const x=f.fama-f.fb; f.fb=Math.round((f.fb+x*EVO_ADAPT)*100)/100; f.fama=Math.round(clamp(f.fama-x*EVO_COOL, 5, 99)); });
   s.summary = {
     bonus, avgHype:Math.round(avgH), starsBefore:before, starsAfter:state.company.stars, starWhy,
     repDelta: state.company.reputation - s.repStart,
@@ -3710,7 +3723,7 @@ function devSaveStats(id){
   const n=parseInt(document.getElementById('dev_nivel').value,10), fa=parseInt(document.getElementById('dev_fama').value,10);
   if(isNaN(n)||isNaN(fa)){ toast('Pon números entre 1 y 99.'); return; }
   const hy=parseInt(document.getElementById('dev_hype').value,10); if(!isNaN(hy)) f.hype=clamp(hy,1,99);
-  f.nivel=clamp(n,1,99); f.fama=clamp(fa,1,99); f.legend=document.getElementById('dev_legend').checked; const se=document.getElementById('dev_style'); if(se) f.style=se.value;
+  f.nivel=clamp(n,1,99); f.fama=clamp(fa,1,99); evoReset(f); f.legend=document.getElementById('dev_legend').checked; const se=document.getElementById('dev_style'); if(se) f.style=se.value;
   toast(`${f.name}: nivel ${f.nivel}, fama ${f.fama}, hype ${Math.round(f.hype)}. Su salario pasa a ${money(salaryOf(f))} (los contratos ya firmados no cambian).`);
   render(); showFreestyler(id);
 }
@@ -4114,8 +4127,7 @@ function toggleRBVote(id){
 }
 function rbResolveVote(s, userVotes){
   const I=s.rb.inter; const cands=rbCandidates(s);
-  // siempre pasan los 3 con más fama, se vote lo que se vote
-  const chosen=shuffle(cands.slice()).sort((a,b)=>fby(b).fama-fby(a).fama).slice(0,3);
+  const chosen=voteRank(cands, userVotes).slice(0,3);
   I.candidates=cands; I.userVotes=userVotes.slice(); I.votedIn=chosen; I.voted=true;
   // clasificados: 10 campeones + podio anterior + 3 votados
   const reasons={};
@@ -8100,7 +8112,7 @@ function edSave(){ if(state.company && isPandemic()){ toast('En el modo Pandemia
     const all=customFS(); const g0=state.company?fby(d.id):null; const c=all.find(x=>(g0&&g0.cid&&x.cid===g0.cid)) || all.find(x=>x.name.toLowerCase()===oldName.toLowerCase());
     if(c){ c.name=name; c.photo=d.photo||null; c.style=d.style; saveCustomFS(all); } }
   if(state.company){ const g=fby(d.id); if(g){
-    g.nivel=clamp(d.nivel,1,99); g.fama=clamp(d.fama,1,99); g.hype=clamp(d.hype,1,99); g.style=d.style;
+    g.nivel=clamp(d.nivel,1,99); g.fama=clamp(d.fama,1,99); evoReset(g); g.hype=clamp(d.hype,1,99); g.style=d.style;
     if(g.custom){ g.name=name; g.photo=d.photo||null; } save(); } }
   state.ui.edFS=null; toast(`${name} actualizado.`); render(); openEditor();
 }
