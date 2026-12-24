@@ -8,6 +8,9 @@
 - Filtros por estilo y precio en Freestylers, y dinero en millones.
 
 **Cambios**
+- **Reputación** (Empresario): cada estrella exige un mínimo al cerrar la temporada (40, 220, 500, 950 y 1600). Si no llegas, te quedas igual; nunca se pierde lo ganado.
+- **Economía** (Empresario, desde la primera estrella): cada jornada cuesta más cuantas más estrellas y ligas tienes, y el hype de cada liga sube o baja según su cartel.
+- **Caras vistas**: el público se cansa si más de 4 competidores repiten por tercera temporada seguida o más en la misma liga. Se avisa al fichar.
 - Los niveles y la fama ya no se disparan ni se hunden en partidas largas.
 - Las votaciones de Red Bull y del Internacional cuentan de verdad.
 - El juego abre directamente en el menú.

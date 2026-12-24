@@ -1482,6 +1482,8 @@ html.cel-open, html.cel-open body{overflow:hidden !important; overscroll-behavio
 .fwc-sc{font-family:var(--font-display); font-size:22px;} .fwc-duels{display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; color:var(--gray-light,#cfcfd6);} .fwc-duels span{border:1px solid var(--line); border-radius:999px; padding:1px 8px;}
 .fwc-champ{text-align:center; padding:14px 12px; border-radius:14px; border:1px solid rgba(239,203,94,.6); background:linear-gradient(180deg, rgba(239,203,94,.14), transparent 80%), var(--card); margin-bottom:10px;}
 .fwc-champ .c{font-family:var(--font-display); font-size:32px; line-height:1.1;} .fwc-faces{display:flex; justify-content:center; gap:18px; margin-top:10px; flex-wrap:wrap;} .fwc-faces div{font-size:13.5px; font-weight:700; cursor:pointer;} .fwc-faces .mini-avatar{display:flex; margin:0 auto 5px;}
+/* === Reputación y hype esperado === */
+.k-need{font-size:.55em; color:var(--gray);} .hype.rep-bar{margin:6px 0 2px; width:100%; max-width:none;} .hype.rep-bar i{background:#EFCB5E;}
 /* === Historial: temporada === */
 .hs-tabs{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 10px;}
 .hs-tab{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:20px; border:1px solid var(--line); background:var(--card); color:inherit; font-family:var(--font-cond); font-weight:700; cursor:pointer;}
@@ -1858,7 +1860,7 @@ const MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
 const DOW = ['L','M','X','J','V','S','D'];
 
 // Reglas de la empresa
-const STAR_THRESHOLDS = [0, 70, 220, 450, 780, 1200];   // reputación necesaria para 0..5 estrellas
+const STAR_THRESHOLDS = [0, 40, 220, 500, 950, 1600];   // reputación necesaria para 0..5 estrellas
 const START_MONEY = 250000;
 // Pandemia (modo difícil): patrocinadores ×1,2 (antes ×1,5), producción +10%, y las estrellas hay que ganárselas (calibrado con bots: ~1 de cada 3 partidas llega a 5★)
 var PAND_SPON=1.2, PAND_PROD=1.1, PAND_HYPE=70, PAND_TOL=0.4, PAND_BIGLOSS=0.75;   // TOL: pérdidas toleradas (sobre lo gastado) para subir; BIGLOSS: pérdidas con las que bajas
@@ -2517,7 +2519,7 @@ function startSeason(){
     L.rounds= isWSF(k) ? wsBuildRounds(L) : buildRoundRobin(shuffle(L.competitors));
     let h = 30 + avgFama(L.competitors)*0.35 + stars*3;
     if(L.prevHype!=null) h += (L.prevHype-50)*0.2;
-    const sv=styleVariety(L.competitors); h += sv.bonus; L.styleVar=sv;
+    const sv=styleVariety(L.competitors); h += sv.bonus; L.styleVar=sv; h -= vetPen(vetList(s,k,L.competitors).length);
     if(isWS(k)){ const nc={}; L.competitors.forEach(id=>{ const c=fby(id).country; nc[c]=(nc[c]||0)+1; }); const rep4=Object.entries(nc).filter(([c,v])=>v>=4).map(([c])=>c);
       if(rep4.length){ L.competitors.forEach(id=>{ const f=fby(id); f.hype=Math.round(clamp((f.hype||50)*0.9,1,99)*10)/10; });
         addLog(s, 0, `${WS.name}: la comunidad se queja de que el cartel tiene demasiados de ${rep4.join(' y ')}. La plantilla pierde un 10% de hype.`, 'bad'); } }
@@ -2579,6 +2581,20 @@ function simulateBattle(m, bonus){
   return {upset: (Lo.nivel-W.nivel)>=10, tiebreak, W, Lo};
 }
 
+/* ---- dificultad a largo plazo: solo en Empresario y desde la 1ª estrella (la primera temporada no cambia) ----
+   - la producción se encarece con las estrellas y con cada liga activa
+   - el hype de una liga tiende a lo que vale su cartel: fama y hype de la plantilla, menos lo que exige el público y las caras repetidas */
+var ECO={prod:[0,1000,3000,6000,9500,13500], lg:800, t0:18, fa:0.5, hy:0.4, st:2.5, k:0.3, vetFree:4, vet:4, vetMax:22, min:10};
+function ecoOn(){ return gameMode()==='empresario' && (state.company.stars||0)>=1; }
+function prodBase(s){ const st=state.company.stars||0, n=Math.max(1,s.activeKeys.length); return 7600 + 1000*st + 500*(n-1) + (ecoOn() ? ECO.prod[st] + ECO.lg*(n-1) : 0); }
+// caras vistas: los que llevan 3 temporadas seguidas o más en la misma liga (contando esta)
+function vetList(s, key, ids){ if(isWS(key)) return []; const i=state.seasons.indexOf(s);
+  return ids.filter(id=>{ let n=0; for(let j=i-1; j>=0 && n<2; j--){ const o=state.seasons[j], L=(o.leagues||{})[key]; if(!L || !(o.activeKeys||[]).includes(key) || !(L.competitors||[]).includes(id)) break; n++; } return n>=2; }); }
+function vetPen(n){ return ecoOn() ? Math.min(ECO.vetMax, Math.max(0, n-ECO.vetFree)*ECO.vet) : 0; }
+function hypeTarget(s, key, ids){ ids=ids.filter(id=>fby(id)); if(!ids.length) return 0; const hy=ids.reduce((a,id)=>a+(fby(id).hype||50),0)/ids.length;
+  return clamp(ECO.t0 + ECO.fa*avgFama(ids) + ECO.hy*hy - ECO.st*(state.company.stars||0) - vetPen(vetList(s,key,ids).length), 20, 100); }
+function ecoBoxHtml(s, key){ if(!ecoOn()) return ''; const L=s.leagues[key]; if(L.competitors.length<4) return ''; const T=Math.round(hypeTarget(s,key,L.competitors)), v=vetList(s,key,L.competitors), pen=vetPen(v.length);
+  return `<div class="sv-box ${pen>=9||T<50?'bad':(T>=72?'good':'')}"><div><b>Hype que aguanta este cartel: ~${T}</b> · Sale de la fama y el hype de la plantilla. Con más estrellas, el público exige más.</div>${v.length?`<div style="margin-top:4px">👀 <b>Caras vistas:</b> ${v.length} repite${v.length===1?'':'n'} por 3ª temporada seguida o más (${v.map(fnameH).join(', ')}). ${pen?`⚠️ El público se cansa: −${pen} de hype.`:`Hasta ${ECO.vetFree} no pasa nada.`}</div>`:''}</div>`; }
 function runLeagueJornada(s, L, d){
   econMode();
   venueEnsure(L, L.played);
@@ -2643,18 +2659,19 @@ function runLeagueJornada(s, L, d){
   if(mvp && djVal(L.key,'mvphype')) addHype(mvp.id, djVal(L.key,'mvphype'));
   { const hv=fxVal(L.key,'hype'); if(hv) L.competitors.forEach(id=>addHype(id,hv)); }
   const spon = Math.round(sponsorIncome(L.key)*JF);
-  const cost = Math.round((7600 + 1000*stars + 500*(s.activeKeys.length-1)) * (1-fxVal(L.key,'prod')) * (isPandemic()?0.6*PAND_PROD:1) * (JF>1?1.6:1));   // producción: más cara cuanto más grande es la empresa
+  const cost = Math.round(prodBase(s) * (1-fxVal(L.key,'prod')) * (isPandemic()?0.6*PAND_PROD:1) * (JF>1?1.6:1));   // producción: más cara cuanto más grande es la empresa
   state.company.money += income + viewsIncome + spon - cost;
   s.fin.sponsors=(s.fin.sponsors||0)+spon;
   s.fin.income += income + viewsIncome + spon; s.fin.views=(s.fin.views||0)+viewsIncome; s.fin.production += cost; L.income += income + viewsIncome;
   const rep = Math.round((L.hype/8 + replicas + upsets + fxVal(L.key,'rep'))*JF);
   state.company.reputation += rep;
-  const hypeGain = 5 + replicas*1.5 + upsets*2;
-  L.hype = clamp(L.hype + hypeGain, 0, 100);
-  fmsHypeShare(s, L.key, hypeGain);
+  let hypeGain = 5 + replicas*1.5 + upsets*2;   // réplicas y sorpresas siempre animan
+  if(ecoOn()) hypeGain = (hypeTarget(s, L.key, L.competitors)-L.hype)*ECO.k + (hypeGain-10)*0.5;
+  L.hype = clamp(L.hype + hypeGain, ecoOn()?ECO.min:0, 100);
+  if(!ecoOn()) fmsHypeShare(s, L.key, hypeGain);
   scheduleStream(s, L.key, L.played, d);
   L.played++; L.lastEventDay=d; s.lastFmsDay=d;
-  addLog(s, d, `<b>${def.name} · J${jn}</b>: ${highlight||round.filter(m=>m&&m.b).length+' batallas sin sorpresas'}. MVP ${mvp?fname(mvp.id):'—'}. Taquilla ${isPandemic()?'0 (pandemia)':moneyK(income)+(prime?'':' (entre semana)')}, ${fmtViews(views)} visitas (${moneyK(viewsIncome)})${spon?`, patrocinios ${moneyK(spon)}`:''}, +${rep} rep.`, 'good');
+  addLog(s, d, `<b>${def.name} · J${jn}</b>: ${highlight||round.filter(m=>m&&m.b).length+' batallas sin sorpresas'}. MVP ${mvp?fname(mvp.id):'—'}. Taquilla ${isPandemic()?'0 (pandemia)':moneyK(income)+(prime?'':' (entre semana)')}, ${fmtViews(views)} visitas (${moneyK(viewsIncome)})${spon?`, patrocinios ${moneyK(spon)}`:''}${ecoOn()?`, producción −${moneyK(cost)}, hype ${Math.round(L.hype)}`:''}, +${rep} rep.`, 'good');
   if(L.played>=nJ(L.key)){
     L.finished=true;
     L.finalStandings=computeStandings(L).map(r=>r.id);
@@ -2935,6 +2952,7 @@ function endSeason(s){
     if(net>=-PAND_TOL*spent && avgH>=PAND_HYPE) { state.company.stars=Math.min(5, before+1); starWhy='up'; }
     else if(net < -PAND_BIGLOSS*spent){ state.company.stars=Math.max(0, before-1); starWhy='bigloss'; }
     else { state.company.stars=before; starWhy = net<-PAND_TOL*spent ? 'loss' : 'hype'; } }
+  else if(gameMode()==='empresario' && before<5 && state.company.reputation<STAR_THRESHOLDS[before+1]){ state.company.stars=before; starWhy='rep'; }   // Empresario: cada estrella exige su reputación
   if(state.company.mode==='sandbox') state.company.stars=5;
   if(state.company.mode!=='sandbox' && (s.starsStart!=null ? s.starsStart : before)>=5){ s.sbxJust=!sandboxUnlocked(); unlockSandbox(); }   // temporada de 5 estrellas completada: el Sandbox se desbloquea ya, sin esperar a pasar de temporada
   if(state.company.stars>before){ const offers=sponsorOffers(state.company.stars, 3+state.company.stars); s.newSponsorOffers=offers.length; }
@@ -2956,7 +2974,7 @@ function endSeason(s){
   state.freestylers.forEach(f=>{ if(f.fama<=f.fb) return;   // la fama ganada se asienta en parte (sube la referencia) y el resto se enfría
     const x=f.fama-f.fb; f.fb=Math.round((f.fb+x*EVO_ADAPT)*100)/100; f.fama=Math.round(clamp(f.fama-x*EVO_COOL, 5, 99)); });
   s.summary = {
-    bonus, avgHype:Math.round(avgH), starsBefore:before, starsAfter:state.company.stars, starWhy,
+    bonus, avgHype:Math.round(avgH), starsBefore:before, starsAfter:state.company.stars, starWhy, repNow:Math.round(state.company.reputation), repNeed:STAR_THRESHOLDS[Math.min(5,before+1)],
     repDelta: state.company.reputation - s.repStart,
     income:s.fin.income, views:s.fin.views||0, sponsors:s.fin.sponsors||0, salaries:s.fin.salaries, production:s.fin.production,
     emptyMonths: 12 - monthsWithEvents(s).size
@@ -2978,6 +2996,7 @@ function showTutorial(t){
     : t==='s2' ? `<div class="tut-icon">⭐</div><h3>¡Has ganado tu primera estrella!</h3>
       <p>Empieza la temporada 2. Con cada estrella tu empresa crece: ahora puedes tener <b>${maxLeagues(c.stars)} FMS activas</b> a la vez y cada liga admite <b>3 patrocinadores</b>.</p>
       <p>Abre la nueva liga desde <b>Ligas</b>, ficha a su plantilla y colócala en el calendario.</p>
+      ${gameMode()==='empresario'?`<p>A partir de ahora el juego aprieta: cada estrella exige más <b>reputación</b>, la <b>producción</b> cuesta más cuanto más creces y el <b>hype</b> de cada liga depende de su cartel.</p>`:''}
       <p class="tut-warn">⚠️ Ojo: si repites las mismas batallas temporada tras temporada, la gente se cansa y esas batallas tendrán cada vez menos visitas. Renueva los carteles.</p>`
     : `<div class="tut-icon">🌎</div><h3>¡Has desbloqueado la FMS Internacional!</h3>
       <p>Con ${c.stars} estrellas puedes tener <b>4 FMS activas</b>, y con 4 ligas se abre la <b>FMS Internacional</b>: los mejores de cada liga se clasifican y se juega en eliminatorias en la sede que elijas.</p>
@@ -3013,7 +3032,7 @@ function foreignLocked(){ return isPandemic() || (gameMode()==='empresario' && (
 function isForeignTo(key, f){ const d=ldef(key); return !!(f && !isWS(key) && d && d.countries && !d.countries.includes(fHome(f))); }
 const GAME_MODES=[
   {k:'sandbox', name:'Sandbox', img:'mode_sandbox', txt:'Empiezas en el modo infinito: todo desbloqueado, 5 estrellas y dinero infinito. Para montar las FMS que quieras sin preocuparte de nada.'},
-  {k:'empresario', name:'Empresario', img:'mode_empresario', txt:'La partida normal: empiezas sin estrellas, con poco dinero y una sola liga, y vas haciendo crecer la empresa temporada a temporada. Si cierras una temporada en negativo, bancarrota.'},
+  {k:'empresario', name:'Empresario', img:'mode_empresario', txt:'La partida normal: empiezas sin estrellas, con poco dinero y una sola liga, y vas haciendo crecer la empresa temporada a temporada. Cada estrella exige más reputación, y cuanto más creces, más cuesta cada jornada. Si cierras una temporada en negativo, bancarrota.'},
   {k:'pandemia', name:'Pandemia', img:'mode_pandemia', txt:'El modo difícil. No hay público: ni taquilla ni Torneo de Plazas, solo ganas con visitas y patrocinadores, y no se puede fichar fuera del país. Las estrellas no son automáticas: si cierras con muchas pérdidas no subes, y con pérdidas enormes bajas. A cambio, +10% de visitas y desde la primera temporada puedes firmar con Playz. Si cierras una temporada en negativo, bancarrota.'}];
 function newGame(){
   clearUiDrafts();
@@ -3258,8 +3277,9 @@ function renderCompanyHero(){
     </div>
     <div class="kpis">
       <div class="kpi"><div class="k-l">Caja</div><div class="k-v ${c.money<0?'neg':''}">${isSandbox()?'∞':money(c.money)}</div></div>
-      <div class="kpi"><div class="k-l">Reputación</div><div class="k-v">${Math.round(c.reputation)}</div>
-        <div class="k-l" style="margin-top:4px;">${c.stars<5? (isPandemic()?`Para subir a ${c.stars+1}★: no cerrar con grandes pérdidas y hype medio ≥ ${PAND_HYPE}`:`Al cerrar la temporada: ${c.stars+1}★ y hasta ${maxLeagues(c.stars+1)} ligas`) : 'Máximo de estrellas'}</div></div>
+      <div class="kpi"><div class="k-l">Reputación</div><div class="k-v">${Math.round(c.reputation)}${c.stars<5 && gameMode()==='empresario'?`<small class="k-need"> / ${next}</small>`:''}</div>
+        ${c.stars<5 && gameMode()==='empresario'?`<div class="hype rep-bar"><i style="width:${pct}%"></i></div>`:''}
+        <div class="k-l" style="margin-top:4px;">${c.stars<5 && gameMode()==='empresario' && c.reputation<next ? `Te faltan ${Math.ceil(next-c.reputation)} para subir a ${c.stars+1}★ al cerrar la temporada` : c.stars<5? (isPandemic()?`Para subir a ${c.stars+1}★: no cerrar con grandes pérdidas y hype medio ≥ ${PAND_HYPE}`:`Al cerrar la temporada: ${c.stars+1}★ y hasta ${maxLeagues(c.stars+1)} ligas`) : 'Máximo de estrellas'}</div></div>
       <div class="kpi"><div class="k-l">Ingresos temporada</div><div class="k-v">${moneyK(s.fin.income)}</div></div>
       <div class="kpi"><div class="k-l">Gastos temporada</div><div class="k-v">${moneyK(s.fin.salaries+s.fin.production)}</div></div>
     </div>
@@ -3291,6 +3311,7 @@ function renderPreseason(s){
         ${isPandemic()?'':`<button class="ltoggle ${s.intlEnabled?'on':''} ${natKeys(s).length<4||natKeys(s).length>8?'locked':''}" onclick="toggleIntl()" aria-pressed="${s.intlEnabled}">${leagueDot(INTL.key)}<span>${INTL.name}<small>${natKeys(s).length<4?'Requiere 4 ligas':(s.intlEnabled?'Activo · 16 plazas':'Inactivo')}</small></span></button>
         <button class="ltoggle ${s.activeKeys.includes(WS.key)?'on':''} ${(state.company.stars||0)<5?'locked':''}" onclick="toggleLeague('${WS.key}')" aria-pressed="${s.activeKeys.includes(WS.key)}">${leagueDot(WS.key)}<span>${WS.name}<small>${(state.company.stars||0)<5?'Requiere 5 estrellas':(s.activeKeys.includes(WS.key)?'Activa · no ocupa cupo':'Inactiva · no ocupa cupo')}</small></span></button>`}
       </div>
+      ${ecoOn()?`<p class="step-note" style="margin-top:8px">🎬 Producción: <b>${money(prodBase(s))}</b> por jornada de cada liga, con ${state.company.stars}★ y ${s.activeKeys.length} liga${s.activeKeys.length===1?'':'s'}. Cada liga más la encarece en todas: abre otra solo si puedes pagar un buen cartel.</p>`:''}
       ${s.intlEnabled? sedePicker() : ''}
     </div>
     <div class="step ok">
@@ -3391,7 +3412,7 @@ function showSummary(skipEnd){
   openModal(`<h3>Temporada ${s.year}</h3>
     <div class="sum-grid"><div class="sum-left">
     <div style="margin-bottom:10px;">${starsHtml(m.starsAfter)} ${m.starsAfter>m.starsBefore?'<span class="pos-v"> ¡Subes de estrella!</span>':(m.starsAfter<m.starsBefore?'<span class="neg-v"> Bajas una estrella</span>':'')}</div>
-    ${m.starWhy && m.starWhy!=='up' ? `<div class="banner" style="margin:0 0 10px; display:block">${m.starWhy==='bigloss'?`📉 Grandes pérdidas esta temporada: <b>pierdes una estrella</b>.`:m.starWhy==='loss'?`😷 Pandemia: cerraste con demasiadas pérdidas, así que <b>no subes de estrella</b>.`:`😷 Pandemia: la media de hype de tus ligas (${m.avgHype}) no llega a ${PAND_HYPE}, así que <b>no subes de estrella</b>.`}</div>`:''}
+    ${m.starWhy && m.starWhy!=='up' ? `<div class="banner" style="margin:0 0 10px; display:block">${m.starWhy==='rep'?`⭐ Para subir a ${m.starsBefore+1}★ necesitabas ${m.repNeed} de reputación y tienes ${m.repNow}: <b>te quedas en ${m.starsBefore}★</b>. Lo ganado se conserva para la próxima temporada.`:m.starWhy==='bigloss'?`📉 Grandes pérdidas esta temporada: <b>pierdes una estrella</b>.`:m.starWhy==='loss'?`😷 Pandemia: cerraste con demasiadas pérdidas, así que <b>no subes de estrella</b>.`:`😷 Pandemia: la media de hype de tus ligas (${m.avgHype}) no llega a ${PAND_HYPE}, así que <b>no subes de estrella</b>.`}</div>`:''}
     <div class="sum-sec">Campeones</div>${champRows(s)}
     <div class="sum-sec">Balance</div>
     <div class="sum-row"><span>Ingresos (taquilla + visitas)</span><b class="pos-v">${money(m.income)}</b></div>
@@ -3498,6 +3519,7 @@ function renderLeague(key){
   h+=renderSponsorSlots(key);
   if(s.phase==='pre') return h+renderSpeakerBox(s,key)+renderDJBox(s,key)+renderJudgeBox(s,key)+renderPoBox(s,key)+renderSigning(s,key)+renderVenueBox(s,key);
   h+=hypeBar(L.hype);
+  if(ecoOn() && !L.finished) h+=`<p class="step-note" style="margin:4px 0 10px">Con este cartel, el hype tiende a ~${Math.round(hypeTarget(s,key,L.competitors))}. Las sorpresas y las réplicas lo suben; los parones largos lo bajan.</p>`;
   spkList(L).map(spkBy).filter(Boolean).forEach(sp=>{ const im=spkImg(sp); h+=`<div class="spk-live">${im?`<img src="${im}" alt="">`:''}<span>🎙️ Host: <b>${esc(sp.name)}</b> · ${esc(spkTxt(sp,key))}</span></div>`; });
   { const dj=L.dj&&djBy(L.dj); if(dj){ const im=djImg(dj); h+=`<div class="spk-live">${im?`<img src="${im}" alt="">`:''}<span>🎧 DJ: <b>${esc(dj.name)}</b> · ${esc(djTxt(dj,key))}</span></div>`; } }
   { const jl=jdList(s,key).map(jdBy).filter(Boolean); if(jl.length) h+=`<div class="spk-live jd-live"><span>⚖️ Jurado: ${jl.map(j=>{ const im=jdImg(j); return `<span class="jd-chip">${im?`<img src="${im}" alt="">`:''}${esc(j.name)}</span>`; }).join('')}</span></div>`; }
@@ -3561,6 +3583,7 @@ function renderSigning(s,key){
         ${foreignLocked()?`<label class="step-note allc-off" title="${isPandemic()?'En Pandemia no se puede fichar fuera del país de la liga':'Se desbloquea con la primera estrella'}" onclick="toast('${isPandemic()?'En Pandemia no se puede viajar: solo puedes fichar a competidores del país de la liga.':'Los fichajes de otros países se desbloquean con la primera estrella de la empresa. Las exhibiciones con extranjeros sí se pueden hacer.'}')"><span class="allc-x">✕</span> Todos los países</label>`:`<label class="step-note" style="display:flex;gap:6px;align-items:center;"><input type="checkbox" ${allC?'checked':''} onchange="state.ui['sall_${key}']=this.checked; render()"> Todos los países</label>`}
       </div>
     </div>
+    ${ecoBoxHtml(s,key)}
     ${(()=>{ if(!L.competitors.length) return ''; const sv=styleVariety(L.competitors);
       const chips=Object.entries(sv.counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${styleTag({style:k,name:k})}<b class="sv-n ${v>=4?'bad':''}">×${v}</b>`).join(' ');
       const ncw={}; if(isWS(key)) L.competitors.forEach(id=>{ const c=fby(id).country; ncw[c]=(ncw[c]||0)+1; }); const natRep=Object.entries(ncw).filter(([c,v])=>v>=4).map(([c])=>c);
