@@ -1482,6 +1482,14 @@ html.cel-open, html.cel-open body{overflow:hidden !important; overscroll-behavio
 .fwc-sc{font-family:var(--font-display); font-size:22px;} .fwc-duels{display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; color:var(--gray-light,#cfcfd6);} .fwc-duels span{border:1px solid var(--line); border-radius:999px; padding:1px 8px;}
 .fwc-champ{text-align:center; padding:14px 12px; border-radius:14px; border:1px solid rgba(239,203,94,.6); background:linear-gradient(180deg, rgba(239,203,94,.14), transparent 80%), var(--card); margin-bottom:10px;}
 .fwc-champ .c{font-family:var(--font-display); font-size:32px; line-height:1.1;} .fwc-faces{display:flex; justify-content:center; gap:18px; margin-top:10px; flex-wrap:wrap;} .fwc-faces div{font-size:13.5px; font-weight:700; cursor:pointer;} .fwc-faces .mini-avatar{display:flex; margin:0 auto 5px;}
+/* === Palmarés real y grandes competiciones === */
+.pal-pos.yr{width:auto; min-width:58px; font-size:17px; text-align:left;} .pal-row.mine{border-color:rgba(239,203,94,.6);} .pal-mine{color:#EFCB5E; font-weight:700;} .pal-who b.off{cursor:default; opacity:.85;} .pal-who .off b{opacity:.6;}
+.mini-avatar.ghost{background:#3a3a44; color:#cfcfd6;}
+.fwc-box .standings th:first-child,.fwc-box .standings td.pos{width:36px;} .bg-h{margin:12px 0 6px;} .bg-p{display:inline-flex; align-items:center; gap:3px; cursor:pointer;} .bg-duel .l,.bg-duel .r{display:flex; flex-direction:column; gap:4px; align-items:flex-start; min-width:0;} .bg-duel .r{align-items:flex-end;} .bg-duel .fwc-sc small{font-size:15px;}
+.bg-duel.star{border-color:rgba(239,203,94,.7); margin-bottom:10px;} .bg-duel+.bg-duel{margin-top:0;}
+.wr-vs{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin-top:8px;} .wr-vs>b{font-family:var(--font-display); font-size:32px;} .wr-vs>div{display:flex; justify-content:center; flex-wrap:wrap; gap:12px; opacity:.6;} .wr-vs>div.w{opacity:1;} .wr-vs .bg-p{flex-direction:column; font-weight:700; font-size:14px;} .wr-vs .mini-avatar{margin:0 0 5px;}
+.wr-r{display:grid; grid-template-columns:118px 42px 1fr 42px; gap:8px; align-items:center; font-size:13.5px; margin:7px 0;} .wr-r i{display:block; height:9px; border-radius:6px; background:#4a4a55; overflow:hidden;} .wr-r em{display:block; height:100%; background:#EFCB5E;} .wr-r b{text-align:center; opacity:.6;} .wr-r b.w{opacity:1; color:#EFCB5E;}
+@media (max-width:640px){ .wr-r{grid-template-columns:84px 36px 1fr 36px; font-size:12px;} .wr-vs>b{font-size:24px;} .pal-pos.yr{min-width:50px; font-size:15px;} }
 /* === Reputación y hype esperado === */
 .k-need{font-size:.55em; color:var(--gray);} .hype.rep-bar{margin:6px 0 2px; width:100%; max-width:none;} .hype.rep-bar i{background:#EFCB5E;}
 /* === Historial: temporada === */
@@ -1910,7 +1918,7 @@ function genStats(){
 // Freestylers reales de FMS y de Red Bull Batalla (2016-2026). País = región con la que compiten (los de Red Bull EEUU van como EEUU).
 // Los de país 'Sudamérica'/'Centroamérica' compitieron en esas finales regionales sin país confirmado.
 const REAL_PRESET = {
-  "España": [["Jamal", 67, 66], ["Laíño", 40, 25], ["Chuty", 95, 94], ["Gazir", 94, 91], ["Arkano", 86, 89], ["Bnet", 91, 93], ["Zasko", 89, 87], ["Skone", 89, 89], ["Mnak", 84, 78], ["Sweet Pain", 88, 84], ["Blon", 86, 89], ["Dani VK", 81, 73], ["Hander", 76, 77], ["Sawi Elekipo", 74, 64], ["Force", 74, 89], ["Le33", 74, 62], ["Alek", 78, 77], ["Mounts", 77, 71], ["Tirpa", 81, 85], ["Michu", 67, 58], ["Fabiuki", 77, 75], ["Bta", 72, 77], ["Jesús LC", 72, 56], ["Kmbra", 77, 79], ["Nez", 80, 55], ["Barón", 73, 73], ["Mr. Ego", 80, 86], ["Invert", 74, 83], ["Khan", 32, 81], ["Sara Socas", 77, 88], ["Navas", 76, 86], ["Mowlihawk", 65, 84], ["Bélico", 75, 74], ["Nocre", 74, 71], ["BTP", 71, 62], ["Errecé", 76, 81], ["Adriana", 51, 53], ["Piromana", 55, 61], ["Segrelles", 78, 76], ["Owen", 68, 51], ["Spolker", 67, 61], ["Argente", 61, 55], ["Davisito", 70, 89], ["Mr Aaron", 67, 65], ["El Demonio En Bici", 66, 75], ["Ander2K", 73, 70], ["Sozat", 65, 65], ["Ibán", 74, 71], ["Zyko GDH", 68, 51], ["Piezas", 79, 86], ["Lgido", 76, 71], ["Dr. Filtros", 74, 72], ["Azeta", 50, 35], ["NQP", 78, 76], ["Babi", 77, 78], ["Mike Shinobi", 70, 77], ["MC Men", 78, 83], ["Peret", 66, 65], ["Soen", 70, 72], ["Krisan", 74, 78], ["Nacho SRK", 75, 79], ["Botta", 72, 77], ["Nacho Argentino", 71, 61], ["Ortega", 64, 60], ["Arcoiris", 58, 65], ["Kavron", 75, 67], ["Akar", 66, 61], ["Ortiz", 50, 35], ["Titus", 73, 75], ["Kensuke", 67, 77], ["Niki DMT", 69, 71], ["Kinkiwinky", 60, 62], ["Rubenico", 70, 70], ["Swit Eme", 76, 83], ["Driu", 42, 66], ["Walls", 84, 89], ["Pyro", 65, 62], ["NachoLCM", 60, 50], ["Triple R", 67, 73], ["Estrimo", 31, 66], ["Godlemon", 45, 35], ["Jaloner", 90, 88], ["Jorge Mauro", 62, 59], ["Bohemia", 64, 67], ["Santi", 74, 76], ["Rayban", 77, 81], ["Tanquecrack", 57, 71], ["NG", 62, 76], ["Perry", 61, 51], ["Kusho", 66, 58], ["Conde", 46, 46], ["Tyler", 56, 55], ["Compare Flow", 76, 84], ["Viti", 73, 72], ["El Jincho", 76, 91], ["Calles", 71, 71], ["Yak Lamelo", 70, 67], ["Hastro", 67, 64], ["Ruvix", 66, 65], ["Sugha", 67, 67], ["Was", 72, 67], ["ATR", 47, 32], ["Lmakina", 45, 70], ["Track Charles", 55, 67], ["Klenchos", 69, 74], ["Isma72", 74, 73], ["Carballeda", 72, 70], ["Ibai", 30, 96], ["Paco CBA", 76, 70], ["Emege", 68, 65], ["Pitu Dood", 73, 74], ["Luisaker", 63, 74], ["Jado PVG", 66, 68], ["Zatu", 56, 62], ["Noult", 59, 71], ["Champi", 64, 72], ["Guanyar", 45, 90], ["Layto", 73, 71], ["Vivi", 68, 58], ["Deskarte", 69, 58], ["AFE", 63, 50], ["Ampare", 62, 49], ["Beodo", 63, 51], ["Coletiyas", 62, 49]],
+  "España": [["Jamal", 67, 66], ["Laíño", 40, 25], ["Chuty", 95, 94], ["Gazir", 94, 91], ["Arkano", 86, 89], ["Bnet", 91, 93], ["Zasko", 89, 87], ["Skone", 89, 89], ["Mnak", 84, 78], ["Sweet Pain", 88, 84], ["Blon", 86, 89], ["Dani VK", 81, 73], ["Hander", 76, 77], ["Sawi Elekipo", 74, 64], ["Force", 74, 89], ["Le33", 74, 62], ["Alek", 78, 77], ["Mounts", 77, 71], ["Tirpa", 81, 85], ["Michu", 67, 58], ["Fabiuki", 77, 75], ["Bta", 72, 77], ["Jesús LC", 72, 56], ["Kmbra", 77, 79], ["Nez", 80, 55], ["Barón", 73, 73], ["Mr. Ego", 80, 86], ["Invert", 74, 83], ["Khan", 32, 81], ["Sara Socas", 77, 88], ["Navas", 76, 86], ["Mowlihawk", 65, 84], ["Bélico", 75, 74], ["Nocre", 74, 71], ["BTP", 71, 62], ["Errecé", 76, 81], ["Adriana", 51, 53], ["Piromana", 55, 61], ["Segrelles", 78, 76], ["Owen", 68, 51], ["Spolker", 67, 61], ["Argente", 61, 55], ["Davisito", 70, 89], ["Mr Aaron", 67, 65], ["El Demonio En Bici", 66, 75], ["Ander2K", 73, 70], ["Sozat", 65, 65], ["Ibán", 74, 71], ["Zyko GDH", 68, 51], ["Piezas", 79, 86], ["Lgido", 76, 71], ["Dr. Filtros", 74, 72], ["Azeta", 50, 35], ["NQP", 78, 76], ["Babi", 77, 78], ["Mike Shinobi", 70, 77], ["MC Men", 78, 83], ["Peret", 66, 65], ["Soen", 70, 72], ["Krisan", 74, 78], ["Nacho SRK", 75, 79], ["Botta", 72, 77], ["Nacho Argentino", 71, 61], ["Ortega", 64, 60], ["Arcoiris", 58, 65], ["Kavron", 75, 67], ["Akar", 66, 61], ["Ortiz", 50, 35], ["Titus", 73, 75], ["Kensuke", 67, 77], ["Niki DMT", 69, 71], ["Kinkiwinky", 60, 62], ["Rubenico", 70, 70], ["Swit Eme", 76, 83], ["Driu", 42, 66], ["Walls", 84, 89], ["Pyro", 65, 62], ["NachoLCM", 60, 50], ["Triple R", 67, 73], ["Estrimo", 31, 66], ["Godlemon", 45, 35], ["Jaloner", 90, 88], ["Bohemia", 64, 67], ["Santi", 74, 76], ["Rayban", 77, 81], ["Tanquecrack", 57, 71], ["NG", 62, 76], ["Perry", 61, 51], ["Kusho", 66, 58], ["Conde", 46, 46], ["Tyler", 56, 55], ["Compare Flow", 76, 84], ["Viti", 73, 72], ["El Jincho", 76, 91], ["Calles", 71, 71], ["Yak Lamelo", 70, 67], ["Hastro", 67, 64], ["Ruvix", 66, 65], ["Sugha", 67, 67], ["Was", 72, 67], ["ATR", 47, 32], ["Lmakina", 45, 70], ["Track Charles", 55, 67], ["Klenchos", 69, 74], ["Isma72", 74, 73], ["Carballeda", 72, 70], ["Ibai", 30, 96], ["Paco CBA", 76, 70], ["Emege", 68, 65], ["Pitu Dood", 73, 74], ["Luisaker", 63, 74], ["Jado PVG", 66, 68], ["Zatu", 56, 62], ["Noult", 59, 71], ["Champi", 64, 72], ["Guanyar", 45, 90], ["Layto", 73, 71], ["Vivi", 68, 58], ["Deskarte", 69, 58], ["AFE", 63, 50], ["Ampare", 62, 49], ["Beodo", 63, 51], ["Coletiyas", 62, 49]],
   "Argentina": [["Saith", 70, 67], ["Vid", 67, 62], ["Pelin", 67, 63], ["Mono Strong", 69, 70], ["Exe DK", 67, 62], ["Saga", 64, 74], ["Piba Cósmica", 62, 61], ["SHECKA", 61, 71], ["Staner", 63, 73], ["MIDEL", 70, 73], ["Rusty", 72, 69], ["Bette La Magia", 68, 53], ["Lanel", 67, 53], ["TOSK", 69, 60], ["L. EFRUM", 73, 57], ["Beto Blues", 71, 57], ["Tanger", 70, 50], ["Kevin Mil Problemas", 73, 75], ["Stuart", 88, 86], ["Larrix", 89, 84], ["Mecha", 91, 87], ["Wos", 89, 97], ["Papo", 88, 95], ["Dtoke", 82, 91], ["Dani Ribba", 78, 84], ["Kodigo", 85, 86], ["Trueno", 87, 99], ["Klan", 83, 81], ["G Sony", 80, 81], ["Replik", 84, 87], ["Jesse Pungaz", 75, 71], ["Nacho", 76, 75], ["Naista", 72, 78], ["Zaina", 75, 83], ["MP", 81, 79], ["Tata", 74, 81], ["Katra", 72, 62], ["Wolf", 72, 58], ["Mito", 70, 62], ["Dybbuk", 75, 71], ["DAC", 62, 56], ["Jaff", 67, 56], ["CTZ", 77, 78], ["MKS", 77, 82], ["Cacha", 77, 88], ["Sub", 77, 83], ["Nasir Catriel", 62, 55], ["Barto", 66, 61], ["Exe", 80, 77], ["HDR", 73, 80], ["Sophia", 71, 74], ["Abel", 79, 82], ["Cobe CLK", 63, 65], ["1Tobi", 72, 74], ["Dyse", 82, 76], ["GW", 65, 62], ["Ritter", 70, 71], ["Franchute", 77, 78], ["Rife", 77, 78], ["TiagoPZK", 83, 91], ["Lit Killah", 83, 95], ["Duki", 80, 99], ["Roma", 70, 77], ["Dozer", 71, 76], ["G5", 71, 67], ["Brasita", 60, 55], ["Parker", 70, 72], ["Alkoy", 75, 75], ["Snake", 68, 71], ["Acru", 92, 88], ["Frescolate", 76, 82], ["Dam", 79, 81], ["Paulo Londra", 72, 92], ["Ysy A", 87, 89], ["Issy", 78, 76], ["Auge", 76, 74], ["One Night", 73, 72], ["Khateon", 73, 71], ["Zent", 72, 67], ["La Prima", 74, 73], ["Ecko", 78, 77], ["Frijo", 75, 83], ["La Joaqui", 76, 86], ["Yun", 80, 81], ["Prome", 70, 73], ["Holanda", 67, 62], ["KNT", 62, 64], ["Piscu", 66, 69], ["Giro", 75, 86], ["Lucho SSJ", 74, 78], ["Underdann", 76, 77], ["Beelze", 73, 73], ["Afrito", 72, 71], ["Santiki", 76, 74], ["Javiuknow", 59, 50], ["Esteban La Fiebre", 73, 69], ["Uber Rastafari", 68, 83], ["Tego", 78, 72], ["Ramiro a la cabra", 71, 69], ["Shinovi Sambrailo", 70, 68], ["Nacco", 67, 70], ["Lautaro Romario", 72, 73], ["OHM", 63, 60], ["Thom", 68, 61], ["Eros", 66, 60], ["Sergio", 77, 78], ["Nahu Nauseas", 48, 73], ["Musher", 68, 80], ["C Humilde", 67, 65], ["Enma", 67, 63], ["Seniora no sabe que vine", 59, 53], ["Luis Farias", 65, 67], ["Alejo Santino", 66, 65], ["Intermitente 46", 75, 67]],
   "México": [["Teniente Dan", 67, 66], ["Artil", 70, 69], ["Maquiavélico", 73, 77], ["Mutante", 66, 71], ["Soni Montiel", 75, 71], ["Aczino", 95, 98], ["Jony Beltrán", 89, 91], ["Azuky", 86, 94], ["Rapder", 84, 83], ["Lobo Estepario", 85, 82], ["Yoiker", 76, 74], ["RC", 83, 82], ["Dante", 72, 64], ["Skiper", 86, 80], ["Ari Carrillo", 71, 60], ["Zticma", 75, 77], ["Dominic", 72, 68], ["Garza", 71, 72], ["Jack Andrenalina", 72, 82], ["Nota Roja", 70, 48], ["Soto", 60, 48], ["Xavlac", 65, 48], ["Damián", 69, 46], ["Lobo López", 68, 87], ["Xhavez", 71, 72], ["Fat Tony", 66, 65], ["Potencia", 73, 70], ["DangerAK", 21, 68], ["Saturno", 64, 56], ["Dalia", 72, 78], ["Sandra", 64, 71], ["Hadrian", 74, 81], ["Vens", 64, 59], ["B One", 72, 62], ["Gino", 67, 65], ["Tess La", 47, 81], ["Garces", 72, 71], ["Eric El Niño", 72, 77], ["Foker", 70, 69], ["Drixer", 75, 74], ["Sangre Azul", 63, 64], ["Valex", 61, 69], ["Gonzo", 75, 77], ["Omana", 75, 72], ["Locura", 70, 78], ["Dani Flow", 70, 86], ["Terry", 73, 59], ["Cabrera", 70, 58], ["Kira", 69, 58], ["Milo", 68, 55], ["Jocra", 69, 56], ["SGU", 69, 55], ["Once", 67, 52]],
   "Chile": [["Nasho", 68, 71], ["Erreka", 68, 63], ["El Menor", 94, 92], ["Teorema", 91, 93], ["Acertijo", 84, 80], ["Nitro", 87, 87], ["Kaiser", 84, 89], ["Tom Crowley", 79, 76], ["Stigma", 77, 81], ["Ricto", 88, 84], ["Joqerr", 76, 74], ["Drose", 83, 86], ["Pepe Grillo", 74, 76], ["Jokker", 74, 62], ["Metalingüística", 83, 85], ["Racso", 73, 58], ["Esezeta", 72, 78], ["Rodamiento", 78, 76], ["Anubis", 79, 72], ["Basek", 72, 66], ["Satim", 61, 65], ["Blade", 71, 65], ["99", 70, 64], ["Bigtamina", 72, 67], ["Adesong", 78, 64], ["Elemece", 70, 64], ["Eskai", 60, 54], ["ChysteMC", 80, 84], ["BTI", 62, 69], ["Destello", 70, 67], ["Fusok", 72, 66], ["Scub", 70, 72], ["Drefquila", 74, 81], ["Mcmadetuhermana", 77, 79], ["JNO", 73, 74], ["Animus", 68, 67], ["Plets", 74, 75], ["Bellota", 68, 71], ["KMC", 64, 70], ["Nobody", 76, 68], ["Zample", 68, 65], ["Berrun", 68, 63], ["Barto​", 72, 74], ["Jeff Turner", 60, 70], ["Cristofebril", 70, 75], ["Nazion", 72, 68], ["Nait", 68, 67], ["Clap Psycho", 70, 73], ["Elemental", 57, 76], ["Mzeta", 60, 59], ["Panchok", 68, 69], ["Draker", 69, 56], ["Nano", 68, 54], ["Jotaka", 70, 56], ["Vuscooh", 68, 54], ["Afax", 67, 53], ["Rony RSK", 69, 56], ["Nexus", 68, 54], ["Nizer", 63, 48], ["Temple", 62, 47], ["Anzia", 62, 47]],
@@ -1919,17 +1927,17 @@ const REAL_PRESET = {
   "Venezuela": [["Kechu", 71, 68], ["Kore", 68, 65], ["Chang", 86, 83], ["Letra", 82, 80], ["Black Code", 83, 78], ["Lit Ignis", 69, 46], ["Lancer Lirical", 79, 76], ["MCKlopedia", 80, 86], ["Gavyria", 64, 75], ["Oner", 70, 66], ["Akapellah", 83, 87], ["AdonysX", 79, 62], ["Freites", 77, 58], ["White Caracas", 75, 56], ["Bobby", 68, 44], ["Imigrante", 68, 44], ["Lou T", 68, 44], ["Cristonita", 52, 53], ["DAFP", 68, 48]],
   "Ecuador": [["Mac Tempo", 80, 66], ["Abel EC", 76, 56], ["Alfredozki", 75, 56], ["Switch", 74, 58], ["Melo", 72, 50], ["Eppico", 71, 48], ["Big Mind", 69, 44], ["Punch", 69, 44], ["Andy Novem", 68, 42], ["Adulterio", 68, 42], ["Amir", 67, 42], ["Acxel Rapster", 66, 40], ["Santo Skill", 66, 40], ["Track Garden", 30, 20], ["Minotauro", 60, 53], ["Nost", 60, 57], ["Darío", 71, 53], ["MCIX", 67, 46]],
   "Uruguay": [["Franco", 66, 62], ["Spektro", 79, 71], ["Wordplay", 72, 50], ["Naicen", 69, 44], ["Alexunder", 68, 42], ["SOK", 67, 42], ["Vostok", 67, 42], ["Punisher", 67, 40], ["Rasta", 72, 69], ["Ualde", 66, 41], ["SFJ", 66, 43], ["Varela", 66, 45], ["Hammer", 74, 71], ["Morfeo", 66, 41], ["Cronin", 66, 40], ["Harry", 61, 51]],
-  "Paraguay": [["Drazer", 72, 50], ["Mister H", 68, 44], ["Darch", 71, 52], ["Argon", 67, 45]],
-  "Bolivia": [["CrisPa", 67, 61], ["Minos", 72, 50], ["Armamente", 66, 64], ["Daser", 69, 50], ["Vinns", 67, 46], ["Chechu", 66, 44]],
-  "República Dominicana": [["Numenosis", 74, 65], ["Éxodo Lirical", 78, 76], ["KDT", 70, 48], ["Shield Master", 69, 46], ["Yenky One", 71, 54], ["R16", 70, 52], ["Reimy", 67, 47]],
-  "Costa Rica": [["SNK", 74, 70], ["RVS", 69, 46], ["P8", 68, 44], ["Blackhawk", 68, 44], ["Eros EQ", 67, 67], ["Kenyari", 67, 42], ["Cehzar", 67, 42], ["Bana", 68, 44], ["Nicosan", 68, 44]],
-  "Guatemala": [["Tesla", 68, 60], ["Ritmodelia", 74, 76], ["Ghetto", 78, 83], ["Eight", 68, 50], ["Juanaalk", 68, 52]],
-  "Panamá": [["Aldahir", 71, 65], ["UFO", 70, 48], ["Índico", 69, 66], ["Bway Woody", 67, 42], ["Zoom", 64, 60], ["Gabriel", 61, 58]],
-  "El Salvador": [["Zaki", 72, 56], ["Zeu", 68, 44], ["Reos", 68, 44], ["Verso One", 68, 44], ["Jafet", 68, 44], ["Odil", 67, 42]],
-  "Nicaragua": [["Pseudocódigo", 68, 44], ["Blaze", 67, 42], ["Joss", 66, 43]],
-  "Honduras": [["Terrorista", 68, 44], ["Androide", 68, 56], ["TNT", 69, 49], ["Norris", 67, 46], ["Wity", 67, 46], ["Pain", 66, 44]],
-  "Puerto Rico": [["Yartzi", 82, 72], ["Outlaw", 67, 42], ["Knnon", 66, 40], ["RS", 67, 47], ["Xela", 67, 48]],
-  "Cuba": [["Pirry", 67, 71], ["Reverse", 84, 74], ["Big Eme", 71, 55]],
+  "Paraguay": [["Drazer", 72, 50], ["Mister H", 68, 44], ["Darch", 71, 52], ["Argon", 67, 45], ["Febo", 71, 52], ["Cheeky", 69, 48], ["Elite", 68, 46], ["Big K", 67, 44], ["Deeflow", 65, 45], ["Risco", 64, 44]],
+  "Bolivia": [["CrisPa", 67, 61], ["Minos", 72, 50], ["Armamente", 66, 64], ["Daser", 69, 50], ["Vinns", 67, 46], ["Chechu", 66, 44], ["Neón", 68, 47], ["JRG", 67, 45], ["Flowpez", 67, 44], ["Shadow", 66, 44]],
+  "República Dominicana": [["Numenosis", 74, 65], ["Éxodo Lirical", 78, 76], ["KDT", 70, 48], ["Shield Master", 69, 46], ["Yenky One", 71, 54], ["R16", 70, 52], ["Reimy", 67, 47], ["Leamback", 71, 52], ["Chase", 70, 50], ["Metricoh Flowster", 69, 48]],
+  "Costa Rica": [["SNK", 74, 70], ["RVS", 69, 46], ["P8", 68, 44], ["Blackhawk", 68, 44], ["Eros EQ", 67, 67], ["Kenyari", 67, 42], ["Cehzar", 67, 42], ["Bana", 68, 44], ["Nicosan", 68, 44], ["Deko", 68, 46]],
+  "Guatemala": [["Tesla", 68, 60], ["Ritmodelia", 74, 76], ["Ghetto", 78, 83], ["Eight", 68, 50], ["Juanaalk", 68, 52], ["Elirick", 69, 50], ["Jin Blacke", 68, 48], ["DV", 67, 46], ["Drago Ro", 67, 45], ["MC Kevo", 66, 44]],
+  "Panamá": [["Aldahir", 73, 66], ["UFO", 70, 48], ["Índico", 69, 66], ["Bway Woody", 67, 42], ["Zoom", 64, 60], ["Gabriel", 72, 60], ["Zandert", 70, 51], ["O.D.", 68, 51], ["Big G", 67, 46], ["Goodboy", 66, 44]],
+  "El Salvador": [["Zaki", 72, 56], ["Zeu", 68, 44], ["Reos", 68, 44], ["Verso One", 68, 44], ["Jafet", 68, 44], ["Odil", 67, 42], ["QCA", 69, 47], ["Hadden", 68, 46], ["Drise", 67, 44], ["Cerebro", 66, 43]],
+  "Nicaragua": [["Pseudocódigo", 68, 44], ["Blaze", 67, 42], ["Joss", 66, 43], ["Yan Velmar", 70, 50], ["Hard", 69, 47], ["Carlitos MC", 67, 45], ["Deimons", 67, 44], ["Kaze", 67, 44], ["Leopardo", 66, 43], ["Lowje", 66, 42]],
+  "Honduras": [["Terrorista", 68, 44], ["Androide", 68, 56], ["TNT", 69, 49], ["Norris", 67, 46], ["Wity", 67, 46], ["Pain", 66, 44], ["Berzerker", 70, 51], ["Sádico", 67, 44], ["Junior", 66, 52], ["Giround", 66, 42]],
+  "Puerto Rico": [["Yartzi", 82, 72], ["Outlaw", 67, 42], ["Knnon", 66, 40], ["RS", 67, 47], ["Xela", 67, 48], ["Link One", 76, 70], ["Tek One", 71, 58], ["Tito Yang", 69, 54], ["Bandi2", 69, 52], ["Tyga", 67, 48]],
+  "Cuba": [["Pirry", 67, 71], ["Reverse", 84, 74], ["Big Eme", 71, 55], ["Tito MC", 71, 50], ["Yeriko", 70, 49], ["El Ciudadano", 69, 49], ["DRC", 68, 46], ["Jorge Mauro", 67, 59], ["Gonki", 67, 45], ["Mesa", 67, 44]],
   "EEUU": [["Klauss", 72, 58], ["Sourius", 71, 56], ["Dajamii Alien", 71, 57], ["Jordi", 70, 54], ["El Dilema", 68, 50], ["TWK", 67, 48], ["Samurai", 67, 48], ["Girek", 67, 48], ["Magimbri", 66, 46], ["ADV", 66, 46]]
 };
 function presetPhoto(name){ return name==='Force' ? STREAMERS.force.photo : null; }
@@ -1962,7 +1970,7 @@ function styleOf(f){ return (f && STYLES[f.style]) ? f.style : (f ? defaultStyle
 function styleTag(f){ const st=styleOf(f); return `<span class="style-tag st-${st.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}" title="${esc(STYLES[st].txt)}">${st}</span>`; }
 const FOREIGN_MULT = 1.25; // un extranjero cuesta un 25% más por viajes
 // país "de liga": casi siempre su nacionalidad. Pirry es cubano pero compite como español (en el resto de ligas, Caribe incluido, cobra viajes)
-const HOME_FIX={'Pirry':'España', 'Kevin Mil Problemas':'España'};
+const HOME_FIX={'Pirry':'España', 'Jorge Mauro':'España', 'Kevin Mil Problemas':'España'};
 function fHome(f){ return (f && HOME_FIX[f.name]) || (f && f.country); }
 function isForeign(f, key){ if(isWS(key)) return false; const d=ldef(key); return !!(d && d.countries && !d.countries.includes(fHome(f)) && !(d.noTravel||[]).includes(fHome(f))); }   // isForeign = cobra viaje
 const STAR_SALARY = 0.15;  // cada estrella de la empresa: los freestylers piden un 15% más
@@ -2124,7 +2132,7 @@ function load(n){
     { const ls=state.seasons[state.seasons.length-1]; if(ls){ Object.values(ls.leagues||{}).forEach(L=>{ if(L.judges) L.judges=L.judges.filter(n=>jdBy(n)); }); if(ls.intl && ls.intl.judges) ls.intl.judges=ls.intl.judges.filter(n=>jdBy(n)); } }   // jurados creados que ya se borraron
     state.seasons.forEach(fmtRepair);
     try{ pandClean(state.seasons[state.seasons.length-1]); }catch(e){ console.error(e); }
-    { const ls=state.seasons[state.seasons.length-1]; if(ls) rbSanitize(ls); if(ls) fwcEnsure(ls, ls.phase==='live'?ls.day+1:0); if(ls && ls.phase==='live' && !ls.under2){ try{ under2Generate(ls, ls.day+1); }catch(e){ console.error(e); } } }
+    { const ls=state.seasons[state.seasons.length-1]; if(ls) rbSanitize(ls); if(ls) fwcEnsure(ls, ls.phase==='live'?ls.day+1:0); if(ls && ls.phase==='live' && !ls.under2){ try{ under2Generate(ls, ls.day+1); }catch(e){ console.error(e); } } if(ls) try{ bigEnsure(ls, ls.phase==='live'?ls.day+1:0); }catch(e){ console.error(e); } }
     }catch(e){ console.error(e); }
     setTimeout(()=>{ try{ offerOfficialMerge(); }catch(e){ console.error(e); } }, 400);
     if(state.ui.lostOld){ const k=state.ui.lostOld; state.ui.lostOld=0; setTimeout(()=>toast(`No se pudieron recuperar ${k} temporada(s) antiguas del historial; la partida sigue intacta.`), 600); }
@@ -2537,7 +2545,7 @@ function startSeason(){
   s.phase='live'; s.day=0; state.ui.calMonth=null; s.formatLocked=s.format;   // el formato ya no puede cambiar en toda la temporada
   try{ teamRQSelect(s); }catch(e){ console.error(e); }
   rbDraw(s);
-  try{ under2Generate(s, 0); }catch(e){ console.error(e); }
+  try{ under2Generate(s, 0); bigEnsure(s, 0); }catch(e){ console.error(e); }
   try{ teamRQFixDay(s); }catch(e){ console.error(e); }
   s.repStart=state.company.reputation; s.starsStart=state.company.stars;
   addLog(s, 0, `Arranca la temporada ${s.year} con ${s.activeKeys.length} liga(s)${s.intlEnabled?' + Internacional':''}.`, 'gold');
@@ -2843,7 +2851,7 @@ function simulateDay(auto){ econMode();
       if(nd!=null && d>=nd-1 && d<nd && !(L.azChk && L.azChk[L.played])){ if(!L.azChk) L.azChk={}; L.azChk[L.played]=true; azEcatCheck(s, L, d);
         const u=(s.uq||[]).find(x=>!x.done && x.day<=d); if(u){ u.applied=true; uqApply(s,u); if(auto) uqAuto(s,u); else return {pause:'uq', uq:u}; } } } }
   const u0=underByDay(s)[d];
-  if(u0 && !u0.presented){ if(auto || (s.skipUnder && u0.key!==FWC.key)) u0.presented=true; else return {pause:'under', key:u0.key, day:d}; }
+  if(u0 && !u0.presented){ if(auto || (s.skipUnder && !underStar(u0.key))) u0.presented=true; else return {pause:'under', key:u0.key, day:d}; }
   const rb0=rbByDay(s)[d];
   if(rb0 && !rbEvent(s,rb0.key).presented){ if(auto) rbEvent(s,rb0.key).presented=true; else return {pause:'rb', key:rb0.key}; }
   { const fk=fuByDay(s)[d]; if(fk){ const L=s.leagues[fk]; if(!L.fu) L.fu={}; if(!L.fu.played && !L.fu.presented){ if(auto) L.fu.presented=true; else return {pause:'fu', key:fk}; } } }
@@ -2859,7 +2867,7 @@ function simulateDay(auto){ econMode();
   if(ev){ if(ev.key===INTL.key) runIntl(s,d); else runLeagueJornada(s, s.leagues[ev.key], d); }
   const rev=rbByDay(s)[d];
   if(rev){ if(rev.key===RB_INT.key) runRBInter(s,d); else runRBEvent(s, rbEvent(s,rev.key), d); }
-  const uev=underByDay(s)[d]; if(uev && !uev.played){ runUnder(s, uev, d); if(s.skipUnder && !auto && uev.played && ascOf(s).mode==='rank' && ascGainRows(s,uev).length){ s.ascPop={key:uev.key, day:uev.day}; } else if(s.skipUnder && !auto && uev.played && uev.key!==FWC.key){ const nm=udef(uev.key).name+(uev.n?' #'+uev.n:''); setTimeout(()=>toast(uev.battles ? `🟢 ${nm}: ganan ${uev.battles.map(m=>fname(m.result.winner)).join(', ')}.` : `🟢 ${fname(uev.champion)} gana la ${nm}.`), 80); } }
+  const uev=underByDay(s)[d]; if(uev && !uev.played){ runUnder(s, uev, d); if(s.skipUnder && !auto && uev.played && ascOf(s).mode==='rank' && ascGainRows(s,uev).length){ s.ascPop={key:uev.key, day:uev.day}; } else if(s.skipUnder && !auto && uev.played && !underStar(uev.key)){ const nm=udef(uev.key).name+(uev.n?' #'+uev.n:''); setTimeout(()=>toast(uev.battles ? `🟢 ${nm}: ganan ${uev.battles.map(m=>fname(m.result.winner)).join(', ')}.` : `🟢 ${underWin(uev)} gana${(uev.champs||[]).length>1?'n':''} la ${nm}.`), 80); } }
   { const fk=fuByDay(s)[d]; if(fk && !(s.leagues[fk].fu&&s.leagues[fk].fu.played)) runFMSUnder(s, fk, d); }
   if(d===diy-1 || monthOf(y,d+1)!==monthOf(y,d)) monthEnd(s, monthOf(y,d));
   s.day++;
@@ -2903,7 +2911,7 @@ function advance(mode){
     if(ev && ev.pause==='fu'){ if(state.view.name==='calendar') state.ui.calMonth=monthOf(s.year,s.day); render(); openRBShow('fu_'+ev.key); return; }
     if(ev && ev.pause==='under'){
       if(state.view.name==='calendar') state.ui.calMonth=monthOf(s.year,s.day);
-      render(); if(ev.key===MFU.key) openMFU(ev.day); else if(ev.key==='u_royal') openRoyal(ev.day); else if(ev.key===FWC.key) openFWC(ev.day); else openRBShow(ev.key); return;
+      render(); if(ev.key===MFU.key) openMFU(ev.day); else if(ev.key==='u_royal') openRoyal(ev.day); else if(ev.key===FWC.key) openFWC(ev.day); else if(bigDef(ev.key)||ev.key==='u_dem_ar') openBig(ev.key, ev.day); else openRBShow(ev.key); return;
     }
     if(ev && ev.pause==='rb'){
       if(state.view.name==='calendar') state.ui.calMonth=monthOf(s.year,s.day);
@@ -3038,7 +3046,7 @@ function newGame(){
   clearUiDrafts();
   const name=(document.getElementById('ng_name').value||'').trim()||'FMS';
   let mode=state.ui.gameMode||'empresario'; if(mode==='sandbox' && !sandboxUnlocked()) mode='empresario';
-  state.company={name, stars:0, reputation:0, money:START_MONEY, dbv:16, mode}; state.ui.tutQ=null;
+  state.company={name, stars:0, reputation:0, money:START_MONEY, dbv:17, mode}; state.ui.tutQ=null;
   if(mode==='sandbox'){ Object.assign(state.company, {stars:5, reputation:STAR_THRESHOLDS[5], money:SANDBOX_MONEY, infinite:true, tutLU:true, tut:{s2:true, intl:true, inf:true}}); }
   if(!state.ui.importedPool) state.freestylers=generatePool();
   else state.freestylers=state.ui.importedPool;
@@ -3340,7 +3348,7 @@ function renderPreseason(s){
   ${renderAscStep(s)}
   <div class="step ok" style="margin-top:14px;">
     <div class="step-head"><div class="step-num">6</div><h3>Competiciones under</h3></div>
-    <label class="asc-vom ${s.skipUnder?'on':''}"><input type="checkbox" ${s.skipUnder?'checked':''} onchange="toggleSkipUnder()"> <b>⏭️ Skipear compes under</b><small>No verás el sorteo ni las batallas de las competiciones under (Cuna de Oro, General Rap, BDM, Monster Fu…): solo te dirá quién ha ganado. Las Red Bull y la FMS Under se siguen viendo.</small></label>
+    <label class="asc-vom ${s.skipUnder?'on':''}"><input type="checkbox" ${s.skipUnder?'checked':''} onchange="toggleSkipUnder()"> <b>⏭️ Skipear compes under</b><small>No verás el sorteo ni las batallas de las competiciones under (Cuna de Oro, General Rap, BDM, Monster Fu…): solo te dirá quién ha ganado. Las Red Bull, la FMS Under, el Mundial, Supremacía MC, God Level, Bazooka y Línea Dieciséis se siguen viendo.</small></label>
   </div>
   <div style="display:flex; align-items:center; gap:14px; margin-top:20px; flex-wrap:wrap;">
     <div class="step-note" style="flex:1;">${issues.length? `Falta: ${esc(issues[0])}${issues.length>1?` (y ${issues.length-1} más)`:''}` : 'Todo listo.'}</div>
@@ -3482,7 +3490,7 @@ function renderCalendar(){
     if(rev){ const played=(s.phase==='live'&&d<s.day)||s.phase==='done'; const re=rbEvent(s,rev.key);
       inner+=`<div class="cal-ev rb ${rev.key===RB_INT.key?'int':''} ${played?'played':''}">RB ${rbdef(rev.key).short}<small>${re.champion?'🏆 '+fnameH(re.champion):(rev.key===RB_INT.key?'📍 '+s.rb.inter.sede:rbdef(rev.key).name)}</small></div>`; }
     { const fk=fuByDay(s)[d]; if(fk){ const fd=fuDef(fk); const L=s.leagues[fk]; const pl=L.fu&&L.fu.played; inner+=`<div class="cal-ev fu ${pl?'played':''}" style="background:${fd.color}; color:${fd.fg}">${EXTRA_IMG.fms_under?`<img class="cal-logo" src="${EXTRA_IMG.fms_under}" alt="">`:''}${ldef(fk).short} · J${nJ(fk)+1}<small>${pl?'⬆️ '+fnameH(L.fu.champion):'FMS Under'}</small></div>`; } }
-    const uev=underByDay(s)[d]; if(uev){ const ud=udef(uev.key); const pl=uev.played; inner+=`<div class="cal-ev under ${pl?'played':''}" style="background:${ud.color}">${ulogo(uev.key)?`<img class="cal-logo" src="${ulogo(uev.key)}" alt="">`:''}${ud.short}${uev.n?' '+uev.n:''}<small>${uev.podium?'🏆 '+flagH(uev.podium[0])+' '+esc(uev.podium[0]):uev.champion?'🏆 '+fnameH(uev.champion):uev.sede?'📍 '+esc(uev.sede):ud.name}</small></div>`; }
+    const uev=underByDay(s)[d]; if(uev){ const ud=udef(uev.key); const pl=uev.played; inner+=`<div class="cal-ev under ${pl?'played':''}" style="background:${ud.color}">${ulogo(uev.key)?`<img class="cal-logo" src="${ulogo(uev.key)}" alt="">`:''}${ud.short}${uev.n?' '+uev.n:''}<small>${uev.played&&underWin(uev)?(uev.card?'✍️ ':'🏆 ')+underWin(uev,true):uev.sede?'📍 '+esc(uev.sede):ud.name}</small></div>`; }
     if(rbOn(s) && d===s.rb.inter.voteDay) inner+=`<div class="cal-vote">🗳️ Votación RB</div>`;
     h+=`<button class="${cls.join(' ')}" onclick="calClick(${d})" aria-label="${dd} de ${MESES[m]}${ev?', '+ldef(ev.key).name+(ev.j?' jornada '+ev.j:''):''}${rev?', '+rbdef(rev.key).name:''}">${inner}</button>`;
   }
@@ -3659,7 +3667,7 @@ function titlesOf(id){
     s.activeKeys.forEach(k=>{ const L=s.leagues[k]; if(L.finished && L.finalStandings[0]===id) t.push(`${ldef(k).name} ${s.year}`); });
     if(s.intl.champion===id) t.push(`${INTL.name} ${s.year}`);
     if(rbOn(s)){ s.rb.events.forEach(e=>{ if(e.champion===id) t.push(`${rbdef(e.key).name} ${s.year}`); }); if(s.rb.inter.champion===id) t.push(`${RB_INT.name} ${s.year}`); }
-    (s.under||[]).forEach(e=>{ if(e.champion===id) t.push(`${udef(e.key).name} ${s.year}`); else if((e.champs||[]).includes(id)) t.push(`${FWC.name} ${s.year} (${e.podium[0]})`); });
+    (s.under||[]).forEach(e=>{ if(e.key==='u_demf') return; if(e.champion===id) t.push(`${udef(e.key).name} ${s.year}`); else if((e.champs||[]).includes(id)) t.push(`${udef(e.key).name} ${s.year}${e.podium?` (${e.podium[0]})`:''}`); });
   });
   return t;
 }
@@ -3932,6 +3940,9 @@ function syncRealPool(){
   if(state.company && (state.company.dbv||0)<16){   // ajustes de nivel
     const lv={'Nez':80,'Blon':86,'Navas':76,'Jaloner':90}; state.freestylers.forEach(f=>{ if(!f.custom && lv[f.name]!=null) f.nivel=lv[f.name]; });
     state.company.dbv=16; }
+  if(state.company && (state.company.dbv||0)<17){   // Jorge Mauro es cubano (compite como español, como Pirry); suben Gabriel, campeón centroamericano, y Aldahir
+    const lv={'Gabriel':[61,72,60],'Aldahir':[71,73,66],'Jorge Mauro':[62,67,59]}; state.freestylers.forEach(f=>{ if(f.custom) return; if(f.name==='Jorge Mauro') f.country='Cuba'; const l=lv[f.name]; if(l && f.nivel===l[0]){ f.nivel=l[1]; f.fama=Math.max(f.fama,l[2]); } });
+    state.company.dbv=17; }
   if(sbxEarned(state)) unlockSandbox();   // partidas que ya terminaron una temporada de 5 estrellas
   if(state.company && state.company.mode!=='sandbox' && state.company.infinite){   // Empresario y Pandemia ya no tienen modo infinito: queda el Sandbox desbloqueado
     unlockSandbox(); state.company.infinite=false; state.company.sbxWon=true; if(state.company.tut) state.company.tut.inf=true; }
@@ -5092,12 +5103,12 @@ const MFU_ES=['Zasko','Sweet Pain','Arkano','Davisito','Sara Socas','Navas','Mr.
 const MFU_INT=['Teorema','Ricto','Bigtamina','Anubis','Scub','Replik','Klan','Lit Killah','Acru','Abel','Kodigo','MP','CTZ','Issy','Sophia','KG','Skill','Necia','Rasta'];
 const UNDER_EXC = ['Teorema','El Menor','Acru','Dyse','Alek','Segrelles','Dalia','Mr. Ego','Kodigo','HDR','Abel','Mecha','Naista','MP','Stick','Replik','NQP','Fat N','Dani VK','Tirpa','Anubis','Bélico','Jesse Pungaz','Exe','Sophia','Kmbra','Nez','Rodamiento','Joqerr','Fabiuki','CTZ','Tata','Fat Tony','Potencia'];
 const UNDER_RARE = ['El Menor','Acru'];
-function ulogo(key){ if(key===FWC.key) return FWC_LOGO; const d=typeof udef==='function' && udef(key); const k=(d && d.logo) || key; return (typeof EXTRA_IMG!=='undefined' && EXTRA_IMG[k]) || (d && d.u2 ? ubadge(d) : null); }
+function ulogo(key){ if(key===FWC.key) return FWC_LOGO; const d=typeof udef==='function' && udef(key); const k=(d && d.logo) || key; return (typeof EXTRA_IMG!=='undefined' && EXTRA_IMG[k]) || (d && (d.u2||d.ub) ? ubadge(d) : null); }
 // competiciones sin logo propio: una insignia con sus siglas (antes salía el logo de Red Bull en el sorteo)
 function ubadge(d){ const t=String(d.short||'').slice(0,4); const fs=t.length<=2?52:(t.length===3?42:34);
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="${d.color||'#333'}"/><text x="64" y="64" dy=".35em" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="${fs}" fill="#fff">${t}</text></svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }
-function udef(key){ return key===MFU.key ? MFU : key===FWC.key ? FWC : (UNDER_DEFS.find(d=>d.key===key) || UNDER2_DEFS.find(d=>d.key===key)); }
+function udef(key){ return key===MFU.key ? MFU : key===FWC.key ? FWC : (UNDER_DEFS.find(d=>d.key===key) || UNDER2_DEFS.find(d=>d.key===key) || BIG_DEFS.find(d=>d.key===key)); }
 /* ---- competiciones under nuevas: cualquier día de la semana, menos hype y menos puntos de ascenso; solo si su FMS está activa ---- */
 const ASC_UNDER2=[250,500,150,100];   // final, semis, cuartos, octavos
 const U2=(key,name,short,countries,color,o)=>Object.assign({key, name, short, countries, color, u2:true, hype:2, pts:ASC_UNDER2, logo:key, lg:(LEAGUES.find(l=>l.countries.includes(countries[0]))||{}).key}, o||{});
@@ -5213,13 +5224,198 @@ function showFWC(year){ const s=state.seasons.find(x=>x.year===year); const ev=f
       <div class="fwc-grid">${fwcTieHtml(ko(1)[0],'Final')}${fwcTieHtml(ev.third,'Tercer puesto')}<div class="fwc-box"><h4>Premios</h4><div class="sum-row"><span>⭐ MVP</span><b>${fnameH(ev.mvp)}</b></div><div class="sum-row"><span>🥇 ${esc(ev.podium[0])}</span><span>+10 hype · +4 fama</span></div><div class="sum-row"><span>🥈 ${esc(ev.podium[1])}</span><span>+5 hype · +2 fama</span></div><div class="sum-row"><span>🥉 ${esc(ev.podium[2])}</span><span>+3 hype · +1 fama</span></div>${ev.surp.length?`<div class="sum-row"><span>🚀 Sorpresa: ${ev.surp.map(esc).join(', ')}</span><span>+4 hype</span></div>`:''}</div></div>`; }
   openModal(`${head}<div class="hs-tabs">${FWC_STEPS.map((x,i)=>`<button class="hs-tab ${i===tab?'on':''} ${lock&&i>ev.step?'off':''}" ${lock&&i>ev.step?'disabled':`onclick="fwcTab(${year},${i})"`}>${x}</button>`).join('')}</div>${body}
     <div class="modal-actions">${lock?`<button class="btn" onclick="fwcSkip(${year})">Ir a la final</button><button class="btn primary" onclick="fwcTab(${year},${tab+1})">${['Jugar los grupos','Jugar octavos','Jugar cuartos','Jugar semifinales','Jugar la final'][tab]}</button>`:close}</div>`, 'fwc'); }
-function fwcPalCard(c){ const E=fwcEditions(); const l=E[E.length-1];
-  return `<div class="pal-card big" onclick="showPalmares('${c.key}')"><div class="pal-logo">${compLogo(c,72)}</div><div class="pal-name">${esc(c.name)}</div><div class="pal-last">${l?`🏆 ${flagH(l.ev.podium[0])} ${esc(l.ev.podium[0])} <small>${l.s.year}</small>`:'<small>Aún sin campeón</small>'}</div><button class="btn small pal-btn">Ver palmarés${E.length?` · ${E.length}`:''}</button></div>`; }
-function showFWCPal(){ const E=fwcEditions(); const by={}; E.forEach(({s,ev})=>{ (by[ev.podium[0]]=by[ev.podium[0]]||[]).push(s.year); });
-  openModal(`<div class="pal-head"><img src="${FWC_LOGO}" alt="" style="width:56px;height:56px"><div><h3 style="margin:0">${FWC.name}</h3><small class="step-note">${E.length} edición${E.length===1?'':'es'}${E.length?' · '+Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([c,y])=>`${flagH(c)} ${y.length}`).join(' · '):''}</small></div></div>
-    ${E.length?`<div class="pal-rank">${E.slice().reverse().map(({s,ev})=>`<div class="pal-row top" style="cursor:pointer" onclick="state.ui.fwcTab=null; showFWC(${s.year})"><span class="pal-pos" style="width:44px">${s.year}</span><span class="pal-who"><b>${flagH(ev.podium[0])} ${esc(ev.podium[0])}</b><small>${ev.champs.map(fnameH).join(', ')} · final ante ${esc(ev.podium[1])}</small></span></div>`).join('')}</div>`
+function realFwc(){ const cut=realCut(); return REAL_FWC.filter(r=>realY(r[0])<cut).map(([l,c,riv,n])=>({l, c, riv, n, ids:n.map(x=>(realFs(x)||{}).id).filter(Boolean)})); }
+function fwcPalList(){ return [...realFwc().map(r=>({y:r.l, c:r.c, riv:r.riv, who:r.n.map(n=>({n, id:(realFs(n)||{}).id})), real:true})), ...fwcEditions().map(({s,ev})=>({y:s.year, c:ev.podium[0], riv:ev.podium[1], who:ev.champs.map(id=>({n:fname(id), id}))}))]; }
+function fwcPalCard(c){ const E=fwcPalList(); const l=E[E.length-1];
+  return `<div class="pal-card big" onclick="showPalmares('${c.key}')"><div class="pal-logo">${compLogo(c,72)}</div><div class="pal-name">${esc(c.name)}</div><div class="pal-last">${l?`🏆 ${flagH(l.c)} ${esc(l.c)} <small>${l.y}</small>`:'<small>Aún sin campeón</small>'}</div><button class="btn small pal-btn">Ver palmarés${E.length?` · ${E.length}`:''}</button></div>`; }
+function showFWCPal(){ const E=fwcPalList(); const by={}; E.forEach(e=>{ by[e.c]=(by[e.c]||0)+1; });
+  openModal(`<div class="pal-head"><img src="${FWC_LOGO}" alt="" style="width:56px;height:56px"><div><h3 style="margin:0">${FWC.name}</h3><small class="step-note">${E.length} ${E.length===1?'edición':'ediciones'}${E.length?' · '+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`${flagH(c)} ${n}`).join(' · '):''}</small></div></div>
+    ${E.length?`<div class="pal-rank">${E.slice().reverse().map(e=>`<div class="pal-row ${e.real?'':'mine'}" ${e.real?'':`style="cursor:pointer" onclick="state.ui.fwcTab=null; showFWC(${e.y})"`}><span class="pal-pos yr">${e.y}</span><span class="pal-who"><b>${flagH(e.c)} ${esc(e.c)}</b><small>${e.who.map(w=>w.id?fnameH(w.id):esc(w.n)).join(', ')} · final ante ${esc(e.riv)} · ${e.real?'histórico real':'en tu partida'}</small></span></div>`).join('')}</div>`
       : '<div class="ach-empty"><span>🏆</span><b>Todavía no hay campeones</b><small>Se juega cada diciembre.</small></div>'}
     <div class="modal-actions"><button class="btn primary" onclick="closeModal()">Cerrar</button></div>`); }
+
+/* =========================================================================
+   GRANDES COMPETICIONES con su formato de verdad (externas: se juegan solas y no puedes poner jornadas ese día)
+   · Supremacía MC: 24 MCs en Lima; fase de 2 vs 2 por puntos y los 8 mejores pasan a 1 vs 1.
+   · God Level: selecciones de 3 (1vs1, 2vs2 y 3vs3) o All Stars por duplas, con tabla general en tres fechas y final.
+   · Liga Bazooka y Línea Dieciséis: batallas escritas a tres rounds, sin jurado: decide el público.
+   · DEM Battles: tres fechas de plaza (random, duplas y clásica) que dan puntos para la final. DEM Argentina va por duplas.
+   · Gold Battle Internacional: 16 MCs, uno por país, a eliminatorias.
+========================================================================= */
+const BIG_DEFS=[
+  {key:'u_sup',   name:'Supremacía MC',   short:'SMC', color:'#8E1B1B', big:'sup', star:true, ub:true},
+  {key:'u_god',   name:'God Level',       short:'GOD', color:'#1F2937', big:'god', star:true, ub:true},
+  {key:'u_bzk',   name:'Liga Bazooka',    short:'BZK', color:'#B45309', big:'wr',  star:true, ub:true},
+  {key:'u_l16',   name:'Línea Dieciséis', short:'L16', color:'#334155', big:'wr',  star:true, ub:true},
+  {key:'u_goldi', name:'Gold Battle Internacional', short:'GBI', color:'#A67C00', countries:null, famaMax:88, perCountry:true, goldi:true, hype:6, ub:true},
+  {key:'u_demf',  name:'DEM Battles',     short:'DEM', color:'#7D3C98', countries:['Chile'], famaMax:85, big:'dem', logo:'u_dem'},
+];
+const BIG_WIN={u_bzk:[[4,1],[4,31]], u_l16:[[7,1],[8,20]], u_god:[[9,1],[9,31]], u_sup:[[10,5],[10,28]], u_goldi:[[5,1],[11,15]]};   // [mes, día] en que se juega cada una
+const DEM_WIN=[[[2,1],[3,30]],[[5,1],[6,31]],[[8,1],[9,31]]], DEM_FIN=[[10,1],[11,20]];
+const DEM_MODE=['random','duplas','clasica'], DEM_NAME={random:'Random (1 vs 1 por sorteo)', duplas:'Duplas (2 vs 2)', clasica:'Clásica (1 vs 1)'}, DEM_PTS=[40000,25000,15000,8000,3000];   // campeón, finalista, semis, cuartos y octavos
+function nf4(n){ return Number(n).toLocaleString('es-ES',{useGrouping:'always'}); }
+function bigDef(key){ const d=udef(key); return d && d.big ? d : null; }
+function underStar(key){ return key===FWC.key || !!(udef(key)||{}).star; }   // las importantes se ven aunque te saltes las under
+function bigEv(year, key, day){ const s=state.seasons.find(x=>x.year===year); return ((s&&s.under)||[]).find(e=>e.key===key && e.day===day); }
+function bigPrev(s, key){ const i=state.seasons.indexOf(s); return ((i>0 && state.seasons[i-1].under)||[]).find(e=>e.key===key && e.played); }
+// pone cada una en un día libre de sus fechas (mejor en fin de semana). También en partidas ya empezadas.
+function bigEnsure(s, from){ if(!s || s.phase==='done' || !s.under || (state.company && state.company.mode==='pandemia')) return;
+  const y=s.year, diy=daysInYear(y); from=Math.max(from||0,1);
+  const busy=new Set([...seasonEvents(s), ...rbEventsList(s), ...s.under, ...(s.exEvents||[]), ...(s.streams||[]), ...(s.uq||[]).filter(x=>!x.done)].map(e=>e.day)); if(rbOn(s) && s.rb.inter) busy.add(s.rb.inter.voteDay);
+  Object.values(s.leagues||{}).forEach(L=>{ if(L && L.fuDate!=null) busy.add(L.fuDate); });
+  const put=w=>{ const o=[]; for(let d=Math.max(from,dateToDay(y,w[0][0],w[0][1])); d<=Math.min(diy-3,dateToDay(y,w[1][0],w[1][1])); d++) if(!busy.has(d)) o.push(d); const we=o.filter(d=>isPrimeDay(y,d)); if(!o.length) return null; const d=pick(we.length?we:o); busy.add(d); return d; };
+  if(!s.bigSet) s.bigSet={};
+  Object.keys(BIG_WIN).forEach(k=>{ if(s.bigSet[k] || (k==='u_goldi' && !s.under2)) return; s.bigSet[k]=1; if(s.under.some(e=>e.key===k)) return;
+    let w=BIG_WIN[k]; if(k==='u_goldi'){ const g=s.under.find(e=>e.key==='u_gold'); if(g && !g.played && g.day+3<dateToDay(y,11,15)){ const t=dayToDate(y,Math.max(g.day+3,dateToDay(y,5,1))); w=[[t.getUTCMonth(),t.getUTCDate()],w[1]]; } }   // después de la nacional española
+    const d=put(w); if(d!=null) s.under.push({key:k, day:d, played:false}); });
+  if(!s.bigSet.dem){ s.bigSet.dem=1; const f=s.under.find(e=>e.key==='u_dem');
+    if(f && !f.played && f.day>=from){ const t=put(DEM_FIN); if(t!=null){ f.day=t; let n=0; DEM_WIN.forEach((w,i)=>{ const d=put(w); if(d!=null) s.under.push({key:'u_demf', day:d, played:false, n:++n, mode:DEM_MODE[i]}); }); } } }   // las fechas van antes de la final
+  s.under.sort((a,b)=>a.day-b.day); }
+function bigOk(f){ return !f.plaza && !isBanned(f) && Math.random()>=(RB_DECLINE[f.name]||0); }
+function bigV(f){ return f.nivel+0.12*f.fama+0.06*(f.hype||50); }
+function bigWhere(ev){ return ev.city||ev.sede||''; }
+function bigDone(ev, ids){ ev.big=true; ev.played=true; ids.forEach(id=>{ const f=fby(id); if(f) f.lastB=absDay(); }); }
+function bigPrize(rows){ rows.forEach(([id,h,fm])=>{ addHype(id,h); addFama(id,fm); }); }
+
+/* ---- Supremacía MC ---- */
+function supDraw(s){ const pv=bigPrev(s,'u_sup'); const champ=(pv && fby(pv.champion)) ? pv.champion : (realFs('KG')||{}).id; const ids=[]; if(champ) ids.push(champ);
+  const byC={}; state.freestylers.forEach(f=>{ if(!ids.includes(f.id) && bigOk(f)) (byC[f.country]=byC[f.country]||[]).push(f); }); Object.values(byC).forEach(L=>L.sort((a,b)=>bigV(b)-bigV(a)));
+  const take=(c,top)=>{ const L=byC[c]; if(!L||!L.length||ids.length>=24) return; ids.push(L.splice(Math.min(L.length-1, Math.floor(Math.pow(Math.random(),1.5)*Math.min(top,L.length))),1)[0].id); };   // el campeón de su final nacional (no siempre es el favorito)
+  [...FWC_COUNTRIES,'EEUU'].forEach(c=>take(c,6)); ['Perú','México','España','Argentina','Chile','Colombia','Venezuela'].forEach(c=>take(c,8)); return {ids:ids.slice(0,24), champ}; }
+function runSup(s, ev, d){ const q=supDraw(s); if(q.ids.length<16){ s.under=s.under.filter(e=>e!==ev); return; } const N=Math.floor(q.ids.length/4)*4; const ids=q.ids.slice(0,N);
+  ev.city='Lima'; ev.participants=ids.slice(); ev.def=ids.includes(q.champ)?q.champ:null; const T={}; ids.forEach(id=>T[id]={id, pts:0, w:0}); ev.duos=[];
+  for(let r=0;r<3;r++){ const o=shuffle(ids.slice()); const R=[]; for(let i=0;i<N;i+=4){ const m={a:[o[i],o[i+1]], b:[o[i+2],o[i+3]]}; const sc=id=>Math.round(clamp(5+(fby(id).nivel-72)/6+gauss()*1.5,1,10)*10)/10;
+      const pa=m.a.map(sc), pb=m.b.map(sc); const A=pa[0]+pa[1], B=pb[0]+pb[1]; m.w=A>=B?'a':'b'; m.sa=Math.round(A*10)/10; m.sb=Math.round(B*10)/10;
+      m.a.forEach((id,k)=>{ T[id].pts+=pa[k]+(m.w==='a'?3:0); if(m.w==='a') T[id].w++; }); m.b.forEach((id,k)=>{ T[id].pts+=pb[k]+(m.w==='b'?3:0); if(m.w==='b') T[id].w++; }); R.push(m); } ev.duos.push(R); }
+  ev.table=null; ev.tab=Object.values(T).map(r=>({...r, pts:Math.round(r.pts*10)/10})).sort((a,b)=>b.pts-a.pts || b.w-a.w);
+  const t=ev.tab.map(r=>r.id); const k=runKnockout([t[0],t[7],t[3],t[4],t[2],t[5],t[1],t[6]], null, 0.7); Object.assign(ev,k); bigDone(ev, ids);
+  bigPrize([[ev.champion,10,4],[ev.runnerUp,5,2],[ev.third,3,1]]); if(ascOf(s).mode==='rank'){ ASC_GAIN={}; ascAwardKO(s, ev.bracket, ASC_UNDER, 1, 0); ev.ascGain=ASC_GAIN; ASC_GAIN=null; }
+  addLog(s, d, `👑 <b>${fname(ev.champion)}</b> gana la Supremacía MC en Lima ante ${fname(ev.runnerUp)} (+10 de hype).`, 'rb'); }
+
+/* ---- God Level ---- */
+const GOD_CITY=[['Lima','Perú'],['Santiago','Chile'],['Ciudad de México','México'],['Buenos Aires','Argentina'],['Madrid','España'],['Bogotá','Colombia']];
+const GOD_D={'3v3':[{n:'1 vs 1',i:0,j:1,p:1000},{n:'2 vs 2',i:1,j:3,p:1500},{n:'3 vs 3',i:0,j:3,p:2000}], '2v2':[{n:'2 vs 2',i:0,j:2,p:1500},{n:'Réplica por ronda',i:0,j:2,p:1000},{n:'Minuto final',i:0,j:2,p:1000}]};
+function godTeams(ev){ const n=c=>state.freestylers.filter(f=>f.country===c && !f.plaza).length;
+  if(ev.fmt==='3v3'){ const base=['España','Argentina','México','Chile','Perú','Colombia'].filter(c=>n(c)>=3); const rest=[...FWC_COUNTRIES].filter(c=>!base.includes(c) && n(c)>=3).map(c=>({c, ids:fwcSquad(c)})).map(x=>({...x, v:x.ids.reduce((a,id)=>a+fby(id).nivel,0)/3+gauss()*4})).sort((a,b)=>b.v-a.v);
+    return [...base.map(c=>({n:c, c, ids:fwcSquad(c)})), ...rest.slice(0,8-base.length).map(x=>({n:x.c, c:x.c, ids:x.ids}))]; }
+  const L=state.freestylers.filter(bigOk).map(f=>({f, v:bigV(f)+gauss()*4})).sort((a,b)=>b.v-a.v).slice(0,16).map(x=>x.f); const A=shuffle(L.slice(0,8)), B=shuffle(L.slice(8));   // duplas de estrellas: un cabeza de serie y un compañero
+  return A.map((f,i)=>({n:`${f.name} y ${B[i].name}`, c:null, ids:[f.id,B[i].id]})); }
+function godTie(ev, a, b, W, country){ const lv=(t,D)=>{ const ids=ev.T[t].ids.slice(D.i,D.j); return ids.reduce((x,id)=>x+((fby(id)||{}).nivel||60)+((fby(id)||{}).country===country?LOCAL_BONUS/2:0),0)/ids.length; };
+  const d=GOD_D[ev.fmt].map(D=>{ const w=Math.random()<1/(1+Math.pow(10,(lv(b,D)-lv(a,D))/18)); ev.T[w?a:b].ids.slice(D.i,D.j).forEach(id=>{ W[id]=(W[id]||0)+(D.i===0&&D.j===1?1.5:1); }); return w?1:0; });
+  const p=GOD_D[ev.fmt].map(D=>D.p); const pa=d.reduce((x,w,i)=>x+(w?p[i]:0),0), pb=d.reduce((x,w,i)=>x+(w?0:p[i]),0); return {a, b, d, pa, pb, w:pa>pb?a:b, l:pa>pb?b:a}; }
+function runGod(s, ev, d){ const pv=bigPrev(s,'u_god'); ev.fmt = pv ? (pv.fmt==='3v3'?'2v2':'3v3') : '3v3';   // alterna: un año selecciones y al siguiente All Stars por duplas
+  ev.T=godTeams(ev); if(ev.T.length<8){ s.under=s.under.filter(e=>e!==ev); return; } const C=shuffle(GOD_CITY.slice()).slice(0,4), W={};
+  const o=shuffle([0,1,2,3,4,5,6,7]), R=[]; for(let r=0;r<7;r++){ R.push([0,1,2,3].map(i=>[o[i],o[7-i]])); o.splice(1,0,o.pop()); }   // todos contra todos repartido en tres fechas
+  const tab=ev.T.map((t,i)=>({i, pts:0, w:0, l:0}));
+  ev.dates=[[0,1],[2,3],[4,5,6]].map((rs,k)=>({city:C[k][0], m:rs.flatMap(r=>R[r]).map(([a,b])=>{ const m=godTie(ev,a,b,W,C[k][1]); tab[a].pts+=m.pa; tab[b].pts+=m.pb; tab[m.w].w++; tab[m.l].l++; return m; }), top:null}));
+  ev.tab=tab.sort((a,b)=>b.pts-a.pts || b.w-a.w || Math.random()-0.5); ev.city=C[3][0]; const t=ev.tab.map(x=>x.i), fc=C[3][1];
+  ev.semis=[godTie(ev,t[0],t[3],W,fc), godTie(ev,t[1],t[2],W,fc)]; ev.fin=godTie(ev,ev.semis[0].w,ev.semis[1].w,W,fc); const A=ev.T[ev.fin.w], B=ev.T[ev.fin.l];
+  ev.champs=A.ids.slice(); if(ev.fmt==='3v3') ev.podium=[A.n,B.n]; ev.mvp=[...A.ids,...B.ids].sort((x,y)=>(W[y]||0)-(W[x]||0))[0]; bigDone(ev, ev.T.flatMap(x=>x.ids));
+  bigPrize([...A.ids.map(id=>[id,8,3]), ...B.ids.map(id=>[id,4,2]), [ev.mvp,3,0]]);
+  addLog(s, d, `⚡ <b>${ev.fmt==='3v3'?flagH(A.c)+' ':''}${esc(A.n)}</b> gana la God Level ${ev.fmt==='3v3'?'por selecciones':'All Stars'} ante ${esc(B.n)}. MVP: ${fname(ev.mvp)}.`, 'rb'); }
+
+/* ---- Batallas escritas ---- */
+const WR_CFG={
+  u_bzk:{city:['Buenos Aires','Buenos Aires','Buenos Aires','Ciudad de México'], n:6, duo:true, rounds:['Round 1','Round 2','Round 3'], home:'Argentina', txt:'Cada pareja se prepara durante meses y rapea a capela tres rounds escritos. No hay jurado: el público decide quién ganó.',
+    fs:['Aczino','Stuart','Jaloner','El Menor','Giro','Stigma','Jokker','Klan','HDR','Navas','Yun','Alkoy','Zaina','Musher','Underdann','Replik','DangerAK','Gino','Akapellah','Stick']},
+  u_l16:{city:['Ciudad de México'], n:5, duo:false, rounds:['A capela','Sobre un beat','Round XL'], home:'México', txt:'La liga mexicana de batallas escritas: un round a capela, otro sobre un beat elegido y el Round XL. No se nombra ganador: lo decide el público.',
+    fs:['Aczino','Akapellah','Arkano','Gino','RC','DangerAK','Jony Beltrán','Rapder','Lobo Estepario','Blon','Stick','Dominic','Azuky','Skiper']} };
+// MCs de batalla escrita que no compiten en improvisación: salen en la cartelera, pero no se pueden fichar
+const WR_GUESTS={'Chili Parker':['Argentina',91,90],'Markitos':['Argentina',80,64],'Cill':['Argentina',79,62],'Gustavo Ramos':['Argentina',78,58],'Compás':['Argentina',77,56],'Humo Aliens':['Argentina',76,54],'Brillante':['Argentina',79,66],
+  'Muelas de Gallo':['México',85,84],'Juan Zárate':['México',82,68],'Eptos Uno':['México',83,76],'Majia':['México',77,56],'T-Killa':['México',79,68],'Sipo':['México',83,72],'Proof':['México',80,62],'El Grave':['México',78,58],'Quezada':['México',79,64]};
+const WR_G={u_bzk:['Chili Parker','G Sony','Markitos','Cill','Gustavo Ramos','Compás','Humo Aliens','Brillante','Juan Zárate','Eptos Uno','Muelas de Gallo','Majia'], u_l16:['Muelas de Gallo','Sipo','T-Killa','Eptos Uno','Proof','El Grave','Juan Zárate','Quezada','Chili Parker']};
+const WR_LV={'G Sony':88, 'DangerAK':80,'Giro':83,'Underdann':82,'Gino':78,'Musher':76}, WR_STY={'Punchline':4,'Métrico':2,'Poético':3,'Ingenio':2,'Coherencia':2,'Flow':-1,'Showman':0,'Teatral':1,'Disonante':-2};   // escribir no es improvisar: aquí mandan otros estilos
+function wrP(x){ if(x.startsWith('w:')){ const n=x.slice(2), g=WR_GUESTS[n]||['España',75,50]; return {n, c:g[0], lv:g[1], fm:g[2]}; } const f=fby(x); if(!f) return {n:'—', c:'', lv:70, fm:50}; return {id:x, n:f.name, c:f.country, lv:Math.max(f.nivel, WR_LV[f.name]||0)+(WR_STY[styleOf(f)]||0), fm:f.fama}; }
+function runWr(s, ev, d){ const key=ev.key, C=WR_CFG[key]; ev.city=pick(C.city); const pv=bigPrev(s,key); const last=new Set(pv&&pv.card ? pv.card.map(m=>m.a.concat(m.b).sort().join()) : (REAL_WR[key]||[]).map(r=>r.slice(1,3).map(n=>(realFs(n)||{id:'w:'+n}).id).sort().join()));
+  const fs=C.fs.map(n=>realFs(n)).filter(f=>f && !isBanned(f)); const G=WR_G[key].map(n=>{ const f=realFs(n); return f ? f.id : 'w:'+n; }).filter(x=>fby(x) ? !isBanned(fby(x)) : true); const w=x=>{ const p=wrP(x); return p.lv*0.5+p.fm*0.5+(p.c===C.home?4:0)+gauss()*7; };
+  const need=C.n*2+(C.duo?2:0); let pool=[...shuffle(fs.map(f=>f.id).filter(x=>!G.includes(x))).slice(0,Math.ceil(need*0.55)), ...G].map(x=>({x, v:w(x)})).sort((a,b)=>b.v-a.v).slice(0,need).map(o=>o.x);
+  if(pool.length<need) C.n=Math.floor(pool.length/2); const card=[]; pool.sort((a,b)=>(wrP(b).fm+wrP(b).lv)-(wrP(a).fm+wrP(a).lv));
+  const star=pool.splice(0,2); if(last.has(star.slice().sort().join()) && pool.length) { const x=star.pop(); star.push(pool.shift()); pool.unshift(x); }   // la estelar no se repite dos años seguidos
+  if(C.duo && pool.length>=4){ const t=pool.splice(pool.length-4,4); card.push({a:[t[0],t[3]], b:[t[1],t[2]]}); }
+  while(pool.length>=2) card.unshift({a:[pool.shift()], b:[pool.shift()]}); card.reverse(); card.push({a:[star[0]], b:[star[1]], star:true});
+  const lv=T=>T.reduce((a,x)=>a+wrP(x).lv,0)/T.length, fm=T=>Math.max(...T.map(x=>wrP(x).fm));
+  card.forEach(m=>{ const df=lv(m.a)-lv(m.b)+gauss()*4; m.r=C.rounds.map(()=>Math.round(clamp(50+df*1.3+gauss()*9,14,86))).map(x=>x===50?51:x); const n=m.r.filter(x=>x>50).length; m.w=n>=2?'a':'b'; m.sc=[n,3-n]; m.views=Math.round((m.star?1500000:350000)*(0.5+(fm(m.a)+fm(m.b))/140)*rnd(0.7,1.3)); });
+  ev.card=card; bigDone(ev, card.flatMap(m=>[...m.a,...m.b])); const st=card[card.length-1];
+  card.forEach(m=>{ const W=m[m.w], Lz=m[m.w==='a'?'b':'a']; W.forEach(id=>{ if(fby(id)){ addHype(id,m.star?8:5); addFama(id,m.star?2:1); } }); if(m.star) Lz.forEach(id=>{ if(fby(id)) addHype(id,3); }); });
+  addLog(s, d, `✍️ ${udef(key).name} en ${ev.city}: en la estelar, el público se queda con <b>${esc(wrP(st[st.w][0]).n)}</b> ante ${esc(wrP(st[st.w==='a'?'b':'a'][0]).n)}.`, 'rb'); }
+
+/* ---- DEM Battles (fechas) y DEM Argentina ---- */
+function runDem(s, ev, d){ const def=udef(ev.key), ar=ev.key==='u_dem_ar', mode=ar?'duplas':(ev.mode||'clasica'); ev.mode=mode; let ids;
+  const base=state.freestylers.filter(f=>def.countries.includes(fHome(f)) && underEligible(f,def)); ids=underPick(base,16);
+  if(ids.length<16) ids.push(...underPick(state.freestylers.filter(f=>!ids.includes(f.id) && f.fama<=def.famaMax && !UQ_REFUSE[f.name]),16-ids.length));
+  rqUnderInject(ev, def, ids); ev.participants=ids.slice(); const pt={}; const give=(id,i)=>{ pt[id]=DEM_PTS[i]; };
+  const rk=ascOf(s).mode==='rank'; if(rk) ASC_GAIN={}; const asc=(L,left)=>{ if(rk) L.forEach(id=>ascAdd(s, id, Math.round((ASC_UNDER[left]||0)*(ar?1:0.35)))); };
+  let T=shuffle(ids.slice()); T=mode==='duplas' ? T.slice(0,8).map((id,i)=>[id,T[8+i]]) : T.map(id=>[id]); const lv=t=>t.reduce((a,id)=>a+fby(id).nivel+(mode==='random'?((STYLES[styleOf(fby(id))].m||{}).random||0):0),0)/t.length;
+  ev.rounds=[]; while(T.length>1){ if(mode==='random' && ev.rounds.length) T=shuffle(T); const R=[], nx=[]; const left=Math.log2(T.length);   // en la random se sortea otra vez el rival en cada ronda
+    for(let i=0;i<T.length;i+=2){ const a=T[i], b=T[i+1]; const w=Math.random()<1/(1+Math.pow(10,(lv(b)-lv(a))/18)); R.push({a, b, w:w?'a':'b'}); nx.push(w?a:b); (w?b:a).forEach(id=>give(id,left)); asc(w?a:b, left-1); } ev.rounds.push(R); T=nx; }
+  ev.champs=T[0].slice(); T[0].forEach(id=>give(id,0)); const F=ev.rounds[ev.rounds.length-1][0]; ev.finalist=(F.w==='a'?F.b:F.a).slice(); if(T[0].length===1){ ev.champion=T[0][0]; ev.runnerUp=ev.finalist[0]; }
+  if(rk){ ev.ascGain=ASC_GAIN; ASC_GAIN=null; } bigDone(ev, ids); const h=ar?5:3; ev.champs.forEach(id=>addHype(id,h));
+  if(!ar){ if(!s.demRank) s.demRank={}; Object.entries(pt).forEach(([id,p])=>{ s.demRank[id]=(s.demRank[id]||0)+p; }); ev.rank=demRanking(s).slice(0,16); }
+  addLog(s, d, `🟢 <b>${ev.champs.map(fname).join(' y ')}</b> gana${ev.champs.length>1?'n':''} ${ar?'la DEM Argentina':`la fecha ${ev.n} de DEM Battles`} (+${h} de hype).`, 'rb'); }
+function demRanking(s){ return Object.entries(s.demRank||{}).filter(([id])=>fby(id)).sort((a,b)=>b[1]-a[1]); }
+// la final la juegan los 16 mejores del ranking de las fechas
+function demFinalIds(){ const s=cur(); const R=s && demRanking(s).map(x=>x[0]).filter(id=>!isBanned(fby(id))); return R && R.length>=8 ? R.slice(0,16) : null; }
+
+/* ---- pantallas ---- */
+const BIG_STEPS={ sup:['Los 24 MCs','Fase 2 vs 2','Clasificación','Cuartos','Semifinales','Final'], god:['Equipos','Fecha 1','Fecha 2','Fecha 3','Tabla general','Semifinales','Final'] };
+const BIG_NEXT={ sup:['Jugar la fase 2 vs 2','Ver la clasificación','Jugar cuartos','Jugar semifinales','Jugar la final'], god:['Jugar la fecha 1','Jugar la fecha 2','Jugar la fecha 3','Ver la tabla','Jugar semifinales','Jugar la final'] };
+function bigSteps(ev){ const t=udef(ev.key).big||'dem'; if(t==='wr') return ['Cartelera',...ev.card.map((m,i)=>m.star?'⭐ Estelar':`Batalla ${i+1}`)]; if(t==='dem') return [...ev.rounds.map((R,i)=>R.length===1?'Final':(R.length===2?'Semifinales':(R.length===4?'Cuartos':'Octavos'))), ...(ev.rank?['Ranking']:[])]; return BIG_STEPS[t]; }
+function bigNext(ev, tab){ const t=udef(ev.key).big||'dem', S=bigSteps(ev); if(t==='wr') return tab+1===S.length-1?'Ver la estelar':'Siguiente batalla'; if(t==='dem') return S[tab+1]==='Ranking'?'Ver el ranking':(S[tab+1]==='Final'?'Jugar la final':'Jugar '+S[tab+1].toLowerCase()); return BIG_NEXT[t][tab]; }
+function openBig(key, day){ const s=cur(); const ev=bigEv(s.year,key,day); if(!ev) return; ev.presented=true; advance('day'); if(!ev.played) return; if(!ev.big){ showUnder(key,day); return; } ev.step=0; state.ui.bigTab=0; showBig(s.year,key,day); }
+function bigTab(year, key, day, i){ const ev=bigEv(year,key,day); if(!ev) return; if(ev.step!=null){ if(i>ev.step+1) return; ev.step=Math.max(ev.step,i); if(ev.step>=bigSteps(ev).length-1){ delete ev.step; save(); } } state.ui.bigTab=i; showBig(year,key,day); }
+function bigSkip(year, key, day){ const ev=bigEv(year,key,day); if(!ev) return; delete ev.step; save(); state.ui.bigTab=bigSteps(ev).length-1; showBig(year,key,day); }
+function fsLine(ids, size){ return ids.map(id=>`<span class="bg-p" onclick="showFreestyler('${id}')">${miniAvatar(id,size||22)}${fnameH(id)}</span>`).join(''); }
+function bgDuel(a, b, w, mid, sub){ return `<div class="fwc-box bg-duel"><div class="fwc-tie"><div class="l ${w==='a'?'w':''}">${a}</div><div class="fwc-sc">${mid||'vs'}</div><div class="r ${w==='b'?'w':''}">${b}</div></div>${sub?`<div class="fwc-duels">${sub}</div>`:''}</div>`; }
+function bgKO(m){ return bgDuel(fsLine([m.a]), fsLine([m.b]), m.result.winner===m.a?'a':'b', null, m.result.tiebreak?'<span>Tras réplica</span>':''); }
+function bgChamp(txt, ids, name){ return `<div class="fwc-champ"><small>🏆 ${txt}</small>${name?`<div class="c">${name}</div>`:''}<div class="fwc-faces">${ids.map(id=>`<div onclick="showFreestyler('${id}')">${miniAvatar(id,56)}${fnameH(id)}</div>`).join('')}</div></div>`; }
+function godTieHtml(ev, m, t){ const N=i=>{ const T=ev.T[i]; return T.c?`${flagH(T.c)} ${esc(T.n)}`:esc(T.n); }; return `${t?`<h4 class="bg-h">${t}</h4>`:''}`+bgDuel(N(m.a), N(m.b), m.w===m.a?'a':'b', `<small>${(m.pa/1000).toLocaleString('es-ES')}-${(m.pb/1000).toLocaleString('es-ES')}</small>`, GOD_D[ev.fmt].map((D,i)=>`<span>${D.n}: ${ev.fmt==='3v3'?flagH(ev.T[m.d[i]?m.a:m.b].c):esc(fname(ev.T[m.d[i]?m.a:m.b].ids[0]))}</span>`).join('')); }
+function wrName(x, size){ const p=wrP(x); return p.id ? `<span class="bg-p" onclick="showFreestyler('${p.id}')">${miniAvatar(p.id,size||26)}${flagH(p.c)} ${esc(p.n)}</span>` : `<span class="bg-p">${whoAv({n:p.n},size||26)}${flagH(p.c)} ${esc(p.n)}</span>`; }
+function wrSide(T, size){ return T.map(x=>wrName(x,size)).join(''); }
+function wrHtml(ev, m, open){ const C=WR_CFG[ev.key]; const nm=T=>T.map(x=>esc(wrP(x).n)).join(' y ');
+  if(!open) return `<div class="fwc-box bg-duel ${m.star?'star':''}">${m.star?'<h4>⭐ Batalla estelar</h4>':''}<div class="fwc-tie"><div class="l w">${wrSide(m.a)}</div><div class="fwc-sc">vs</div><div class="r w">${wrSide(m.b)}</div></div></div>`;
+  return `<div class="fwc-champ wr"><small>${m.star?'⭐ Batalla estelar':'Batalla escrita'} · 3 rounds</small><div class="wr-vs"><div class="${m.w==='a'?'w':''}">${wrSide(m.a,58)}</div><b>${m.sc[0]}-${m.sc[1]}</b><div class="${m.w==='b'?'w':''}">${wrSide(m.b,58)}</div></div></div>
+    <div class="fwc-box">${m.r.map((p,i)=>`<div class="wr-r"><span>${C.rounds[i]}</span><b class="${p>50?'w':''}">${p}%</b><i><em style="width:${p}%"></em></i><b class="${p<50?'w':''}">${100-p}%</b></div>`).join('')}
+    <p class="step-note" style="margin:8px 0 0">Para el público gana <b>${nm(m[m.w])}</b> (${Math.max(...m.sc)}-${Math.min(...m.sc)}) · ${fmtViews(m.views)} de visitas${m[m.w].some(x=>fby(x))?` · +${m.star?8:5} de hype`:''}</p></div>`; }
+function bigInfo(ev){ const k=ev.key; return k==='u_sup' ? '24 MCs de toda América y España en Lima. Primero, tres rondas de 2 vs 2 con parejas distintas en las que cada uno suma sus propios puntos; los 8 mejores pasan a los cruces de 1 vs 1.'
+  : k==='u_god' ? 'Una gira de tres fechas por distintas ciudades con tabla general y una gran final. Un año va por selecciones de 3 (1 vs 1, 2 vs 2 y 3 vs 3) y al siguiente es el All Stars por duplas.'
+  : WR_CFG[k] ? WR_CFG[k].txt : k==='u_dem_ar' ? 'La DEM en Argentina se juega por duplas: 8 parejas a eliminatorias de 2 vs 2.' : `Fecha ${ev.n} de la temporada: ${DEM_NAME[ev.mode||'clasica']}. Se suman puntos para el ranking y los 16 mejores juegan la final de la DEM.`; }
+function showBig(year, key, day){ const ev=bigEv(year,key,day); if(!ev) return; const def=udef(key), t=def.big||'dem'; const close='<button class="btn" onclick="closeModal()">Cerrar</button>';
+  const head=`<div class="fwc-head"><img src="${ulogo(key)||''}" alt=""><div><h3>${def.name}${ev.n?' · Fecha '+ev.n:''} ${year}</h3><small>${bigWhere(ev)?`📍 ${esc(bigWhere(ev))} · `:''}${fmtDay(year,ev.day)}${ev.mode&&ev.played?' · '+DEM_NAME[ev.mode]:''}${ev.fmt?(ev.fmt==='3v3'?' · Selecciones 3 vs 3':' · All Stars 2 vs 2'):''}</small></div></div>`;
+  if(!ev.played){ openModal(`${head}<p>${bigInfo(ev)}</p><p class="step-note">Es una competición externa: no puedes poner jornadas ese día.</p><div class="modal-actions">${close}</div>`, true); return; }
+  const S=bigSteps(ev), lastI=S.length-1, lock=ev.step!=null, tab=Math.min(state.ui.bigTab==null?lastI:state.ui.bigTab, lock?ev.step:lastI); let body=''; const g=x=>`<div class="fwc-grid">${x}</div>`;
+  if(t==='sup'){ const B=ev.bracket.rounds;
+    if(tab===0) body=`<p class="step-note">${bigInfo(ev)}</p><div class="un-people">${ev.participants.map(id=>`<span class="un-p">${miniAvatar(id,24)} ${flagH(fby(id).country)} ${fnameH(id)}${ev.def===id?' <small>(vigente)</small>':''}</span>`).join('')}</div>`;
+    else if(tab===1) body=ev.duos.map((R,i)=>`<h4 class="bg-h">Ronda ${i+1}</h4>${g(R.map(m=>bgDuel(fsLine(m.a,20), fsLine(m.b,20), m.w, `<small>${m.sa.toLocaleString('es-ES')}-${m.sb.toLocaleString('es-ES')}</small>`)).join(''))}`).join('');
+    else if(tab===2) body=`<p class="step-note">Cada MC suma las notas del jurado y 3 puntos por cada 2 vs 2 ganado. Pasan los 8 primeros (en rojo).</p><div class="fwc-box"><table class="standings"><thead><tr><th>#</th><th>MC</th><th class="num">G</th><th class="num">Pts</th></tr></thead><tbody>${ev.tab.map((r,i)=>`<tr class="${i<8?'q':'rel'}"><td class="pos">${i+1}</td><td><span class="bg-p">${miniAvatar(r.id,22)}${flagH((fby(r.id)||{}).country)} ${fnameH(r.id)}</span></td><td class="num">${r.w}</td><td class="num pts">${r.pts.toLocaleString('es-ES')}</td></tr>`).join('')}</tbody></table></div>`;
+    else if(tab<lastI) body=g(B[tab-3].map(bgKO).join(''));
+    else body=bgChamp('Campeón de Supremacía MC',[ev.champion])+g(`<div><h4 class="bg-h">Final</h4>${bgKO(B[2][0])}</div><div><h4 class="bg-h">Tercer puesto</h4>${bgKO(ev.bracket.third)}</div><div class="fwc-box"><h4>Premios</h4><div class="sum-row"><span>🥇 ${fnameH(ev.champion)}</span><span>+10 hype · +4 fama</span></div><div class="sum-row"><span>🥈 ${fnameH(ev.runnerUp)}</span><span>+5 hype · +2 fama</span></div><div class="sum-row"><span>🥉 ${fnameH(ev.third)}</span><span>+3 hype · +1 fama</span></div></div>`); }
+  else if(t==='god'){ const N=T=>T.c?`${flagH(T.c)} ${esc(T.n)}`:esc(T.n);
+    if(tab===0) body=`<p class="step-note">${bigInfo(ev)}</p>${g(ev.T.map(T=>`<div class="fwc-box"><h4>${N(T)}</h4>${fwcTrio(T.ids)}</div>`).join(''))}`;
+    else if(tab<=3){ const D=ev.dates[tab-1]; body=`<p class="step-note">📍 ${esc(D.city)} · ${ev.fmt==='3v3'?'1 vs 1: 1.000 puntos · 2 vs 2: 1.500 · 3 vs 3: 2.000':'Cada batalla reparte 3.500 puntos: 1.500 el 2 vs 2, 1.000 la réplica y 1.000 el minuto final'}. El marcador va en miles.</p>${g(D.m.map(m=>godTieHtml(ev,m)).join(''))}`; }
+    else if(tab===4) body=`<p class="step-note">Los cuatro primeros (en rojo) juegan las semifinales en ${esc(ev.city)}.</p><div class="fwc-box"><table class="standings"><thead><tr><th>#</th><th>Equipo</th><th class="num">G</th><th class="num">P</th><th class="num">Puntos</th></tr></thead><tbody>${ev.tab.map((r,i)=>`<tr class="${i<4?'q':'rel'}"><td class="pos">${i+1}</td><td>${N(ev.T[r.i])}</td><td class="num">${r.w}</td><td class="num">${r.l}</td><td class="num pts">${nf4(r.pts)}</td></tr>`).join('')}</tbody></table></div>`;
+    else if(tab===5) body=g(ev.semis.map(m=>godTieHtml(ev,m)).join(''));
+    else body=bgChamp('Campeones de la God Level', ev.champs, ev.fmt==='3v3'?N(ev.T[ev.fin.w]):'')+g(`<div>${godTieHtml(ev,ev.fin,'Final')}</div><div class="fwc-box"><h4>Premios</h4><div class="sum-row"><span>⭐ MVP</span><b>${fnameH(ev.mvp)}</b></div><div class="sum-row"><span>🥇 ${N(ev.T[ev.fin.w])}</span><span>+8 hype · +3 fama</span></div><div class="sum-row"><span>🥈 ${N(ev.T[ev.fin.l])}</span><span>+4 hype · +2 fama</span></div></div>`); }
+  else if(t==='wr') body = tab===0 ? `<p class="step-note">${bigInfo(ev)}</p>${ev.card.slice().reverse().map(m=>wrHtml(ev,m)).join('')}` : wrHtml(ev, ev.card[tab-1], true);
+  else { const R=ev.rounds[tab];
+    if(R){ body=(tab===0?`<p class="step-note">${bigInfo(ev)}</p>`:'')+(R.length===1?bgChamp(ev.champs.length>1?'Campeones':'Campeón', ev.champs):'')+g(R.map(m=>bgDuel(fsLine(m.a), fsLine(m.b), m.w)).join('')); }
+    else body=`<p class="step-note">Campeón 40.000 puntos · finalista 25.000 · semifinales 15.000 · cuartos 8.000 · octavos 3.000. Los 16 primeros juegan la final.</p><div class="fwc-box"><table class="standings"><tbody>${ev.rank.map(([id,p],i)=>`<tr class="q"><td class="pos">${i+1}</td><td><span class="bg-p">${miniAvatar(id,22)}${fnameH(id)}</span></td><td class="num pts">${nf4(p)}</td></tr>`).join('')}</tbody></table></div>`; }
+  const J=`${year},'${key}',${day}`;
+  openModal(`${head}<div class="hs-tabs">${S.map((x,i)=>`<button class="hs-tab ${i===tab?'on':''} ${lock&&i>ev.step?'off':''}" ${lock&&i>ev.step?'disabled':`onclick="bigTab(${J},${i})"`}>${x}</button>`).join('')}</div>${body}
+    <div class="modal-actions">${lock?`<button class="btn" onclick="bigSkip(${J})">Ir al final</button><button class="btn primary" onclick="bigTab(${J},${tab+1})">${bigNext(ev,tab)}</button>`:close}</div>`, 'fwc'); }
+// quién ha ganado, en una línea (calendario y avisos)
+function underWin(ev, h){ const e=h?fnameH:fname, x=h?esc:(t=>t); if(ev.podium) return (h?flagH(ev.podium[0])+' ':'')+x(ev.podium[0]); if(ev.champs&&ev.champs.length) return ev.champs.map(e).join(' y ');
+  if(ev.card){ const m=ev.card[ev.card.length-1]; return x(wrP(m[m.w][0]).n); } return ev.champion?e(ev.champion):''; }
+/* ---- palmarés de las ligas de batallas escritas: sus estelares ---- */
+function wrStars(key){ const cut=realCut(); const E=(REAL_WR[key]||[]).filter(r=>realY(r[0])<cut).map(([l,a,b,city])=>({l, a:{n:a,id:(realFs(a)||{}).id}, b:{n:b,id:(realFs(b)||{}).id}, city, real:true}));
+  state.seasons.forEach(s=>{ const ev=(s.under||[]).find(e=>e.key===key && e.card); if(!ev) return; const m=ev.card[ev.card.length-1]; const P=x=>{ const p=wrP(x); return {n:p.n,id:p.id}; }; E.push({l:String(s.year), a:P(m.a[0]), b:P(m.b[0]), city:ev.city, w:m.w, day:ev.day}); }); return E; }
+function wrPalCard(c){ const E=wrStars(c.key), l=E[E.length-1]; const n=w=>w.id?fnameH(w.id):esc(w.n);
+  return `<div class="pal-card" onclick="showPalmares('${c.key}')"><div class="pal-logo">${compLogo(c,72)}</div><div class="pal-name">${esc(c.name)}</div><div class="pal-last">${l?`⭐ ${n(l.a)} vs ${n(l.b)} <small>${l.l}</small>`:'<small>Aún sin batallas</small>'}</div><button class="btn small pal-btn">Ver estelares${E.length?` · ${E.length}`:''}</button></div>`; }
+function showWrPal(key){ const E=wrStars(key), d=udef(key); const n=(e,k)=>`<span class="${e.w&&e.w!==k?'off':''}">${whoH(e[k])}</span>`;
+  openModal(`<div class="pal-head"><img src="${ulogo(key)}" alt="" style="width:56px;height:56px"><div><h3 style="margin:0">${esc(d.name)}</h3><small class="step-note">${E.length} batalla${E.length===1?'':'s'} estelar${E.length===1?'':'es'}</small></div></div>
+    <p class="step-note">En las batallas escritas no hay jurado ni campeón oficial. Aquí quedan los duelos estelares; en los de tu partida se marca con quién se quedó el público.</p>
+    <div class="pal-rank">${E.slice().reverse().map(e=>`<div class="pal-row ${e.real?'':'mine'}"><span class="pal-pos yr">${esc(e.l)}</span>${whoAv(e.a,34)}<span class="pal-who"><span>${n(e,'a')} vs ${n(e,'b')}</span><small>📍 ${esc(e.city||'')} · ${e.real?'histórico real':`gana ${esc(e[e.w].n)} según el público`}</small></span>${whoAv(e.b,34)}</div>`).join('')}</div>
+    <div class="modal-actions"><button class="btn primary" onclick="closeModal()">Cerrar</button></div>`); }
+
 function isWeekday(y,d){ const w=dayToDate(y,d).getUTCDay(); return w>=1 && w<=5; }
 function underGenerate(s, from){
   const y=s.year, diy=daysInYear(y); from=from||0;
@@ -5235,7 +5431,7 @@ function underGenerate(s, from){
   const mm=shuffle([...Array(12).keys()].filter(m=>monthOf(y,Math.max(from,0))<=m)); let n=0;
   for(const m of mm){ if(n>=3) break; const d=pickDay(m); if(d!=null){ ev.push({key:MFU.key, day:d, played:false, n:++n}); } }
   s.under=ev.sort((a,b)=>a.day-b.day); let k=0; s.under.forEach(e=>{ if(e.key===MFU.key) e.n=++k; });
-  fwcEnsure(s, from);
+  fwcEnsure(s, from); bigEnsure(s, from);
 }
 function underByDay(s){ const m={}; (s.under||[]).forEach(e=>m[e.day]=e); return m; }
 function underEligible(f, def){
@@ -5250,6 +5446,7 @@ function runUnder(s, ev, d){
   const def=udef(ev.key);
   if(def.royal) return runRoyal(s, ev, d);
   if(def.fwc) return runFWC(s, ev, d);
+  if(def.big==='sup') return runSup(s, ev, d); if(def.big==='god') return runGod(s, ev, d); if(def.big==='wr') return runWr(s, ev, d); if(def.big==='dem' || ev.key==='u_dem_ar') return runDem(s, ev, d);
   if(ev.key===MFU.key){
     const byN=l=>l.map(n=>state.freestylers.find(f=>!f.custom && f.name===n)).filter(Boolean);
     const pool=state.freestylers.filter(f=>fsFlag(f,'mfu')); const es=pool.filter(f=>fHome(f)==='España'), intl=pool.filter(f=>fHome(f)!=='España');   // al azar entre los marcados como Monster
@@ -5268,10 +5465,11 @@ function runUnder(s, ev, d){
   addLog(s, d, `🟢 <b>${fname(r.champion)}</b> gana la ${def.name} ante ${fname(r.runnerUp)} (+${hy} de hype).`, 'rb');
 }
 function underDraw(ev){ const def=udef(ev.key); let ids; if(def.u2) return under2Draw(ev, def);
+  if(def.key==='u_dem'){ const q=demFinalIds(); if(q && q.length>=16){ ev.participants=q; return q; } }
   if(def.perCountry){ const s=cur(); const i=state.seasons.indexOf(s); const pv=i>0 ? state.seasons[i-1] : null;
-    // BDM Internacional: el campeón vigente (la primera temporada, Anubis) + los campeones de las BDM nacionales + uno por país hasta 16
-    const pe=pv && (pv.under||[]).find(e=>e.key==='u_bdm' && e.champion); const champ = pe && fby(pe.champion) ? pe.champion : (state.freestylers.find(f=>f.name==='Anubis')||{}).id;
-    const nat=(s.under||[]).filter(e=>e.played && e.champion && (udef(e.key)||{}).bdm).map(e=>e.champion).filter(id=>fby(id));
+    // BDM y Gold Battle Internacional: el campeón vigente (la primera temporada, el real) + los campeones de las BDM nacionales + uno por país hasta 16
+    const pe=pv && (pv.under||[]).find(e=>e.key===def.key && e.champion); const champ = pe && fby(pe.champion) ? pe.champion : (realFs(def.goldi?'Chang':'Filósofo')||{}).id;
+    const nat=(s.under||[]).filter(e=>e.played && e.champion && (def.goldi ? e.key==='u_gold' : (udef(e.key)||{}).bdm)).map(e=>e.champion).filter(id=>fby(id));
     ids=[]; if(champ) ids.push(champ); nat.forEach(id=>{ if(!ids.includes(id)) ids.push(id); }); ev.qual={champ, nat:nat.slice()};
     const usedC=new Set(nat.map(id=>fby(id).country)); const by={}; state.freestylers.filter(f=>!ids.includes(f.id) && !usedC.has(f.country) && underEligible(f,def)).forEach(f=>{ (by[f.country]=by[f.country]||[]).push(f); });
     shuffle(Object.keys(by)).forEach(c=>{ if(ids.length<16) ids.push(underPick(by[c],1)[0]); });
@@ -5318,6 +5516,7 @@ function openRoyal(day){ const s=cur(); const ev=(s.under||[]).find(e=>e.key==='
 function showUnder(key, day){
   if(key===FWC.key){ showFWC(cur().year); return; }
   const s=cur(); const ev=(s.under||[]).find(e=>e.key===key && e.day===day); if(!ev) return; const def=udef(key);
+  if(ev.big || (!ev.played && (def.big || key==='u_dem_ar'))){ state.ui.bigTab=null; showBig(s.year, key, day); return; }
   let body='';
   if(!ev.played) body=`<p class="step-note">Se juega el ${fmtDay(s.year,ev.day)}. Es una competición externa: no puedes poner jornadas ese día.</p>`;
   else if(ev.table) body=`<p class="step-note">Liga de 10, todos contra todos. Solo se publica la clasificación. Los 3 primeros suben (+hype, +2 de nivel y +2 de fama) y los 3 últimos bajan.</p>${royalTableHtml(ev)}`;
@@ -6071,7 +6270,7 @@ let CAL_ANIM=null;
 function nextStopDay(s, mode){
   const diy=daysInYear(s.year); const d0=s.day;
   if(mode==='year'){ const v=rbOn(s)&&!s.rb.inter.voted ? s.rb.inter.voteDay : null; return (v!=null && v>=d0) ? v : diy-1; }
-  const days=[...seasonEvents(s).map(e=>e.day), ...Object.keys(fuByDay(s)).map(Number), ...rbEventsList(s).map(e=>e.day), ...((s.streams||[]).filter(x=>!x.done).map(x=>x.day)), ...((s.exEvents||[]).filter(x=>!x.done).map(x=>x.day)), ...((s.uq||[]).filter(x=>!x.done).map(x=>x.day)), ...(s.under||[]).filter(x=>!x.played && (!s.skipUnder || x.key===FWC.key)).map(x=>x.day)];
+  const days=[...seasonEvents(s).map(e=>e.day), ...Object.keys(fuByDay(s)).map(Number), ...rbEventsList(s).map(e=>e.day), ...((s.streams||[]).filter(x=>!x.done).map(x=>x.day)), ...((s.exEvents||[]).filter(x=>!x.done).map(x=>x.day)), ...((s.uq||[]).filter(x=>!x.done).map(x=>x.day)), ...(s.under||[]).filter(x=>!x.played && (!s.skipUnder || underStar(x.key))).map(x=>x.day)];
   if(!s.uqInit) days.push(d0);
   s.activeKeys.forEach(k=>{ const L=s.leagues[k]; if(!L||L.finished||isWS(k)||L.played>=nJ(k)-1||(L.uaChk&&L.uaChk[L.played])) return; const nd=L.dates.slice().sort((a,b)=>a-b)[L.played]; if(nd!=null) days.push(Math.max(d0, nd-5)); });
   s.activeKeys.forEach(k=>{ const L=s.leagues[k]; if(!L||L.finished||!L.manual||L.confirmed[L.played]) return; const nd=L.dates.slice().sort((a,b)=>a-b)[L.played]; if(nd!=null) days.push(Math.max(d0, nd-PAIR_DEADLINE)); });
@@ -7152,6 +7351,17 @@ var SPEAKERS=[
   {name:'Clipper',    cost:700,  country:'Uruguay',   fx:'exfee',  v:0.05, vf:0.025, txt:'Las exhibiciones cuestan un {m} menos'},
   {name:'Marina',     cost:1000, country:'España',    fx:'gap',    v:10,   vf:5,     txt:'Las jornadas pueden estar {n} días más separadas sin perder hype'},
   {name:'Mbaka',      cost:2000, country:'España',    fx:'ptb',    v:0.04, vf:0.02,  txt:'Los competidores suben de nivel: {p} de PTB en las jornadas'},
+  {name:'Kathya',     cost:1800, country:'El Salvador', fx:'views', v:0.05, vf:0.025, txt:'{p} de visitas en las batallas'},
+  {name:'Mati Ortega', cost:1200, country:'Chile',    fx:'stream', v:0.05, vf:0.025, txt:'Las jornadas son más amenas: {p} de probabilidad de que los streamers hablen bien de tu jornada'},
+  {name:'JP El Residente', cost:1200, country:'Colombia', fx:'salary', v:0.03, vf:0.01, txt:'Reduce el salario de los competidores un {m}'},
+  {name:'Mcias',      cost:1000, country:'Perú',      fx:'spons',  v:0.05, vf:0.03,  txt:'{p} de ganancias de los patrocinadores'},
+  {name:'Arci',       cost:1000, country:'Colombia',  fx:'stream', v:0.05, vf:0.025, txt:'Las jornadas son más amenas: {p} de probabilidad de que los streamers hablen bien de tu jornada'},
+  {name:'Cax',        cost:1000, country:'Argentina', fx:'gap',    v:10,   vf:5,     txt:'Las jornadas pueden estar {n} días más separadas sin perder hype'},
+  {name:'Natan',      cost:900,  country:'Perú',      fx:'gap',    v:10,   vf:5,     txt:'Las jornadas pueden estar {n} días más separadas sin perder hype'},
+  {name:'Pluzito',    cost:800,  country:'Argentina', fx:'stream', v:0.04, vf:0.02,  txt:'Las jornadas son más amenas: {p} de probabilidad de que los streamers hablen bien de tu jornada'},
+  {name:'Pepe Flama', cost:800,  country:'Chile',     fx:'exfee',  v:0.05, vf:0.025, txt:'Las exhibiciones cuestan un {m} menos'},
+  {name:'Bana',       cost:800,  fs:true,             fx:'refuse', v:0.05, vf:0.03,  txt:'Los competidores que rechazan la FMS tienen {p} de probabilidad de aceptar'},
+  {name:'Meteoro',    cost:700,  country:'Nicaragua', fx:'exfee',  v:0.05, vf:0.025, txt:'Las exhibiciones cuestan un {m} menos'},
 ];
 function spkBy(n){ return SPEAKERS.find(x=>x.name===n); }
 function spkFs(sp){ return sp.fs ? state.freestylers.find(f=>nrm(f.name)===nrm(sp.name)) : null; }
@@ -7231,6 +7441,11 @@ var DJS=[
   {name:'Dj Ozetak',    cost:900,   country:'España',    fx:'exptb',     v:0.10, vf:0.05, txt:'{p} de PTB en las batallas de exhibición'},
   {name:'Dj Affair',    cost:1500,  country:'España',    fx:'locptb',    v:0.08, vf:0.04, txt:'{p} de PTB para los competidores locales'},
   {name:'Dj Sonicko',   cost:1000,  country:'México',    fx:'forptb',    v:0.08, vf:0.04, txt:'{p} de PTB para los competidores extranjeros'},
+  {name:'Nexxa',        cost:2500,  country:'España',    fx:'mvphype',   v:15,   vf:8,    txt:'El MVP de cada jornada gana +{n} de hype'},
+  {name:'Azerbeats',    cost:1800,  country:'Chile',     fx:'spons',     v:0.06, vf:0.03, txt:'{p} de ganancias de los patrocinadores'},
+  {name:'DJ Zkrach',    cost:1300,  country:'Perú',      fx:'ytmoney',   v:0.12, vf:0.06, txt:'Beats sin copyright: {p} de ganancias por visitas de YouTube'},
+  {name:'Dj Homie',     cost:900,   country:'Nicaragua', fx:'locptb',    v:0.06, vf:0.03, txt:'{p} de PTB para los competidores locales'},
+  {name:'DJ Solares',   cost:600,   country:'EEUU',      fx:'fcost',     v:0.04, vf:0.02, txt:'Los freestylers extranjeros cuestan un {m} menos'},
 ];
 function djBy(n){ return DJS.find(x=>x.name===n); }
 function djImg(d){ const k='dj_'+d.name.toLowerCase().replace(/[^a-z]/g,''); return (typeof EXTRA_IMG!=='undefined' && EXTRA_IMG[k]) || null; }
@@ -7363,6 +7578,36 @@ var JUDGES=[
   {name:'Sebas Arias', country:'Colombia', cost:900, likes:['Punchline','Flow']},
   {name:'Hellmunth', country:'Colombia', cost:1000, likes:['Ingenio','Teatral']},
   {name:'Elevn', cost:1000, likes:['Punchline','Teatral']},
+  {name:'Akapellah', cost:4000, likes:['Métrico','Flow']},
+  {name:'Yoiker', cost:900, likes:['Ingenio','Punchline']},
+  {name:'Skiper', cost:1200, likes:['Punchline','Coherencia']},
+  {name:'Lobo Estepario', cost:1500, likes:['Poético','Punchline']},
+  {name:'Jota', cost:1500, likes:['Ingenio','Coherencia']},
+  {name:'Hampper', country:'Perú', cost:600, likes:['Punchline','Teatral']},
+  {name:'3 Segundos', country:'Perú', cost:600, likes:['Flow','Showman']},
+  {name:'Joro', country:'Perú', cost:400, likes:['Métrico','Coherencia']},
+  {name:'Noult', cost:600, likes:['Punchline','Ingenio']},
+  {name:'Eude', country:'España', cost:400, likes:['Coherencia','Métrico']},
+  {name:'Babi BlackBull', country:'España', cost:500, likes:['Flow','Teatral']},
+  {name:'CNO', country:'Argentina', cost:600, likes:['Punchline','Flow']},
+  {name:'Gabino', country:'Argentina', cost:400, likes:['Métrico','Ingenio']},
+  {name:'Juan Ortelli', country:'Argentina', cost:900, likes:['Poético','Coherencia']},
+  {name:'Tom Crowley', cost:900, likes:['Ingenio','Teatral']},
+  {name:'Airon', cost:800, likes:['Flow','Showman']},
+  {name:'RBN', cost:700, likes:['Punchline','Ingenio']},
+  {name:'Django', cost:500, likes:['Métrico','Flow']},
+  {name:'Big Killa', country:'Colombia', cost:600, likes:['Punchline','Showman']},
+  {name:'Biancucci', country:'Colombia', cost:400, likes:['Coherencia','Ingenio']},
+  {name:'Afromak', country:'Colombia', cost:400, likes:['Flow','Poético']},
+  {name:'Yartzi', cost:1000, likes:['Punchline','Ingenio']},
+  {name:'Link One', cost:800, likes:['Flow','Punchline']},
+  {name:'Aldahir', cost:500, likes:['Ingenio','Showman']},
+  {name:'Shield Master', cost:400, likes:['Punchline','Teatral']},
+  {name:'KDT', cost:400, likes:['Flow','Métrico']},
+  {name:'Cehzar', cost:300, likes:['Coherencia','Poético']},
+  {name:'UFO', cost:300, likes:['Disonante','Flow']},
+  {name:'Jafet', cost:300, likes:['Ingenio','Coherencia']},
+  {name:'Switch', cost:500, likes:['Métrico','Punchline']},
 ];
 var JD_QUESADA_NO=['Piezas','Tess La'];
 function jdBy(n){ return JUDGES.find(x=>x.name===n); }
@@ -8549,13 +8794,95 @@ function histMatch(m){ const r=m.result; const wa=r&&r.winner===m.a, wb=r&&r.win
     ${r&&(m.lb||m.views)?`<div class="match-result" style="margin-top:2px"><span>${esc(m.lb||'')}</span><span>${m.views?'▶ '+fmtViews(m.views):''}</span></div>`:''}</div>`; }
 
 /* =========================================================================
+   PALMARÉS REAL: campeones de verdad de cada competición, antes de que empiece tu partida.
+   [edición, campeón(es), nota]. Solo están las ediciones con un campeón publicado; lo que no se sabe no se inventa.
+========================================================================= */
+const REAL_PAL={
+  fms_espana:[['2017','Chuty'],['2018','Chuty'],['2019','Chuty'],['2020/21','Bnet'],['2022/23','Gazir'],['2023/24','Gazir'],['2024/25','Chuty'],['2025/26','Chuty']],
+  fms_argentina:[['2018','Wos'],['2019','Trueno'],['2020/21','Stuart'],['2022/23','Papo'],['2023/24','Larrix'],['2024/25','Mecha'],['2025/26','Stuart']],
+  fms_mexico:[['2019','Aczino'],['2020/21','Rapder'],['2022/23','Aczino'],['2023/24','Lobo Estepario'],['2024/25','Rapder'],['2025/26','Jony Beltrán']],
+  fms_chile:[['2019','Teorema'],['2020/21','Nitro'],['2022/23','Nitro'],['2023/24','El Menor'],['2024/25','El Menor'],['2025/26','El Menor']],
+  fms_peru:[['2020/21','Jaze'],['2022/23','Jaze'],['2023/24','Skill'],['2024/25','Skill'],['2025/26','KG','torneo clasificatorio']],
+  fms_colombia:[['2022/23','Valles-T'],['2023/24','Valles-T'],['2024/25','Chang'],['2025/26','Gazir']],
+  fms_caribe:[['2023/24','Letra'],['2024/25','Kodigo'],['2025/26','Éxodo Lirical','torneo clasificatorio']],
+  fms_ws:[['2024/25','Chuty'],['2025/26','Gazir']],
+  fms_internacional:[['2019/20','Aczino'],['2020/21','Gazir'],['2022/23','Chuty'],['2023/24','Larrix'],['2024/25','Aczino'],['2025/26','Aczino']],
+  fms_under:[['2024/25','Nez','España'],['2024/25','Abel','Argentina'],['2024/25','Elemece','Chile'],['2024/25','Fórmula','Perú'],
+    ['2025/26','Ibán','España'],['2025/26','Rife','Argentina'],['2025/26','Dalia','México'],['2025/26','Destello','Chile'],['2025/26','Dima','Colombia'],['2025/26','JC Snake','Perú']],
+  rb_int:[['2005','Frescolate'],['2006','Rayden'],['2007','Link One'],['2008','Hadrian'],['2009','Noult'],['2013','Dtoke'],['2014','Invert'],['2015','Arkano'],['2016','Skone'],['2017','Aczino'],['2018','Wos'],['2019','Bnet'],
+    ['2020','Rapder'],['2021','Aczino'],['2022','Aczino'],['2023','Chuty'],['2024','Chuty & Gazir','título compartido'],['2025','Fat N','edición especial «Nueva Historia»'],['2026','El Menor']],
+  rb_esp:[['2005','Zatu'],['2006','Rayden'],['2007','Noult'],['2008','Piezas'],['2009','Arkano'],['2013','Chuty'],['2014','Invert'],['2015','Arkano'],['2016','Skone'],['2017','Chuty'],['2018','Bnet'],['2019','Zasko'],['2020','Skone'],
+    ['2021','Gazir'],['2022','Blon'],['2023','Chuty'],['2024','Gazir'],['2025','Bnet']],
+  rb_arg:[['2005','Frescolate & PMO','empate'],['2006','CNO'],['2007','C-Bos'],['2008','Obie'],['2012','Tata'],['2013','Dtoke'],['2014','G Sony'],['2015','Dtoke'],['2016','Papo'],['2017','Wos'],['2018','Dozer'],['2019','Trueno'],
+    ['2020','Tata'],['2021','Klan'],['2022','Mecha'],['2023','Jesse Pungaz'],['2024','Stuart'],['2025','Larrix'],['2026','Mecha']],
+  rb_chi:[['2006','Insano'],['2007','Esnou'],['2008','Basek'],['2012','Cristofebril'],['2013','Stigma'],['2014','Kaiser'],['2015','Tom Crowley'],['2016','Drose'],['2017','Pepe Grillo'],['2018','Pepe Grillo'],['2019','Teorema'],
+    ['2020','Acertijo'],['2021','Basek'],['2022','Jokker'],['2023','Nitro'],['2024','El Menor'],['2025','Teorema']],
+  rb_mex:[['2006','T-Killa'],['2007','Eptos'],['2008','Hadrian'],['2013','Jony Beltrán'],['2014','Aczino'],['2015','Aczino'],['2016','Jony Beltrán'],['2017','Aczino'],['2018','Rapder'],['2019','Lobo Estepario'],['2020','Rapder'],
+    ['2021','Skiper'],['2022','Yoiker'],['2023','Yoiker'],['2024','Rapder'],['2025','Fat Tony'],['2026','Fat Tony']],
+  rb_col:[['2006','Candy Man'],['2007','Jannibal'],['2008','MC Mena'],['2012','Aczino'],['2013','Doggy Fresh'],['2014','Big Killa'],['2016','Valles-T'],['2017','Elevn'],['2018','Valles-T'],['2019','Carpediem'],['2020','Elevn'],
+    ['2021','Marithea'],['2022','Carpediem'],['2023','Carpediem'],['2024','Valles-T'],['2025','Valles-T'],['2026','Marithea']],
+  rb_per:[['2006','Raper One'],['2007','D Negro'],['2008','3 Segundos'],['2012','Hampper'],['2013','Stick'],['2014','Carlitos'],['2015','Jota'],['2016','Jota'],['2017','Choque'],['2018','Jaze'],['2019','Litzen'],['2020','Stick'],
+    ['2021','Stick'],['2022','Choque'],['2023','Jota'],['2024','Katacrist'],['2025','Almendrades'],['2026','Nekroos']],
+  rb_usa:[['2006','Sammy Cultura'],['2008','Sammy Cultura'],['2019','Yartzi'],['2020','Yartzi'],['2021','Reverse'],['2022','Oner'],['2023','Reverse'],['2024','AdonysX'],['2025','Reverse']],
+  rb_sud:[['2024','Chang'],['2025/26','Lancer Lirical'],['2026','Black Code']],
+  rb_cen:[['2006','Junior'],['2007','Junior'],['2022','Éxodo Lirical'],['2023','SNK'],['2024','Éxodo Lirical'],['2025/26','Androide'],['2026','Gabriel']],
+  rb_plz:[['2025/26','Fat N','Bogotá'],['2026','Hammer','Lima']],
+  u_sup:[['2015','Aczino'],['2016','Stick'],['2017','Aczino'],['2018','Chuty'],['2019','Aczino'],['2021','Chuty'],['2022','Chuty'],['2024','Mecha'],['2026','KG']],
+  u_god:[['2014','Akapellah','1 vs 1'],['2015','Aczino','1 vs 1'],['2016','Kaiser','1 vs 1'],['2017','Aczino','1 vs 1'],['2018','Skone','1 vs 1'],['2018','Kaiser & Teorema & Nitro','3 vs 3 · Chile'],['2019','Choque & Jaze & Nekroos','3 vs 3 · Perú'],
+    ['2019','Aczino & Chuty','All Stars 2 vs 2'],['2020','Chuty & Skone','All Stars 2 vs 2'],['2021','Chuty & Gazir','Grand Slam · España'],['2022','Chuty & Marithea','All Stars 2 vs 2'],['2022','Lobo Estepario','1 vs 1']],
+  u_goldi:[['2019','Gavyria'],['2020','Mnak'],['2023/24','Chang']],
+  u_dem:[['2017','Acertijo'],['2018','Rodamiento'],['2019','Jokker'],['2021','Anubis'],['2026','Mecha','fecha internacional']],
+  u_dem_ar:[['2022','Klan','fecha 1'],['2023','Abel & Santiki','última fecha · duplas'],['2025','Acru & Serg Soul','«El regreso» · duplas']],
+  u_cuna:[['2023','MKS','fecha 1']],
+  u_gr:[['2017','Nasher'],['2018','Vivi'],['2019','Mnak'],['2024','Navas'],['2025','Vivi']],
+  u_chess:[['2026','Fat Tony']],
+  u_bdm:[['2014','Sador'],['2015','Aczino'],['2016','Teorema'],['2017','Aczino'],['2018','Chuty'],['2021','Chuty'],['2022/23','Le33'],['2023/24','Joqerr'],['2024/25','Filósofo']],
+  u_bdm_es:[['2016','Hander'],['2017','Walls'],['2018','Chuty'],['2019','Mnak'],['2020','Sara Socas'],['2022','Skiper'],['2023/24','Mario VI'],['2024/25','Fabiuki']],
+  u_bdm_ar:[['2016','Klan'],['2019','Wolf'],['2020/21','Jaff']],
+  u_bdm_mx:[['2016','Dominic'],['2017','Dominic'],['2018','Moks'],['2019','B One'],['2021/22','Majestic'],['2022','Majestic'],['2023/24','RC'],['2024/25','Azuky'],['2025/26','Fat Tony']],
+  u_bdm_cl:[['2011','Radamanthys'],['2012','Intakto'],['2013','Kaiser'],['2014','Kodigo'],['2015','Doble N'],['2016','Teorema'],['2017','Ricto'],['2018','Acertijo'],['2019','Acertijo'],['2021/22','Joqerr'],['2023/24','Joqerr'],['2024/25','Anubis']],
+  u_bdm_pe:[['2016','Nekroos'],['2017','Stick'],['2018','Nekroos'],['2019','Stick'],['2024/25','KG']],
+  u_bdm_co:[['2016','Ñko'],['2017','RBN'],['2018','RBN'],['2019','Ñko'],['2020','Daigman'],['2022','Coloso'],['2023/24','MC Mat']],
+  u_cf_es:[['2019/20','Mnak'],['2020/21','Sara Socas'],['2021/22','Jesús LC'],['2023/24','NQP']],
+  u_cf_ar:[['2019/20','Mecha'],['2020/21','Larrix'],['2021/22','Alkoy'],['2023/24','Barto']],
+  u_cf_mx:[['2020/21','Dante'],['2021/22','Ari Carrillo'],['2023/24','Red One']],
+  u_cf_cl:[['2020/21','Rodamiento'],['2021/22','El Menor'],['2023/24','99']],
+  u_cf_pe:[['2023/24','Problema$']],
+  u_cf_co:[['2023/24','Gafas']],
+  u_gold:[['2016','Juan SNK'],['2018/19','Santi'],['2021','Hander'],['2022','Jesús LC'],['2023','Le33'],['2024/25','Sawi Elekipo']],
+  u_gdl:[['2019','Aczino','internacional'],['2020','Aczino','internacional']],
+  u_ddf:[['2017','Nitro','internacional'],['2018','RBN','internacional'],['2019','Cacha','internacional'],['2021','Litzen','final de Perú'],['2026','Erreka','internacional']],
+  u_rtb:[['2026','KG']],
+  u_rsg:[['2025','Bross']],
+};
+const REAL_FWC=[['2026','Argentina','México',['Stuart','Mecha','Larrix']]];
+// en las ligas de batallas escritas no hay jurado ni campeón oficial: lo que queda para la historia son los duelos estelares
+const REAL_WR={
+  u_bzk:[['2024','Chili Parker','G Sony','Buenos Aires'],['2025','Aczino','Chili Parker','Buenos Aires'],['2026','Aczino','Muelas de Gallo','Ciudad de México'],['2026','Chili Parker','Replik','Buenos Aires']],
+  u_l16:[['2014','Aczino','T-Killa','Ciudad de México'],['2015','Aczino','Akapellah','Ciudad de México'],['2018','Aczino','Sipo','Ciudad de México']],
+};
+const REAL_NOTE={ u_royal:'La Royal League de verdad se estrenó en Valencia en noviembre de 2026 y su primera temporada sigue en marcha: todavía no tiene campeón.' };
+const REAL_ALIAS={'Eptos':'Eptos Uno'};
+let _realIdx=null;
+function realFs(n){ const S=state.freestylers; if(!_realIdx || _realIdx.S!==S || _realIdx.n!==S.length){ const m=new Map(); S.forEach(f=>{ const k=nrm(f.name); if(!f.custom && !f.plaza && !m.has(k)) m.set(k,f); }); _realIdx={S, n:S.length, m}; }
+  return _realIdx.m.get(nrm(n)) || (REAL_ALIAS[n] && _realIdx.m.get(nrm(REAL_ALIAS[n]))) || null; }
+function realY(l){ const y=parseInt(l,10); return /\//.test(l) ? y+0.5 : y; }
+function realCut(){ return state.seasons.length ? Math.min(...state.seasons.map(s=>s.year)) : 2027; }   // desde que empieza tu partida, la historia la escribes tú
+let _realMemo=null;
+function realTitles(key){ const cut=realCut(), n=state.freestylers.length; if(!_realMemo || _realMemo.cut!==cut || _realMemo.n!==n || _realMemo.S!==state.freestylers) _realMemo={cut, n, S:state.freestylers, m:{}};
+  return _realMemo.m[key] || (_realMemo.m[key]=(REAL_PAL[key]||[]).filter(r=>realY(r[0])<cut).map(([l,w,note])=>({l, y:realY(l), note:note||'', who:w.split(' & ').map(n=>{ const f=realFs(n); return {n, id:f?f.id:null}; })}))); }
+function whoH(w){ return w.id && fby(w.id) ? `<b onclick="closeModal(); showFreestyler('${w.id}')">${fnameH(w.id)}</b>` : `<b class="off">${esc(w.n)}</b>`; }
+function whoAv(w, size){ return w.id && fby(w.id) ? miniAvatar(w.id,size) : `<span class="mini-avatar ghost" style="width:${size}px;height:${size}px;font-size:${Math.round(size*0.45)}px">${esc(w.n[0])}</span>`; }
+
+/* =========================================================================
    PALMARÉS: todas las competiciones y sus campeones (ranking de títulos)
 ========================================================================= */
 function palmaresComps(){
   const L=LEAGUES.filter(d=>!d.sbx || isSandbox() || state.seasons.some(o=>(o.activeKeys||[]).includes(d.key))).map(d=>({key:d.key, name:d.name, kind:'fms'}));
   return [...L, {key:WS.key, name:WS.name, kind:'fms'}, {key:INTL.key, name:INTL.name, kind:'intl'}, {key:FWC.key, name:FWC.name, kind:'fwc'}, {key:'fms_under', name:'FMS Under', kind:'fu'},
-    ...RB_NATS.map(d=>({key:d.key, name:d.name, kind:'rb'})), {key:RB_INT.key, name:RB_INT.name, kind:'rbi'},
-    ...UNDER_DEFS.map(d=>({key:d.key, name:d.name, kind:'under'})), ...UNDER2_DEFS.map(d=>({key:d.key, name:d.name, kind:'under'}))];
+    ...RB_NATS.map(d=>({key:d.key, name:d.name, kind:'rb'})), {key:RB_PLZ.key, name:RB_PLZ.name, kind:'rb'}, {key:RB_INT.key, name:RB_INT.name, kind:'rbi'},
+    ...BIG_DEFS.filter(d=>d.big!=='dem').map(d=>({key:d.key, name:d.name, kind:d.big==='wr'?'wr':'under', grp:d.big==='wr'?null:'big'})),
+    ...UNDER_DEFS.map(d=>({key:d.key, name:d.name, kind:'under', grp:d.key==='u_bdm'?'big':null})), ...UNDER2_DEFS.map(d=>({key:d.key, name:d.name, kind:'under'}))];
 }
 function compChampions(c){
   const out=[];
@@ -8565,46 +8892,58 @@ function compChampions(c){
     else if(c.kind==='intl'){ id=s.intl && s.intl.champion; }
     else if(c.kind==='rb'){ if(rbOn(s)){ const e=s.rb.events.find(x=>x.key===c.key); if(e && e.played) id=e.champion; } }
     else if(c.kind==='rbi'){ if(rbOn(s)) id=s.rb.inter.champion; }
-    else if(c.kind==='under'){ const e=(s.under||[]).find(x=>x.key===c.key && x.champion); if(e) id=e.champion; }
-    else if(c.kind==='fu'){ Object.keys(s.leagues||{}).forEach(k=>{ const fu=s.leagues[k].fu; if(fu && fu.played && fu.champion && fby(fu.champion)) out.push({id:fu.champion, year:s.year, lk:k}); }); return; }
+    else if(c.kind==='under'){ const e=(s.under||[]).find(x=>x.key===c.key && (x.champion || (x.champs && x.champs.length))); if(e){ if(e.champs){ e.champs.forEach(x=>{ if(fby(x)) out.push({id:x, year:s.year, note:e.podium?e.podium[0]:''}); }); return; } id=e.champion; } }
+    else if(c.kind==='fu'){ Object.keys(s.leagues||{}).forEach(k=>{ const fu=s.leagues[k].fu; if(fu && fu.played && fu.champion && fby(fu.champion)) out.push({id:fu.champion, year:s.year, lk:k, note:ldef(k).name.replace(/^FMS\s*/,'')}); }); return; }
     if(id && fby(id)) out.push({id, year:s.year}); });
   return out; }
-function compLogo(c, size){ const im = c.kind==='fu' ? (EXTRA_IMG.fms_under||null) : c.kind==='rb'||c.kind==='rbi' ? RB_LOGO : (c.kind==='under'||c.kind==='fwc' ? ulogo(c.key) : LOGOS[c.key]);
+function compLogo(c, size){ const im = c.kind==='fu' ? (EXTRA_IMG.fms_under||null) : c.kind==='rb'||c.kind==='rbi' ? RB_LOGO : (c.kind==='under'||c.kind==='fwc'||c.kind==='wr' ? ulogo(c.key) : LOGOS[c.key]);
   if(im) return `<img src="${im}" alt="" style="width:${size}px;height:${size}px">`;
   const d=c.kind==='under'?udef(c.key):ldef(c.key); return `<span class="pal-badge" style="width:${size}px;height:${size}px;background:${(d&&(d.badge||d.color))||'#333'};color:${(d&&d.fg)||'#fff'}">${esc((d&&d.short)||'')}</span>`; }
+// ediciones de una competición, de la primera a la última: las reales y las de tu partida
+function palEditions(c){ const E=realTitles(c.key).map(r=>({l:r.l, y:r.y, note:r.note, who:r.who, real:true})); const g={};
+  compChampions(c).forEach(x=>{ const k=x.year+(x.lk||''); if(!g[k]){ g[k]={l:String(x.year), y:x.year, note:x.note||'', who:[], real:false}; E.push(g[k]); } g[k].who.push({n:fname(x.id), id:x.id}); });
+  return E.map((e,i)=>[e,i]).sort((a,b)=>a[0].y-b[0].y || a[1]-b[1]).map(x=>x[0]); }
 function renderPalmares(){
-  const groups=[['FMS',['fms','intl','fwc','fu']],['Red Bull Batalla',['rb','rbi']],['Competiciones under',['under']]];
+  const groups=[['FMS',c=>['fms','intl','fwc','fu'].includes(c.kind)],['Red Bull Batalla',c=>c.kind==='rb'||c.kind==='rbi'],['Grandes internacionales',c=>c.grp==='big'],['Batallas escritas',c=>c.kind==='wr'],['Competiciones under',c=>c.kind==='under' && !c.grp]];
   const comps=palmaresComps();
   return `<div class="detail-head"><h1>Palmarés</h1></div>
-  <p class="step-note">Los campeones de cada competición en tu partida. Toca una para ver el ranking de títulos.</p>
-  ${groups.map(([t,kinds])=>`<div class="section-title"><h2>${t}</h2></div><div class="pal-grid">${comps.filter(c=>kinds.includes(c.kind)).map(c=>{ const ch=compChampions(c); const last=ch[ch.length-1]; if(c.kind==='fwc') return fwcPalCard(c);
-    return `<div class="pal-card ${c.kind==='rb'||c.kind==='rbi'?'rb':''} ${c.kind==='intl'||c.kind==='rbi'?'big':''}" onclick="showPalmares('${c.key}')">
+  <p class="step-note">La historia real de cada competición hasta ${realCut()-1} y, desde ahí, los campeones de tu partida. Toca una para ver el ranking de títulos y el año a año.</p>
+  ${groups.map(([t,ok])=>`<div class="section-title"><h2>${t}</h2></div><div class="pal-grid">${comps.filter(ok).map(c=>{ if(c.kind==='fwc') return fwcPalCard(c); if(c.kind==='wr') return wrPalCard(c);
+    const E=palEditions(c); const last=E[E.length-1];
+    return `<div class="pal-card ${c.kind==='rb'||c.kind==='rbi'?'rb':''} ${c.kind==='intl'||c.kind==='rbi'||c.grp==='big'?'big':''}" onclick="showPalmares('${c.key}')">
       <div class="pal-logo">${compLogo(c,72)}</div><div class="pal-name">${esc(c.name)}</div>
-      <div class="pal-last">${last?`🏆 ${fnameH(last.id)} <small>${last.year}</small>`:'<small>Aún sin campeón</small>'}</div>
-      <button class="btn small pal-btn">Ver palmarés${ch.length?` · ${ch.length}`:''}</button></div>`; }).join('')}</div>`).join('')}`;
+      <div class="pal-last">${last?`🏆 ${last.who.map(w=>w.id?fnameH(w.id):esc(w.n)).join(' y ')} <small>${last.l}</small>`:`<small>${c.kind==='under'&&!REAL_NOTE[c.key]?'Sin historial fiable':'Aún sin campeón'}</small>`}</div>
+      <button class="btn small pal-btn">Ver palmarés${E.length?` · ${E.length}`:''}</button></div>`; }).join('')}</div>`).join('')}`;
 }
+function palTab(key, t){ state.ui.palTab=t; showPalmares(key); }
 function showPalmares(key){
   if(key===FWC.key){ showFWCPal(); return; }
-  const c=palmaresComps().find(x=>x.key===key); if(!c) return; const ch=compChampions(c);
-  const by={}; ch.forEach(x=>{ (by[x.id]=by[x.id]||[]).push(x.year); });
-  const rows=Object.entries(by).map(([id,ys])=>({id, n:ys.length, ys, last:Math.max(...ys)})).sort((a,b)=>b.n-a.n || b.last-a.last || fname(a.id).localeCompare(fname(b.id),'es'));
+  const c=palmaresComps().find(x=>x.key===key); if(!c) return; if(c.kind==='wr'){ showWrPal(key); return; }
+  const E=palEditions(c); const nR=E.filter(e=>e.real).length, nG=E.length-nR; const by={};
+  E.forEach(e=>e.who.forEach(w=>{ const k=w.id||('n:'+nrm(w.n)); const r=by[k]=by[k]||{w, n:0, ys:[], last:0}; r.n++; r.last=e.y; r.ys.push(e.real?esc(e.l):`<span class="pal-mine">${esc(e.l)}</span>`); }));
+  const rows=Object.values(by).sort((a,b)=>b.n-a.n || b.last-a.last || a.w.n.localeCompare(b.w.n,'es'));
   let pos=0, prev=null; rows.forEach((r,i)=>{ if(r.n!==prev){ pos=i+1; prev=r.n; } r.pos=pos; });
-  openModal(`<div class="pal-head">${compLogo(c,56)}<div><h3 style="margin:0">${esc(c.name)}</h3><small class="step-note">${ch.length} edición${ch.length===1?'':'es'} · ${rows.length} campeón${rows.length===1?'':'es'} distinto${rows.length===1?'':'s'}</small></div></div>
-    ${rows.length?`<div class="pal-rank">${rows.map(r=>`<div class="pal-row ${r.pos===1?'top':''}"><span class="pal-pos">${r.pos}</span>${miniAvatar(r.id,34)}<span class="pal-who"><b onclick="closeModal(); showFreestyler('${r.id}')">${fnameH(r.id)}</b><small>${flagH(fby(r.id).country)} ${esc(fby(r.id).country)} · ${r.ys.slice().sort((a,b)=>a-b).join(', ')}</small></span><span class="pal-n">${'🏆'.repeat(Math.min(r.n,3))}${r.n>3?'':''}<b>${r.n}</b></span></div>`).join('')}</div>`
-      : '<div class="ach-empty"><span>🏆</span><b>Todavía no hay campeones</b><small>Cuando se dispute esta competición en tu partida aparecerá aquí su palmarés.</small></div>'}
+  const t=state.ui.palTab==='year'?'year':'rank'; const fl=w=>{ const f=w.id&&fby(w.id); return f?`${flagH(f.country)} ${esc(f.country)} · `:''; };
+  const body = t==='rank'
+    ? rows.map(r=>`<div class="pal-row ${r.pos===1?'top':''}"><span class="pal-pos">${r.pos}</span>${whoAv(r.w,34)}<span class="pal-who">${whoH(r.w)}<small>${fl(r.w)}${r.ys.join(', ')}</small></span><span class="pal-n">${'🏆'.repeat(Math.min(r.n,3))}<b>${r.n}</b></span></div>`).join('')
+    : E.slice().reverse().map(e=>`<div class="pal-row ${e.real?'':'mine'}"><span class="pal-pos yr">${esc(e.l)}</span>${e.who.slice(0,1).map(w=>whoAv(w,34)).join('')}<span class="pal-who"><span>${e.who.map(whoH).join(' · ')}</span><small>${e.note?esc(e.note)+' · ':''}${e.real?'histórico real':'en tu partida'}</small></span></div>`).join('');
+  openModal(`<div class="pal-head">${compLogo(c,56)}<div><h3 style="margin:0">${esc(c.name)}</h3><small class="step-note">${E.length} ${E.length===1?'edición':'ediciones'}${nR&&nG?` (${nR} reales y ${nG} de tu partida)`:''} · ${rows.length} ${rows.length===1?'campeón distinto':'campeones distintos'}</small></div></div>
+    ${REAL_NOTE[key]&&!nG?`<p class="step-note">${REAL_NOTE[key]}</p>`:''}
+    ${rows.length?`<div class="hs-tabs"><button class="hs-tab ${t==='rank'?'on':''}" onclick="palTab('${key}','rank')">🏆 Más títulos</button><button class="hs-tab ${t==='year'?'on':''}" onclick="palTab('${key}','year')">📅 Año a año</button></div><div class="pal-rank">${body}</div>`
+      : `<div class="ach-empty"><span>🏆</span><b>Todavía no hay campeones</b><small>${REAL_NOTE[key]?'':'No hay un registro público y fiable de sus campeones reales. '}Cuando se dispute en tu partida aparecerá aquí su palmarés.</small></div>`}
     <div class="modal-actions"><button class="btn primary" onclick="closeModal()">Cerrar</button></div>`);
 }
 
 /* ---------- palmarés de un competidor (en su ficha), con los logos ---------- */
 function fsPalmaresHtml(id){
-  const comps=[...palmaresComps(), {key:RB_PLZ.key, name:RB_PLZ.name, kind:'rb'}, {key:MFU.key, name:MFU.name, kind:'under'}];
-  const items=comps.map(c=>({c, ys:compChampions(c).filter(x=>x.id===id).map(x=>x.year)})).filter(x=>x.ys.length);
-  const mv=mvpCountOf(id); const tot=items.reduce((a,x)=>a+x.ys.length,0);
-  return `<div class="fs-pal"><div class="fs-pal-h"><span>🏆 Palmarés</span><b>${tot} título${tot===1?'':'s'}${mv?` · ⭐ ${mv} MVP${mv===1?'':'s'}`:''}</b></div>
-    ${items.length?`<div class="fs-pal-grid">${items.map(x=>`<div class="fs-pal-item ${x.c.kind==='intl'||x.c.kind==='rbi'?'big':''}" title="${esc(x.c.name)}">
-      <div class="fs-pal-logo">${compLogo(x.c,46)}${x.ys.length>1?`<span class="fs-pal-x">×${x.ys.length}</span>`:''}</div>
-      <div class="fs-pal-name">${esc(x.c.name)}</div><div class="fs-pal-ys">${x.ys.slice().sort((a,b)=>a-b).join(' · ')}</div></div>`).join('')}</div>`
-      : '<div class="step-note" style="margin:4px 0 0">Todavía sin títulos en tu partida.</div>'}</div>`;
+  const comps=palmaresComps().filter(c=>c.kind!=='wr'); comps.push({key:MFU.key, name:MFU.name, kind:'under'});
+  const items=comps.map(c=>({c, ys:compChampions(c).filter(x=>x.id===id).map(x=>x.year).sort((a,b)=>a-b), re:(c.kind==='fwc'?realFwc().filter(r=>r.ids.includes(id)).map(r=>r.l):realTitles(c.key).filter(r=>r.who.some(w=>w.id===id)).map(r=>r.l))})).filter(x=>x.ys.length||x.re.length);
+  const mv=mvpCountOf(id); const mine=items.reduce((a,x)=>a+x.ys.length,0), tot=mine+items.reduce((a,x)=>a+x.re.length,0);
+  return `<div class="fs-pal"><div class="fs-pal-h"><span>🏆 Palmarés</span><b>${tot} título${tot===1?'':'s'}${mine?` · ${mine} en tu partida`:''}${mv?` · ⭐ ${mv} MVP${mv===1?'':'s'}`:''}</b></div>
+    ${items.length?`<div class="fs-pal-grid">${items.map(x=>{ const n=x.ys.length+x.re.length; return `<div class="fs-pal-item ${x.c.kind==='intl'||x.c.kind==='rbi'?'big':''}" title="${esc(x.c.name)}">
+      <div class="fs-pal-logo">${compLogo(x.c,46)}${n>1?`<span class="fs-pal-x">×${n}</span>`:''}</div>
+      <div class="fs-pal-name">${esc(x.c.name)}</div><div class="fs-pal-ys">${[...x.re.map(esc), ...x.ys.map(y=>`<span class="pal-mine">${y}</span>`)].join(' · ')}</div></div>`; }).join('')}</div>${mine?'<div class="step-note" style="margin:6px 0 0">En dorado, los ganados en tu partida.</div>':''}`
+      : '<div class="step-note" style="margin:4px 0 0">Todavía sin títulos.</div>'}</div>`;
 }
 /* ---------- ranking histórico de MVPs de jornada (todas tus ligas, desde la primera temporada) ---------- */
 function allMVPs(){ const out=[]; state.seasons.forEach(s=>{ Object.keys(s.leagues||{}).forEach(k=>{ if(!(s.activeKeys||[]).includes(k)) return; const L=s.leagues[k];
@@ -8882,11 +9221,11 @@ function ascAwardUnder(s, ev){ if(ascOf(s).mode!=='rank') return; ASC_GAIN={};
 function ascGainRows(s, ev){ const G=ev && ev.ascGain; if(!G) return []; const nat=natKeys(s);
   return Object.entries(G).map(([id,pts])=>({id, pts, k:ascLeagueOf(fby(id))})).filter(r=>fby(r.id) && nat.includes(r.k) && !s.leagues[r.k].competitors.includes(r.id)).sort((a,b)=>b.pts-a.pts); }
 function showAscGain(key, day){ const s=cur(); const rb=isRB(key); const ev=rb ? rbEvent(s,key) : (s.under||[]).find(e=>e.key===key && (day==null || e.day===day)); if(!ev || !ev.played) return; const rows=ascGainRows(s, ev); const def=rb ? rbdef(key) : udef(key);
-  const champs=new Set(ev.battles ? ev.battles.map(m=>m.result.winner) : [ev.champion]);
+  const champs=new Set(ev.battles ? ev.battles.map(m=>m.result.winner) : (ev.champs||[ev.champion]));
   const allIds=ev.battles ? ev.battles.flatMap(m=>[m.a,m.b]) : (ev.participants||[]);
   const tot=rows.reduce((a,r)=>a+r.pts,0);
   openModal(`<h3 class="ag-title">${(rb?RB_LOGO:ulogo(key))?`<img class="un-logo" src="${rb?RB_LOGO:ulogo(key)}" alt="">`:''}${esc(def.name)}${ev.n?' #'+ev.n:''} · ⬆️ Ascenso</h3>
-    ${ev.battles?'':`<div class="ag-champ">👑 <b>${fnameH(ev.champion)}</b> gana la ${esc(def.name)}${ev.runnerUp?` ante ${fnameH(ev.runnerUp)}`:''}</div>`}
+    ${ev.battles?'':`<div class="ag-champ">👑 <b>${(ev.champs||[ev.champion]).map(fnameH).join(' y ')}</b> gana${(ev.champs||[]).length>1?'n':''} la ${esc(def.name)}${ev.runnerUp?` ante ${fnameH(ev.runnerUp)}`:''}</div>`}
     ${rows.length?`<div class="ag-list">${rows.map((r,i)=>`<div class="ag-row ${champs.has(r.id)?'champ':''}"><span class="ag-pos">${i+1}</span>${miniAvatar(r.id,28)}<span class="ag-who"><b>${fnameH(r.id)}${rqMark(r.id)}${champs.has(r.id)?' <span class="ag-crown" title="Campeón">👑</span>':''}</b><small>${flagH(fby(r.id).country)} cuenta para ${leagueDot(r.k,14)} ${esc(ldef(r.k).short)} · total ${((s.ascPts||{})[r.id]||0).toLocaleString('es-ES')}</small></span><span class="ag-pts">+${r.pts.toLocaleString('es-ES')}</span></div>`).join('')}</div>
       <div class="ag-sum"><span>Puntos repartidos</span><b>+${tot.toLocaleString('es-ES')}</b></div>`
       : '<p class="step-note">Nadie de esta competición suma para el ascenso de tus FMS (o ya compiten en ellas).</p>'}
@@ -9297,12 +9636,12 @@ function seasonChampList(s){ const out=[];
     else if(c.kind==='fwc'){ const e=fwcEv(s); if(e && e.podium) out.push({c, id:e.champs[0], team:e.podium[0], year:s.year, name:c.name}); return; }
     else if(c.kind==='rb'){ if(rbOn(s)){ const e=s.rb.events.find(x=>x.key===c.key); if(e && e.played) id=e.champion; } }
     else if(c.kind==='rbi'){ if(rbOn(s)) id=s.rb.inter.champion; }
-    else if(c.kind==='under'){ const e=(s.under||[]).find(x=>x.key===c.key && x.champion); if(e) id=e.champion; }
+    else if(c.kind==='under'){ const e=(s.under||[]).find(x=>x.key===c.key && (x.champion || (x.champs||[]).length)); if(e && e.champs && e.champs.length>1){ out.push({c, id:e.champs[0], ids:e.champs, name:c.name}); return; } if(e) id=e.champion || e.champs[0]; }
     else if(c.kind==='fu'){ Object.keys(s.leagues||{}).forEach(k=>{ const fu=s.leagues[k].fu; if(fu && fu.played && fu.champion && fby(fu.champion)) out.push({c, id:fu.champion, name:fuDef(k).name}); }); return; }
     if(id && fby(id)) out.push({c, id, name:c.name}); });
   return out; }
 function seasonChampsHtml(s){ const L=seasonChampList(s); if(!L.length) return '';
-  return `<div class="section-title"><h2>🏆 Campeones de ${s.year}</h2></div><div class="sc-grid">${L.map(x=>`<div class="sc-item">${compLogo(x.c,30)}<div class="sc-txt"><small>${esc(x.name)}</small>${x.team?`<b onclick="showFWC(${x.year})">${flagH(x.team)} ${esc(x.team)}</b>`:`<b onclick="showFreestyler('${x.id}')">${fnameH(x.id)}</b>`}</div></div>`).join('')}</div>`; }
+  return `<div class="section-title"><h2>🏆 Campeones de ${s.year}</h2></div><div class="sc-grid">${L.map(x=>`<div class="sc-item">${compLogo(x.c,30)}<div class="sc-txt"><small>${esc(x.name)}</small>${x.team?`<b onclick="showFWC(${x.year})">${flagH(x.team)} ${esc(x.team)}</b>`:x.ids?`<b>${x.ids.map(i=>`<span onclick="showFreestyler('${i}')">${fnameH(i)}</span>`).join(' y ')}</b>`:`<b onclick="showFreestyler('${x.id}')">${fnameH(x.id)}</b>`}</div></div>`).join('')}</div>`; }
 function ascSeasonHtml(s, compact){ const a=ascOf(s); if(a.mode==='off') return '<p class="step-note">Esta temporada no había ascenso.</p>';
   const keys=(s.activeKeys||[]).filter(k=>!isWS(k) && s.leagues[k]);
   const blocks=keys.map(k=>{ const L=s.leagues[k]; let body='';
@@ -9489,7 +9828,7 @@ function teamRQSelect(s){ if(s.teamRQ || ascOf(s).mode!=='rank') return; const n
   if(!ok.length) return; const ids=shuffle(ok).slice(0, 4).map(f=>f.id); s.teamRQ={ids, shown:false};
   uqPush(s, {day:teamRQDay(s), type:'teamrq', key:nat[0]}); }
 // se anuncia antes de la primera competición en la que influye (Under o Red Bull nacional)
-function teamRQDay(s){ const days=[...(s.under||[]).filter(e=>e.key!==MFU.key && e.key!==FWC.key && !e.played).map(e=>e.day), ...(rbOn(s)? (s.rb.events||[]).map(e=>e.day) : [])].filter(d=>d!=null && d>0);
+function teamRQDay(s){ const days=[...(s.under||[]).filter(e=>e.key!==MFU.key && !underStar(e.key) && !e.played).map(e=>e.day), ...(rbOn(s)? (s.rb.events||[]).map(e=>e.day) : [])].filter(d=>d!=null && d>0);
   return days.length ? Math.max(1, Math.min(...days)-1) : 1; }
 function teamRQFixDay(s){ const ev=(s.uq||[]).find(x=>x.type==='teamrq' && !x.done); if(ev) ev.day=Math.min(ev.day, teamRQDay(s)); }
 function rqUnderInject(ev, def, ids){ const s=cur(); if(!s || !s.teamRQ || !def || def.key===MFU.key) return;

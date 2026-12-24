@@ -2,12 +2,18 @@
 
 ## Versión modificada (sobre la 1.2.4)
 **Nuevo**
+- **Palmarés real**: cada competición enseña sus campeones de verdad hasta que empieza tu partida, y desde ahí los tuyos. Con ranking de títulos, año a año y en la ficha de cada competidor. Si no hay un registro público fiable, se dice.
+- **Supremacía MC** (24 MCs en Lima, fase de 2 vs 2 y cruces de 1 vs 1), **God Level** (gira de tres fechas con tabla y final: un año por selecciones de 3 y al siguiente por duplas), **Liga Bazooka** y **Línea Dieciséis** (batallas escritas a tres rounds, sin jurado: decide el público) y **Gold Battle Internacional**.
+- **DEM Battles** pasa a ser una temporada: tres fechas (random, duplas y clásica) que dan puntos, y final para los 16 mejores. **DEM Argentina** se juega por duplas.
+- 49 competidores nuevos (605 en total): todos los países hispanohablantes del Mundial tienen ya 10 o más. Nivel, fama y estilo son estimaciones.
+- 11 hosts, 5 DJs y 30 jurados nuevos.
 - **Freestyle World Cup**: mundial por selecciones cada diciembre. 20 países, 3 freestylers por equipo y tres duelos en cada cruce (1 vs 1, 2 vs 2 y 3 vs 3). Con grupos, eliminatorias, MVP y palmarés.
 - 12 competiciones Under nuevas, las plazas del circuito Red Bull: God Size, Entre Freestyle, Funko Battles, Raptablo, Hypnotic Palace, La Federación, 24 Almas Freestyle, Carolina Style, Rap Sin Groserías, Bienvenidos al Underground, Skill Master Freestyle League y LV RAP.
 - 54 competidores nuevos (556 en total), con los primeros de EEUU. Nivel, fama y estilo son estimaciones.
 - Filtros por estilo y precio en Freestylers, y dinero en millones.
 
 **Cambios**
+- El vigente campeón de la primera BDM Internacional es Filósofo (antes Anubis). Suben Gabriel y Aldahir, y Jorge Mauro pasa a ser cubano (sigue compitiendo como español).
 - **Reputación** (Empresario): cada estrella exige un mínimo al cerrar la temporada (40, 220, 500, 950 y 1600). Si no llegas, te quedas igual; nunca se pierde lo ganado.
 - **Economía** (Empresario, desde la primera estrella): cada jornada cuesta más cuantas más estrellas y ligas tienes, y el hype de cada liga sube o baja según su cartel.
 - **Caras vistas**: el público se cansa si más de 4 competidores repiten por tercera temporada seguida o más en la misma liga. Se avisa al fichar.
