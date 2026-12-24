@@ -5,7 +5,7 @@
 - **Temporada real 2026/27**: al crear partida puedes entrar el 24 de diciembre de 2026 con todo lo jugado ya registrado: jornadas y votos de las cinco FMS, clasificaciones, MVP, nacionales de Red Bull, Freestyle World Cup y otras competiciones. Eliges la FMS que diriges (España, Argentina, México, Chile o Colombia; en Sandbox, varias). El PTB de cada batalla se estima a partir de los totales oficiales y las fechas sin anunciar las pone el juego.
 - **Urban Roosters**: las FMS que no llevas tú se juegan igualmente, con su plantilla, sus jornadas, su clasificación, sus MVP y sus ascensos y descensos. Se siguen desde Ligas, Calendario e Inicio. Si no llegas a cuatro ligas, el Internacional lo organizan ellos.
 - **Tres competiciones más**: **Red Bull 5 Vidas** (dos ediciones por temporada, 5 MCs con 5 vidas), **Red Bull Mundial por Equipos** (4 selecciones de 3 MCs) y **Combate Mortal Freestyle** (16 MCs).
-- 50 competidores nuevos (655 en total). Otros 19 que no tenían ninguna foto pública dejan su sitio a MCs de su país más conocidos.
+- 69 competidores más (674 en total): 50 de los más importantes que faltaban y 19 que compiten en la temporada real (Buiza, Aaronrap, Yung Banas, Corban, Spook, Parna, Once, RGB, NSP, Lucio, Mitze, Thodal, Jazz, Hunter, Nacho Artyz, Dinamita, Emblema, Reilly y Big Soto). Otros 17 que no tenían ninguna foto pública dejan su sitio a MCs de su país más conocidos.
 - Fotos para todos los hosts, DJs y jurados y para todos los competidores menos ocho de Nicaragua y Honduras.
 - Cada competición tiene su página, que se abre desde el calendario: cuadro como el de Red Bull, duelos con foto, equipos y parejas juntos, y sus últimos campeones.
 - **Inicio** enseña las próximas fechas de todas las ligas y competiciones, y cada ficha tiene la agenda del competidor.
@@ -23,7 +23,10 @@
 - **Calendario**: cada competición cae en su época real del año, en fin de semana y sin pisarse con las demás. El calendario automático ya no deja huecos en rojo entre fechas, y el margen depende de cuántas ligas llevas. Aparecen todas las competiciones, también la Liga Bazooka.
 - **La CPU decide quién va a cada competición** según su nivel, su momento, lo activo que está de verdad, su agenda y si se le ha quedado pequeña. Los carteles se anuncian dos semanas antes y el campeón vuelve casi siempre a defender el título.
 - **Música y freestyle**: quien vive de la música y ya no batalla (Ysy A, Duki, Wos, Trueno, Paulo Londra…) casi nunca acepta. Quien hace música pero sigue compitiendo (Valles-T) va con normalidad. Se ve en la ficha y al fichar.
-- **Calificaciones**: nivel, fama y estilo revisados en 208 competidores. Quien compite mucho fuera de las FMS no pierde fama, y el hype se enfría entre temporadas.
+- **Calificaciones**: nivel y fama revisados en 208 competidores. Quien compite mucho fuera de las FMS no pierde fama, y el hype se enfría entre temporadas.
+- **Resultados reales**: Ander 2K, RSK (Rony RSK), KDT RSD (KDT), Abel de Ecuador (Abel EC), Vilardy, Black Hawk (Blackhawk) y Juana (Juanaalk) salían como si no estuvieran en el juego. Ahora son una sola ficha con todo su historial, también en las partidas ya empezadas.
+- El buscador encuentra a cada competidor por sus otros nombres y sin importar espacios ni puntos. Vilardy y Ander 2K llevan ya su nombre bien escrito.
+- Actividad al día en 31 competidores que esta temporada han jugado el Mundial, el Torneo de Plazas o Supremacía, o están en las nacionales de Red Bull.
 - La subida de hype de las primeras temporadas depende del cartel que fiches.
 - Las partidas ocupan menos de la mitad.
 - El vigente campeón de la primera BDM Internacional es Filósofo (antes Anubis). Suben Gabriel y Aldahir, y Jorge Mauro pasa a ser cubano (sigue compitiendo como español).

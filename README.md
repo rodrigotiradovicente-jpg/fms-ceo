@@ -40,7 +40,7 @@ Descarga **`index.html`** y ábrelo con Chrome, Edge, Firefox o Safari. Funciona
 ## 🏆 Qué incluye
 - **Temporada real 2026/27**: puedes empezar con la liga ya en marcha, con todas sus batallas, jornadas y clasificaciones, o desde cero.
 - **Ligas nacionales**: España, Argentina, México, Chile, Perú, Colombia y Caribe, más la **FMS Internacional** y la **FMS World Series**.
-- **655 freestylers** reales, cada uno con su nivel, fama, hype y estilo (Punchline, Ingenio, Métrico, Flow, Showman, Disonante, Teatral, Coherencia, Poético).
+- **674 freestylers** reales, cada uno con su nivel, fama, hype y estilo (Punchline, Ingenio, Métrico, Flow, Showman, Disonante, Teatral, Coherencia, Poético).
 - **Jornadas en directo** con formato corto y largo (Easy, Hard, Temáticas, Random, Minutos, Deluxe), réplicas y PTB.
 - **Urban Roosters** lleva las FMS que no controlas tú: se juegan solas y puedes seguirlas.
 - **Red Bull Batalla** (nacionales, Torneo de Plazas, Internacional, 5 Vidas y Mundial por Equipos), la **Freestyle World Cup** y más de 50 competiciones (God Level, Supremacía MC, Liga Bazooka, DEM, BDM, Gold Battle, Combate Mortal…).
