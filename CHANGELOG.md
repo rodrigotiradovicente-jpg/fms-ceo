@@ -7,6 +7,7 @@
 - **DEM Battles** pasa a ser una temporada: tres fechas (random, duplas y clásica) que dan puntos, y final para los 16 mejores. **DEM Argentina** se juega por duplas.
 - 49 competidores nuevos (605 en total): todos los países hispanohablantes del Mundial tienen ya 10 o más. Nivel, fama y estilo son estimaciones.
 - 11 hosts, 5 DJs y 30 jurados nuevos.
+- Fotos de 68 competidores que no tenían y de 23 hosts, DJs y jurados (perfiles públicos de Freestyle Stats y la wiki de rap). Quedan 35 competidores poco conocidos con su inicial.
 - **Freestyle World Cup**: mundial por selecciones cada diciembre. 20 países, 3 freestylers por equipo y tres duelos en cada cruce (1 vs 1, 2 vs 2 y 3 vs 3). Con grupos, eliminatorias, MVP y palmarés.
 - 12 competiciones Under nuevas, las plazas del circuito Red Bull: God Size, Entre Freestyle, Funko Battles, Raptablo, Hypnotic Palace, La Federación, 24 Almas Freestyle, Carolina Style, Rap Sin Groserías, Bienvenidos al Underground, Skill Master Freestyle League y LV RAP.
 - 54 competidores nuevos (556 en total), con los primeros de EEUU. Nivel, fama y estilo son estimaciones.
