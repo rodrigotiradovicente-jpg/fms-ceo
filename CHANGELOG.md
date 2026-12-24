@@ -2,18 +2,30 @@
 
 ## Versión modificada (sobre la 1.2.4)
 **Nuevo**
+- **Temporada real 2026/27**: al crear partida puedes entrar el 24 de diciembre de 2026 con todo lo jugado ya registrado: jornadas y votos de las cinco FMS, clasificaciones, MVP, nacionales de Red Bull, Freestyle World Cup y otras competiciones. Eliges la FMS que diriges (España, Argentina, México, Chile o Colombia; en Sandbox, varias). El PTB de cada batalla se estima a partir de los totales oficiales y las fechas sin anunciar las pone el juego.
+- **Urban Roosters**: las FMS que no llevas tú se juegan igualmente, con su plantilla, sus jornadas, su clasificación, sus MVP y sus ascensos y descensos. Se siguen desde Ligas, Calendario e Inicio. Si no llegas a cuatro ligas, el Internacional lo organizan ellos.
+- **Tres competiciones más**: **Red Bull 5 Vidas** (dos ediciones por temporada, 5 MCs con 5 vidas), **Red Bull Mundial por Equipos** (4 selecciones de 3 MCs) y **Combate Mortal Freestyle** (16 MCs).
+- 50 competidores nuevos (655 en total). Otros 19 que no tenían ninguna foto pública dejan su sitio a MCs de su país más conocidos.
+- Fotos para todos los hosts, DJs y jurados y para todos los competidores menos ocho de Nicaragua y Honduras.
+- Cada competición tiene su página, que se abre desde el calendario: cuadro como el de Red Bull, duelos con foto, equipos y parejas juntos, y sus últimos campeones.
+- **Inicio** enseña las próximas fechas de todas las ligas y competiciones, y cada ficha tiene la agenda del competidor.
 - **Palmarés real**: cada competición enseña sus campeones de verdad hasta que empieza tu partida, y desde ahí los tuyos. Con ranking de títulos, año a año y en la ficha de cada competidor. Si no hay un registro público fiable, se dice.
 - **Supremacía MC** (24 MCs en Lima, fase de 2 vs 2 y cruces de 1 vs 1), **God Level** (gira de tres fechas con tabla y final: un año por selecciones de 3 y al siguiente por duplas), **Liga Bazooka** y **Línea Dieciséis** (batallas escritas a tres rounds, sin jurado: decide el público) y **Gold Battle Internacional**.
 - **DEM Battles** pasa a ser una temporada: tres fechas (random, duplas y clásica) que dan puntos, y final para los 16 mejores. **DEM Argentina** se juega por duplas.
-- 49 competidores nuevos (605 en total): todos los países hispanohablantes del Mundial tienen ya 10 o más. Nivel, fama y estilo son estimaciones.
+- 49 competidores nuevos: todos los países hispanohablantes del Mundial tienen ya 10 o más. Nivel, fama y estilo son estimaciones.
 - 11 hosts, 5 DJs y 30 jurados nuevos.
-- Fotos de 68 competidores que no tenían y de 23 hosts, DJs y jurados (perfiles públicos de Freestyle Stats y la wiki de rap). Quedan 35 competidores poco conocidos con su inicial.
 - **Freestyle World Cup**: mundial por selecciones cada diciembre. 20 países, 3 freestylers por equipo y tres duelos en cada cruce (1 vs 1, 2 vs 2 y 3 vs 3). Con grupos, eliminatorias, MVP y palmarés.
 - 12 competiciones Under nuevas, las plazas del circuito Red Bull: God Size, Entre Freestyle, Funko Battles, Raptablo, Hypnotic Palace, La Federación, 24 Almas Freestyle, Carolina Style, Rap Sin Groserías, Bienvenidos al Underground, Skill Master Freestyle League y LV RAP.
-- 54 competidores nuevos (556 en total), con los primeros de EEUU. Nivel, fama y estilo son estimaciones.
+- 54 competidores nuevos, con los primeros de EEUU. Nivel, fama y estilo son estimaciones.
 - Filtros por estilo y precio en Freestylers, y dinero en millones.
 
 **Cambios**
+- **Calendario**: cada competición cae en su época real del año, en fin de semana y sin pisarse con las demás. El calendario automático ya no deja huecos en rojo entre fechas, y el margen depende de cuántas ligas llevas. Aparecen todas las competiciones, también la Liga Bazooka.
+- **La CPU decide quién va a cada competición** según su nivel, su momento, lo activo que está de verdad, su agenda y si se le ha quedado pequeña. Los carteles se anuncian dos semanas antes y el campeón vuelve casi siempre a defender el título.
+- **Música y freestyle**: quien vive de la música y ya no batalla (Ysy A, Duki, Wos, Trueno, Paulo Londra…) casi nunca acepta. Quien hace música pero sigue compitiendo (Valles-T) va con normalidad. Se ve en la ficha y al fichar.
+- **Calificaciones**: nivel, fama y estilo revisados en 208 competidores. Quien compite mucho fuera de las FMS no pierde fama, y el hype se enfría entre temporadas.
+- La subida de hype de las primeras temporadas depende del cartel que fiches.
+- Las partidas ocupan menos de la mitad.
 - El vigente campeón de la primera BDM Internacional es Filósofo (antes Anubis). Suben Gabriel y Aldahir, y Jorge Mauro pasa a ser cubano (sigue compitiendo como español).
 - **Reputación** (Empresario): cada estrella exige un mínimo al cerrar la temporada (40, 220, 500, 950 y 1600). Si no llegas, te quedas igual; nunca se pierde lo ganado.
 - **Economía** (Empresario, desde la primera estrella): cada jornada cuesta más cuantas más estrellas y ligas tienes, y el hype de cada liga sube o baja según su cartel.
