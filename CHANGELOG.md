@@ -1,5 +1,17 @@
 # Novedades
 
+## Versión modificada (sobre la 1.2.4)
+**Nuevo**
+- **Freestyle World Cup**: mundial por selecciones cada diciembre. 20 países, 3 freestylers por equipo y tres duelos en cada cruce (1 vs 1, 2 vs 2 y 3 vs 3). Con grupos, eliminatorias, MVP y palmarés.
+- 12 competiciones Under nuevas, las plazas del circuito Red Bull: God Size, Entre Freestyle, Funko Battles, Raptablo, Hypnotic Palace, La Federación, 24 Almas Freestyle, Carolina Style, Rap Sin Groserías, Bienvenidos al Underground, Skill Master Freestyle League y LV RAP.
+- 54 competidores nuevos (556 en total), con los primeros de EEUU. Nivel, fama y estilo son estimaciones.
+- Filtros por estilo y precio en Freestylers, y dinero en millones.
+
+**Cambios**
+- Los niveles y la fama ya no se disparan ni se hunden en partidas largas.
+- Las votaciones de Red Bull y del Internacional cuentan de verdad.
+- El juego abre directamente en el menú.
+
 ## 1.2.4
 **Nuevo**
 - Menú **RECORDS** (antes MVPs): ranking de MVPs + récords de más batallas, más visitas, más trofeos y batalla más vista de cada FMS.
