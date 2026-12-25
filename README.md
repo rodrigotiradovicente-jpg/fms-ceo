@@ -40,10 +40,11 @@ Descarga **`index.html`** y ábrelo con Chrome, Edge, Firefox o Safari. Funciona
 ## 🏆 Qué incluye
 - **Temporada real 2026/27**: puedes empezar con la liga ya en marcha, con todas sus batallas, jornadas y clasificaciones, o desde cero.
 - **Ligas nacionales**: España, Argentina, México, Chile, Perú, Colombia y Caribe, más la **FMS Internacional** y la **FMS World Series**.
-- **674 freestylers** reales, cada uno con su nivel, fama, hype y estilo (Punchline, Ingenio, Métrico, Flow, Showman, Disonante, Teatral, Coherencia, Poético).
+- **808 freestylers** reales, cada uno con su nivel, fama, hype y estilo (Punchline, Ingenio, Métrico, Flow, Showman, Disonante, Teatral, Coherencia, Poético). Los que ya no compiten salen como retirados.
+- **Palmarés real** de 124 competiciones: 903 ediciones con todos los campeones que constan, también de las que ya no existen.
 - **Jornadas en directo** con formato corto y largo (Easy, Hard, Temáticas, Random, Minutos, Deluxe), réplicas y PTB.
 - **Urban Roosters** lleva las FMS que no controlas tú: se juegan solas y puedes seguirlas.
-- **Red Bull Batalla** (nacionales, Torneo de Plazas, Internacional, 5 Vidas y Mundial por Equipos), la **Freestyle World Cup** y más de 50 competiciones (God Level, Supremacía MC, Liga Bazooka, DEM, BDM, Gold Battle, Combate Mortal…).
+- **Red Bull Batalla** (nacionales, Torneo de Plazas, Internacional, 5 Vidas y Mundial por Equipos), la **Freestyle World Cup** y más de 50 competiciones (Supremacía MC, Liga Bazooka, DEM, BDM, Gold Battle, Combate Mortal…).
 - **Gestión de la empresa**: estrellas, fichajes, salarios, patrocinadores, speakers/hosts, exhibiciones, calendario y visitas.
 - **Eventos únicos**: rechazos, bajas, rivalidades, polémicas, edits de Ryker, streamers…
 - **Twitter/X dentro del juego**: la comunidad reacciona a los line ups, a los cruces de cada jornada y a los campeones, con más de 180 tuiteros reales y su forma de hablar según el país.

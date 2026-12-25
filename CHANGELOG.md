@@ -2,15 +2,19 @@
 
 ## Versión modificada (sobre la 1.2.4)
 **Nuevo**
+- **Todos los campeones, en el juego**: 134 competidores nuevos (808 en total), los ganadores de cualquier competición que faltaban. Nivel, fama y estilo son estimaciones.
+- **Palmarés completo**: 124 competiciones con 903 ediciones reales y todos los campeones que constan, con buscador de competiciones y campeones, ranking de títulos y año a año. Las que ya no existen (El Quinto Escalón, Red Bull Venezuela o Bolivia, Dragones del Freestyle, Double AA, Hipnotik…) tienen su propio apartado y no salen en el calendario.
+- **Retirados**: 103 competidores que llevan años sin una batalla registrada llevan la etiqueta 🏁 y el año de la última. La CPU no los llama, no entran en sorteos ni carteles y casi nunca aceptan una FMS. Se filtran en Freestylers y se cambian uno por uno en la base de datos, también los creados por ti. En Sandbox puedes fichar a quien quieras.
+- **En memoria**: Raper One, Majestic y Ceka tienen su ficha y sus títulos en el palmarés.
 - **Temporada real 2026/27**: al crear partida puedes entrar el 24 de diciembre de 2026 con todo lo jugado ya registrado: jornadas y votos de las cinco FMS, clasificaciones, MVP, nacionales de Red Bull, Freestyle World Cup y otras competiciones. Eliges la FMS que diriges (España, Argentina, México, Chile o Colombia; en Sandbox, varias). El PTB de cada batalla se estima a partir de los totales oficiales y las fechas sin anunciar las pone el juego.
 - **Urban Roosters**: las FMS que no llevas tú se juegan igualmente, con su plantilla, sus jornadas, su clasificación, sus MVP y sus ascensos y descensos. Se siguen desde Ligas, Calendario e Inicio. Si no llegas a cuatro ligas, el Internacional lo organizan ellos.
 - **Tres competiciones más**: **Red Bull 5 Vidas** (dos ediciones por temporada, 5 MCs con 5 vidas), **Red Bull Mundial por Equipos** (4 selecciones de 3 MCs) y **Combate Mortal Freestyle** (16 MCs).
-- 69 competidores más (674 en total): 50 de los más importantes que faltaban y 19 que compiten en la temporada real (Buiza, Aaronrap, Yung Banas, Corban, Spook, Parna, Once, RGB, NSP, Lucio, Mitze, Thodal, Jazz, Hunter, Nacho Artyz, Dinamita, Emblema, Reilly y Big Soto). Otros 17 que no tenían ninguna foto pública dejan su sitio a MCs de su país más conocidos.
-- Fotos para todos los hosts, DJs y jurados y para todos los competidores menos ocho de Nicaragua y Honduras.
+- 69 competidores más: 50 de los más importantes que faltaban y 19 que compiten en la temporada real (Buiza, Aaronrap, Yung Banas, Corban, Spook, Parna, Once, RGB, NSP, Lucio, Mitze, Thodal, Jazz, Hunter, Nacho Artyz, Dinamita, Emblema, Reilly y Big Soto). Otros 17 que no tenían ninguna foto pública dejan su sitio a MCs de su país más conocidos.
+- Fotos para todos los hosts, DJs y jurados y para 695 de los 808 competidores. El resto sale con su inicial hasta que haya una foto publicada con su nombre.
 - Cada competición tiene su página, que se abre desde el calendario: cuadro como el de Red Bull, duelos con foto, equipos y parejas juntos, y sus últimos campeones.
 - **Inicio** enseña las próximas fechas de todas las ligas y competiciones, y cada ficha tiene la agenda del competidor.
-- **Palmarés real**: cada competición enseña sus campeones de verdad hasta que empieza tu partida, y desde ahí los tuyos. Con ranking de títulos, año a año y en la ficha de cada competidor. Si no hay un registro público fiable, se dice.
-- **Supremacía MC** (24 MCs en Lima, fase de 2 vs 2 y cruces de 1 vs 1), **God Level** (gira de tres fechas con tabla y final: un año por selecciones de 3 y al siguiente por duplas), **Liga Bazooka** y **Línea Dieciséis** (batallas escritas a tres rounds, sin jurado: decide el público) y **Gold Battle Internacional**.
+- El palmarés enseña los campeones de verdad hasta que empieza tu partida, y desde ahí los tuyos. También sale en la ficha de cada competidor. Si no hay un registro público fiable, se dice.
+- **Supremacía MC** (24 MCs en Lima, fase de 2 vs 2 y cruces de 1 vs 1), **God Level** (gira de tres fechas con tabla y final: un año por selecciones de 3 y al siguiente por duplas; hay que recuperarla en Ajustes), **Liga Bazooka** y **Línea Dieciséis** (batallas escritas a tres rounds, sin jurado: decide el público) y **Gold Battle Internacional**.
 - **DEM Battles** pasa a ser una temporada: tres fechas (random, duplas y clásica) que dan puntos, y final para los 16 mejores. **DEM Argentina** se juega por duplas.
 - 49 competidores nuevos: todos los países hispanohablantes del Mundial tienen ya 10 o más. Nivel, fama y estilo son estimaciones.
 - 11 hosts, 5 DJs y 30 jurados nuevos.
@@ -20,6 +24,9 @@
 - Filtros por estilo y precio en Freestylers, y dinero en millones.
 
 **Cambios**
+- **Fuera del calendario lo que ya no se celebra**: God Level, Ghetto Dreams League, El Club de la Pelea y la Copa Federación quedan solo en el palmarés. Se recuperan con un interruptor, en Ajustes o al final del Palmarés.
+- Las partidas ya empezadas reciben a los competidores nuevos y el palmarés completo al abrirlas. Lo que ya se había jugado no cambia.
+- Nost pasa a ser de Panamá.
 - **Calendario**: cada competición cae en su época real del año, en fin de semana y sin pisarse con las demás. El calendario automático ya no deja huecos en rojo entre fechas, y el margen depende de cuántas ligas llevas. Aparecen todas las competiciones, también la Liga Bazooka.
 - **La CPU decide quién va a cada competición** según su nivel, su momento, lo activo que está de verdad, su agenda y si se le ha quedado pequeña. Los carteles se anuncian dos semanas antes y el campeón vuelve casi siempre a defender el título.
 - **Música y freestyle**: quien vive de la música y ya no batalla (Ysy A, Duki, Wos, Trueno, Paulo Londra…) casi nunca acepta. Quien hace música pero sigue compitiendo (Valles-T) va con normalidad. Se ve en la ficha y al fichar.
