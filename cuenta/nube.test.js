@@ -1,4 +1,4 @@
-// Pruebas del guardado en la cuenta, con una cuenta y unos aparatos de mentira.  node --test cuenta/
+// Pruebas del guardado en la cuenta, con una cuenta y unos aparatos de mentira.  node --test cuenta/nube.test.js   (SEMILLAS=1-60 alarga la prueba al azar)
 const test=require('node:test'), assert=require('node:assert/strict');
 const {crearNube, huella, codifica, decodifica, fusiona}=require('./nube.js');
 

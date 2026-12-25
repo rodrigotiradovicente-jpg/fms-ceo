@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>FMS CEO</title>
+<meta name="claude:search" content="Juego de gestión hecho por fans: diriges una liga de batallas de freestyle rap, con competidores, jurados, sedes, patrocinadores y calendario, y juegas las temporadas día a día. Ocupa toda la pantalla, en negro y rojo, y se juega con el móvil tumbado. Las partidas se guardan solas y siguen en otro aparato. También se busca como mánager de batallas de gallos o simulador de liga de freestyle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+@font-face{font-family:'Bebas Neue'; src:url(titulo.woff2) format('woff2'); font-display:swap;}
+@font-face{font-family:'Barlow'; font-weight:500; src:url(texto.woff2) format('woff2'); font-display:swap;}
+@font-face{font-family:'Barlow Condensed'; font-weight:600; src:url(boton.woff2) format('woff2'); font-display:swap;}
+:root{color-scheme:dark; --fondo:#0a0a0b; --tinta:#f2f2f0; --gris:#b3b3ba; --rojo:#e2101f; --rojo2:#ff2436;}
+*{box-sizing:border-box; min-width:0;}
+html,body{height:100%; margin:0; overflow:hidden; overscroll-behavior:none; background:var(--fondo); color:var(--tinta); font:500 16px/1.45 Barlow,'Helvetica Neue',Arial,sans-serif;}
+iframe{position:fixed; left:0; top:0; border:0; background:var(--fondo); transform-origin:0 0;}
+#carga{position:fixed; inset:0; z-index:2; overflow:hidden; background:linear-gradient(#33070c,#14070a 55%,var(--fondo)); display:grid; grid-template-rows:1fr auto; transition:opacity .35s;}
+#carga.fuera{opacity:0; pointer-events:none;}
+#carga svg{position:absolute; display:block;}
+.focos{inset:0; width:100%; height:100%;}
+.micro{right:max(3vw,8px); top:50%; height:min(92%,62vw); aspect-ratio:1; transform:translateY(-54%);}
+#carga .gente{left:0; right:0; bottom:0; width:100%; height:27%; overflow:visible;}
+.texto{position:relative; align-self:center; width:min(38vw,460px); margin-left:max(6vw,20px);}
+h1{margin:0 0 10px; font:400 clamp(52px,11vmin,104px)/.95 'Bebas Neue',Impact,'Arial Narrow',sans-serif; letter-spacing:.03em;}
+h1 span{color:var(--rojo2);}
+#que{margin:0 0 10px; min-height:1.45em;}
+#barra{height:8px; border-radius:4px; background:#ffffff2b; overflow:hidden;}
+#barra[hidden]{display:none;} #barra i{display:block; height:100%; width:0; background:var(--tinta); border-radius:4px; transition:width .2s;}
+#pista{margin:10px 0 0; color:var(--gris);} #pista:empty{display:none;}
+#botones{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;} #botones:empty{display:none;}
+button{min-height:44px; padding:8px 18px; border:1px solid #ffffff40; border-radius:8px; background:#1a1a1d; color:var(--tinta); font:600 18px/1.2 'Barlow Condensed','Arial Narrow',sans-serif; cursor:pointer; touch-action:manipulation;}
+button:first-child{background:var(--rojo); border-color:var(--rojo); color:#fff;}
+button:focus-visible{outline:3px solid #fff; outline-offset:2px;}
+.nota{position:relative; margin:0; padding:0 max(6vw,20px) 14px; font-size:13px; line-height:1.4; color:var(--gris); max-width:900px;}
+@media (orientation:portrait){ #carga{grid-template-rows:auto auto 1fr;} .micro{right:50%; top:0; height:min(50vh,96vw); transform:translate(50%,2%);} .texto{align-self:start; margin:calc(min(50vh,96vw) + 14px) 20px 0; width:auto;} .nota{grid-row:3; align-self:end; padding:20px 20px 18px;} #carga .gente{height:20%;} }
+@media (prefers-reduced-motion:reduce){ #carga,#barra i{transition:none;} }
+</style>
+</head>
+<body>
+<main id="carga">
+  <svg class="focos" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff"><path opacity=".07" d="M20 -2 24 -2 62 100 30 100Z"/><path opacity=".05" d="M44 -2 47 -2 100 86 84 100Z"/><path opacity=".07" d="M78 -2 82 -2 74 100 42 100Z"/><path opacity=".05" d="M96 -2 99 -2 30 100 8 100Z"/></g></svg>
+  <svg class="micro" viewBox="0 0 600 600" aria-hidden="true">
+    <defs><clipPath id="reja"><circle cx="300" cy="172" r="98"/></clipPath><linearGradient id="cuerpo" x1="0" x2="1"><stop offset="0" stop-color="#3b3b43"/><stop offset=".45" stop-color="#1d1d21"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient></defs>
+    <circle cx="300" cy="300" r="280" fill="#e2101f"/><path d="M300 20a280 280 0 0 1 0 560 330 330 0 0 0 0-560Z" fill="#b60c18"/>
+    <g transform="rotate(24 300 300) translate(300 300) scale(.88) translate(-300 -300)"><path d="M212 268H388L357 622q-2 18-20 18H263q-18 0-20-18Z" fill="url(#cuerpo)"/><path d="M212 268h20l23 370q-11-3-12-16Z" fill="#6b6b75"/><rect x="284" y="352" width="32" height="62" rx="10" fill="#0a0a0b"/><rect x="290" y="358" width="20" height="26" rx="6" fill="#b3b3ba"/>
+      <circle cx="300" cy="172" r="98" fill="#1a1a1e"/><g id="malla" clip-path="url(#reja)" stroke="#5a5a64" stroke-width="5"></g><path d="M214 146a92 92 0 0 1 72-64" fill="none" stroke="#f2f2f0" stroke-width="10" stroke-linecap="round"/><path d="M372 238a98 98 0 0 0 26-66 98 98 0 0 0-22-62 130 130 0 0 1-4 128Z" fill="#0a0a0b" opacity=".55"/>
+      <rect x="200" y="238" width="200" height="38" rx="12" fill="#d4af37"/><path d="M330 238h58a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12h-58Z" fill="#9c7d20"/></g></svg>
+  <svg class="gente" id="gente" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <section class="texto">
+    <h1>FMS <span>CEO</span></h1>
+    <p id="que" role="status">Cargando el juego…</p>
+    <div id="barra" role="progressbar" aria-label="Carga del juego" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <p id="pista"></p>
+    <div id="botones"></div>
+  </section>
+  <p class="nota">Juego hecho por fans, gratuito y sin relación con FMS, Urban Roosters, Red Bull ni las personas que salen en él. Lo que pasa en tus partidas es inventado.</p>
+</main>
+<script src="nube.js"></script>
+<script>
+{
+const JUEGO={version:'{{VERSION}}', bytes:Number('{{BYTES}}')};      // los pone preparar.py
+const $=id=>document.getElementById(id);
+
+/* ---------- el dibujo ---------- */
+$('malla').innerHTML=Array.from({length:14},(_,i)=>{ const x=130+i*26; return `<path d="M${x} 60 ${x+110} 280M${x+110} 60 ${x} 280"/>`; }).join('');
+const fila=(y,r,color,brazos)=>Array.from({length:19},(_,i)=>{ const x=i*92-20+(i*37)%41, a=y+(i*53)%34, b=brazos.includes(i%7);
+  return `<g fill="${color}"><circle cx="${x}" cy="${a}" r="${r}"/><path d="M${x-r*1.9} 270q0-${270-a-r*.6} ${r*1.9}-${270-a-r*.6}t${r*1.9} ${270-a-r*.6}Z"/>${b?`<path d="M${x+r*1.3} ${a+r*2.2} ${x+r*2} ${a-r*2.6}" stroke="${color}" stroke-width="${r*.72}" stroke-linecap="round"/><circle cx="${x+r*2}" cy="${a-r*2.8}" r="${r*.52}"/>`:''}</g>`; }).join('');
+$('gente').innerHTML=fila(118,25,'#2b080c',[1,4])+fila(168,30,'#0a0a0b',[0,3]);
+
+/* ---------- mensajes de la carga ---------- */
+const dice=(t,p)=>{ $('que').textContent=t; if(p!=null){ $('barra').hidden=false; const n=Math.round(Math.min(1,p)*100); $('barra').firstElementChild.style.width=n+'%'; $('barra').setAttribute('aria-valuenow',n); } };
+const para=(t,botones)=>{ dice(t); $('barra').hidden=true; $('botones').replaceChildren(...botones.map(([x,f])=>{ const b=document.createElement('button'); b.textContent=x; b.onclick=f; return b; })); };
+const sigue=()=>$('botones').replaceChildren();
+
+/* ---------- este aparato ---------- */
+let disco=null; try{ disco=window.localStorage; }catch(e){}
+const delDisco=k=>{ try{ return disco.getItem(k); }catch(e){ return null; } }, alDisco=(k,v)=>{ try{ disco.setItem(k,v); }catch(e){} };
+let aparato=delDisco('fmsn/aparato'); if(!aparato){ aparato=Math.random().toString(36).slice(2,12); alDisco('fmsn/aparato',aparato); }
+function nombreAparato(){ const u=navigator.userAgent, dedos=navigator.maxTouchPoints>1;
+  if(/iPhone|iPod/.test(u)) return 'tu iPhone'; if(/iPad/.test(u)||(/Macintosh/.test(u)&&dedos)) return 'tu iPad';
+  if(/Android/.test(u)) return /Mobile/.test(u)?'tu móvil Android':'tu tableta Android';
+  const donde=/Windows/.test(u)?'tu PC':/Macintosh/.test(u)?'tu Mac':/CrOS/.test(u)?'tu Chromebook':'tu ordenador';
+  const con=/Claude|Electron/.test(u)?'app de Claude':/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':''; return con?`${donde} (${con})`:donde; }
+
+/* ---------- la cuenta ---------- */
+const pide=n=>{ try{ return Promise.resolve(window.claude&&claude.use?claude.use(n):null).catch(()=>null); }catch(e){ return Promise.resolve(null); } };
+const descargas=pide('downloads');
+const cuenta=Promise.all([pide('db'),pide('user')]).then(async([db,user])=>{ const uid=db&&user?await user.id():null; return uid?{db,uid}:null; }).catch(()=>null);
+
+let marco=null, abierto=false, retoma=null;
+const enlace=window.FMS_NUBE={ juego:null };                          // lo que ve el juego: su almacén y lo que puede pedir
+const nube=crearNube({ db:null, uid:null, disco, aparato:{id:aparato, nombre:nombreAparato()},
+  avisa(t,d){ const j=enlace.juego; if(t==='bajando'){ if(!abierto && d.total) dice(`Bajando tus partidas… ${d.hechos} de ${d.total}`, d.hechos/d.total); return; }
+    if(!j) return; if(t==='estado') j.estado(); else if(t==='cambio') j.cambio(d.g,d.de); else if(t==='conflicto') j.conflicto(d.g); },
+  volcar(){ if(enlace.juego) enlace.juego.volcar(); },
+  libre(g){ return enlace.juego?enlace.juego.libre(g):!marco; } });
+Object.assign(enlace, { almacen:nube.almacen, estado:nube.estado, resolver:nube.resolver, copia:nube.copia, recuperar:nube.recuperar, subirYa:nube.subirYa,
+  async descargar(nombre, texto){ const d=await descargas; if(!d) throw {code:'aqui_no'};
+    try{ await d.save({filename:nombre, data:texto}); }catch(e){ if(e&&e.code==='declined') return; throw {code:e&&e.code==='rate_limited'?'espera':'aqui_no'}; } },
+  lista(){ setTimeout(()=>{ encaja(); $('carga').classList.add('fuera'); setTimeout(()=>{ $('carga').hidden=true; $('carga').style.display='none'; },400); marco.focus(); if(retoma && !document.hidden) enlace.juego.abrir(retoma); enlace.juego.estado(); },0); } });
+
+/* ---------- el juego: se baja una vez por versión ---------- */
+async function bajaJuego(){ const clave='/juego-'+JUEGO.version; let caja=null;
+  try{ caja=await caches.open('fms-ceo'); const r=await caja.match(clave); if(r){ const b=await r.blob(); if(b.size===JUEGO.bytes){ dice('Cargando el juego…',1); return new Blob([b],{type:'text/html;charset=utf-8'}); } } }catch(e){}
+  const corta=new AbortController(); let reloj=0; const vivo=()=>{ clearTimeout(reloj); reloj=setTimeout(()=>corta.abort(),30000); }; vivo();
+  try{ const r=await fetch('juego.txt',{signal:corta.signal}); if(!r.ok) throw new Error('juego.txt '+r.status);
+    const lee=r.body.getReader(), partes=[]; let n=0; for(;;){ const {done,value}=await lee.read(); if(done) break; vivo(); partes.push(value); n+=value.length; dice(`Cargando el juego… ${(n/1048576).toFixed(1).replace('.',',')} de ${(JUEGO.bytes/1048576).toFixed(1).replace('.',',')} MB`, n/JUEGO.bytes); }
+    if(n!==JUEGO.bytes) throw new Error('El juego llegó a medias: '+n);
+    const b=new Blob(partes,{type:'text/html;charset=utf-8'});
+    if(caja) (async()=>{ for(const k of await caja.keys()) if(new URL(k.url).pathname!==clave) await caja.delete(k); await caja.put(clave,new Response(b)); })().catch(()=>{});
+    return b; }
+  finally{ clearTimeout(reloj); } }
+
+function abre(b){ if(abierto) return; abierto=true; sigue(); dice('Abriendo el juego…',1); marco=document.createElement('iframe'); marco.title='FMS CEO'; marco.allow='fullscreen; autoplay';
+  const u=URL.createObjectURL(b); let otra=false; marco.src=u; document.body.prepend(marco); encaja();
+  marco.onload=async()=>{ URL.revokeObjectURL(u); if(enlace.juego || otra) return; otra=true; marco.removeAttribute('src'); marco.srcdoc=await b.text(); };       // si el navegador no lo deja abrir así, se le pasa como texto
+  setTimeout(()=>{ if(!enlace.juego) para('El juego no termina de abrirse.',[['Reintentar',async()=>{ try{ await caches.delete('fms-ceo'); }catch(e){} location.reload(); }]]); },45000); }
+
+// de pie en el móvil el juego sale tumbado; en una ventana estrecha del ordenador, más pequeño
+const conDedos=matchMedia('(pointer:coarse)'), esMovil=/iPhone|iPod|Android.*Mobile/.test(navigator.userAgent); let girado=false, aviso='';
+function encaja(){ const w=innerWidth, h=innerHeight, dedos=esMovil||conDedos.matches; if(!w||!h) return; let a=w, b=h, t='none';
+  const escribe=()=>{ try{ return /^(INPUT|TEXTAREA)$/.test(marco.contentDocument.activeElement.tagName); }catch(e){ return false; } };       // con el teclado abierto no se le da la vuelta
+  const alto=w<=760 && (h>w || (girado && escribe())); girado=alto && dedos;
+  if(girado){ a=h; b=w; t=`translateX(${w}px) rotate(90deg)`; } else if(alto){ const k=w/1000; a=1000; b=Math.ceil(h/k); t=`scale(${k})`; }
+  $('pista').textContent=[aviso, girado?'El juego sale tumbado: gira el móvil para verlo derecho.':''].filter(Boolean).join(' ');
+  if(marco) Object.assign(marco.style,{width:a+'px',height:b+'px',transform:t}); }
+addEventListener('resize',encaja); encaja();
+
+/* ---------- guardar al salir, ponerse al día al volver ---------- */
+let tVuelta=0; const guarda=()=>{ nube.subirYa().catch(()=>{}); }, vuelve=()=>{ if(abierto && Date.now()-tVuelta>5000){ tVuelta=Date.now(); nube.revisarTodo().catch(()=>{}); } };
+document.addEventListener('visibilitychange',()=>document.hidden?guarda():vuelve()); addEventListener('pagehide',guarda); addEventListener('online',vuelve);
+try{ const hot=window.claude&&claude.hot; if(hot){ hot.snapshot(()=>{ guarda(); return {abierta:enlace.juego?enlace.juego.slot():null}; }); const pon=d=>{ retoma=(d&&d.abierta)||null; }; if(hot.ready) hot.ready(pon); else pon(hot.data); } }catch(e){}      // si se publica una versión nueva con el juego abierto, vuelve a la misma partida
+
+/* ---------- arranque ---------- */
+const lista=()=>{ const e=nube.estado(); return e.modo==='cuenta' && e.leido && e.error!=='sin_red' && e.error!=='perdida'; };
+(async()=>{ const bajada=bajaJuego(); bajada.catch(()=>{}); await nube.iniciar();
+  const conexion=cuenta.then(async c=>{ if(!c) return 'no'; await nube.conectar(c.db,c.uid); return 'si'; });
+  let b; try{ b=await bajada; }catch(e){ console.error(e); return para('No se ha podido descargar el juego. Comprueba la conexión.',[['Reintentar',()=>location.reload()]]); }
+  if(!lista()) dice('Buscando tus partidas…');
+  const r=await Promise.race([conexion, new Promise(ok=>setTimeout(ok,15000,'tarde'))]); if(lista()) return abre(b);
+  para(r==='no'?'No he podido entrar en tu cuenta.':'Tu cuenta tarda en responder.',[['Reintentar',()=>location.reload()],['Jugar solo en este aparato',()=>abre(b)]]);
+  aviso='Si juegas ahora, la partida se queda en este aparato y se sube cuando vuelva la conexión.'; encaja();
+  const mira=setInterval(()=>{ if(abierto) clearInterval(mira); else if(lista()){ clearInterval(mira); abre(b); } },1000);       // si responde mientras decides, entra sola
+})();
+}
+</script>
+</body>
+</html>

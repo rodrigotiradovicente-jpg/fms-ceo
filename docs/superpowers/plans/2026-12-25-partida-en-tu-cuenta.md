@@ -1,6 +1,6 @@
 # Partida en tu cuenta: plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** una página privada de claude.ai con el juego dentro, donde las partidas se guardan solas y siguen en cualquier aparato.
 
@@ -42,11 +42,11 @@
 
 **Datos:** `data/users/<uid>/ix-<g>` = `{v, id, rev, hist, t, ap, apn, k:{clave:[huella,trozos,z]}, meta, pre}`; contenido en `data/users/<uid>/c-<g>-<huella>-<i>` = `{d}`.
 
-- [ ] Pruebas con una cuenta falsa en memoria: guardar y abrir en otro aparato da los mismos valores letra por letra; una temporada cerrada se sube una sola vez; un valor de 900 KB se parte y vuelve igual; sin cambios no se escribe nada.
-- [ ] Pruebas de choque: avance en dos aparatos → `conflicto`; `resolver('aqui')` y `resolver('cuenta')` dejan los dos aparatos iguales y la otra versión en `copia`; `recuperar` la devuelve; borrar una partida se propaga y se puede recuperar; `yo` se mezcla sin preguntar.
-- [ ] Pruebas de fallos: red cortada en cada paso de la subida, trozo que falta, disco lleno, disco bloqueado, cuenta que llega tarde, dos pestañas.
-- [ ] Prueba al azar: 3 aparatos, 300 pasos con cortes; al acabar todos tienen lo mismo y ninguna versión confirmada desaparece sin haberlo elegido.
-- [ ] Ejecutar `node --test cuenta/` y ver que fallan; escribir `nube.js`; ver que pasan; commit.
+- [x] Pruebas con una cuenta falsa en memoria: guardar y abrir en otro aparato da los mismos valores letra por letra; una temporada cerrada se sube una sola vez; un valor de 900 KB se parte y vuelve igual; sin cambios no se escribe nada.
+- [x] Pruebas de choque: avance en dos aparatos → `conflicto`; `resolver('aqui')` y `resolver('cuenta')` dejan los dos aparatos iguales y la otra versión en `copia`; `recuperar` la devuelve; borrar una partida se propaga y se puede recuperar; `yo` se mezcla sin preguntar.
+- [x] Pruebas de fallos: red cortada en cada paso de la subida, trozo que falta, disco lleno, disco bloqueado, cuenta que llega tarde, dos pestañas.
+- [x] Prueba al azar: 3 aparatos, 300 pasos con cortes; al acabar todos tienen lo mismo y ninguna versión confirmada desaparece sin haberlo elegido.
+- [x] Ejecutar `node --test cuenta/nube.test.js` y ver que fallan; escribir `nube.js`; ver que pasan; commit.
 
 ### Task 2: Enganche en el juego
 
@@ -54,19 +54,19 @@
 
 **Interfaces — Consumes:** `parent.FMS_NUBE = {almacen, estado, resolver, copia, recuperar, subirYa, descargar(nombre,texto)}`. **Produces:** `FMS_NUBE.juego = {volcar(), slot(), ocupado(), cambio(g,de), conflicto(), estado(), abrir(n)}`.
 
-- [ ] Prueba en navegador con una página que presta el almacén: el juego lee y guarda ahí, `cambio('s1')` recarga la partida abierta sin volver a guardar la vieja, `cambio` de una partida borrada lleva al menú, y con una batalla en pantalla espera.
-- [ ] Botón ☁️ junto a Ajustes con el estado, ventana con «Guardar ahora» y la copia de seguridad, y ventana para elegir entre dos versiones.
-- [ ] «Exportar partida» usa `descargar`. Abierto como archivo suelto no aparece nada de esto.
-- [ ] Las 38 pruebas de siempre siguen bien; commit.
+- [x] Prueba en navegador con una página que presta el almacén: el juego lee y guarda ahí, `cambio('s1')` recarga la partida abierta sin volver a guardar la vieja, `cambio` de una partida borrada lleva al menú, y con una batalla en pantalla espera.
+- [x] Botón ☁️ junto a Ajustes con el estado, ventana con «Guardar ahora» y la copia de seguridad, y ventana para elegir entre dos versiones.
+- [x] «Exportar partida» usa `descargar`. Abierto como archivo suelto no aparece nada de esto.
+- [x] Las 38 pruebas de siempre siguen bien; commit.
 
 ### Task 3: Página
 
 **Files:** Create `cuenta/index.html`, `cuenta/preparar.py`.
 
-- [ ] `preparar.py SALIDA` deja `index.html`, `nube.js`, `juego.txt` e `icono.png`, con la huella y el tamaño del juego puestos en la página.
-- [ ] Pantalla de carga con avance real, aviso de juego hecho por fans, y si la cuenta no responde: «Reintentar» o «Jugar solo en este aparato».
-- [ ] Guarda la descarga por versión; de pie en el móvil gira el marco.
-- [ ] Prueba completa en el simulador: partida nueva en un aparato, seguirla en otro, foto, choque, sin conexión, exportar, móvil de pie y tumbado; mirar las capturas; commit.
+- [x] `preparar.py SALIDA` deja `index.html`, `nube.js`, `juego.txt` y tres tipos de letra sacados del juego, con la huella y el tamaño del juego puestos en la página.
+- [x] Pantalla de carga con avance real, aviso de juego hecho por fans, y si la cuenta no responde: «Reintentar» o «Jugar solo en este aparato».
+- [x] Guarda la descarga por versión; de pie en el móvil gira el marco.
+- [x] Prueba completa en el simulador: partida nueva en un aparato, seguirla en otro, foto, choque, sin conexión, exportar, móvil de pie y tumbado; mirar las capturas; commit.
 
 ### Task 4: Publicar
 

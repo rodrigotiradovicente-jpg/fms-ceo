@@ -32,6 +32,14 @@ Descarga **`index.html`** y ábrelo con Chrome, Edge, Firefox o Safari. Funciona
 
 👉 **Tutorial paso a paso para iPhone / iPad:** [IOS.md](IOS.md)
 
+### ☁️ La misma partida en todos tus aparatos
+La carpeta **`cuenta/`** es una página para publicar el juego en tu cuenta de [Claude](https://claude.ai) como *artifact* privado. Se abre con el mismo enlace en el ordenador, el móvil y la tableta, y las partidas salen como las dejaste.
+
+- Se guarda sola a los pocos segundos de cada cambio: las tres partidas, las fotos que pongas, los competidores que crees, los cambios de nivel y los logros. El botón ☁️ dice cómo va.
+- Si una partida avanza en dos aparatos por separado, enseña las dos y eliges. La otra queda de copia de seguridad.
+- Con el móvil de pie, el juego sale tumbado.
+- Hace falta internet para abrirla. El archivo `index.html` guarda aparte: para pasar una partida, **Exportar** en uno e **Importar** en el otro.
+
 ## 💾 Partidas
 - La partida se guarda sola.
 - Desde el juego puedes **exportar** la partida a un archivo e **importarla** en otro ordenador o navegador.
@@ -75,6 +83,13 @@ npm run build:win   # genera dist/FMS_CEO.exe
 ```
 > Compílalo desde Windows. En Linux/Mac, `electron-builder` necesita Wine para poner el icono al ejecutable.
 
+## ☁️ Preparar la página de la cuenta (opcional)
+```bash
+python3 cuenta/preparar.py carpeta        # deja en «carpeta» lo que hay que publicar
+node --test cuenta/nube.test.js           # pruebas del guardado
+```
+La página necesita estas capacidades del *artifact*: `db`, `user`, `downloads` y `ui`. Al cambiar el juego, se prepara otra vez y se publica en el mismo enlace: las partidas siguen ahí.
+
 ## 📁 Archivos
 | Archivo | Qué es |
 |---|---|
@@ -83,6 +98,7 @@ npm run build:win   # genera dist/FMS_CEO.exe
 | `package.json` | Configuración para compilar el `.exe` |
 | `manifest.webmanifest` | Configuración de la app para móvil (pantalla completa, horizontal, icono) |
 | `sw.js` | Hace que el juego funcione sin internet en el móvil |
+| `cuenta/` | Página para jugar con las partidas guardadas en tu cuenta |
 | `build/` | Iconos del juego |
 | `android/` | Proyecto de Android Studio (app para móvil) |
 | `AVISO_LEGAL.md` | Aviso de juego de fans |
