@@ -36,6 +36,7 @@ Descarga **`index.html`** y ábrelo con Chrome, Edge, Firefox o Safari. Funciona
 - La partida se guarda sola.
 - Desde el juego puedes **exportar** la partida a un archivo e **importarla** en otro ordenador o navegador.
 - En el ⚙️ (arriba a la derecha) puedes **reiniciar el juego** y **añadir tus propios competidores** (nombre, nacionalidad, foto y estilo).
+- Puedes **poner o cambiar la foto** de cualquier competidor: en el menú principal, **Competidores → Sin foto**, o con ✏️ Editar en su ficha. Se guarda en ese aparato.
 
 ## 🏆 Qué incluye
 - **Temporada real 2026/27**: puedes empezar con la liga ya en marcha, con todas sus batallas, jornadas y clasificaciones, o desde cero.

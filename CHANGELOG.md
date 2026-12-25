@@ -10,7 +10,8 @@
 - **Urban Roosters**: las FMS que no llevas tú se juegan igualmente, con su plantilla, sus jornadas, su clasificación, sus MVP y sus ascensos y descensos. Se siguen desde Ligas, Calendario e Inicio. Si no llegas a cuatro ligas, el Internacional lo organizan ellos.
 - **Tres competiciones más**: **Red Bull 5 Vidas** (dos ediciones por temporada, 5 MCs con 5 vidas), **Red Bull Mundial por Equipos** (4 selecciones de 3 MCs) y **Combate Mortal Freestyle** (16 MCs).
 - 69 competidores más: 50 de los más importantes que faltaban y 19 que compiten en la temporada real (Buiza, Aaronrap, Yung Banas, Corban, Spook, Parna, Once, RGB, NSP, Lucio, Mitze, Thodal, Jazz, Hunter, Nacho Artyz, Dinamita, Emblema, Reilly y Big Soto). Otros 17 que no tenían ninguna foto pública dejan su sitio a MCs de su país más conocidos.
-- Fotos para todos los hosts, DJs y jurados y para 695 de los 808 competidores. El resto sale con su inicial hasta que haya una foto publicada con su nombre.
+- Fotos para todos los hosts, DJs y jurados y para 780 de los 808 competidores. Los otros 28 salen con su inicial porque no hay una foto publicada que se sepa seguro que es suya.
+- **Pon tú la foto que falte**, o cambia la que quieras: en **Competidores** (menú principal, filtro «Sin foto») o con ✏️ Editar en su ficha dentro de la partida. Se guarda en tu aparato, sale en todas tus partidas y siempre puedes volver a la original.
 - Cada competición tiene su página, que se abre desde el calendario: cuadro como el de Red Bull, duelos con foto, equipos y parejas juntos, y sus últimos campeones.
 - **Inicio** enseña las próximas fechas de todas las ligas y competiciones, y cada ficha tiene la agenda del competidor.
 - El palmarés enseña los campeones de verdad hasta que empieza tu partida, y desde ahí los tuyos. También sale en la ficha de cada competidor. Si no hay un registro público fiable, se dice.
