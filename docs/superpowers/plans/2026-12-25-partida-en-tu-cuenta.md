@@ -70,5 +70,5 @@
 
 ### Task 4: Publicar
 
-- [ ] Publicar como página privada (aprobado por el usuario), declarar `db`, `user`, `downloads`, `ui`, y comprobar archivos y permisos.
-- [ ] README y CHANGELOG, `git push`, y explicar cómo pasar las partidas de ahora.
+- [x] Publicar como página privada (aprobado por el usuario), declarar `db`, `user`, `downloads`, `ui`, y comprobar archivos y permisos.
+- [x] README y CHANGELOG, `git push`, y explicar cómo pasar las partidas de ahora.
