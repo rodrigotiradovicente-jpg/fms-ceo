@@ -2,6 +2,8 @@
 
 ## Versión modificada (sobre la 1.2.4)
 **Nuevo**
+- **La FMS Internacional se vive como las demás competiciones**: cuando la organiza Urban Roosters ya no se juega sola. El calendario se para en su fecha, se sortean los cruces y ves las batallas. Tiene su pestaña, con los 16 clasificados y por qué tiene cada uno su plaza, cómo quedaría si se jugara hoy, el cuadro y los últimos campeones.
+- **Modo de simular**: el botón «Simular» (⏩ en pantallas pequeñas), al lado de «Próxima fecha», hace avanzar el calendario hasta donde digas: tu próxima jornada, uno de los dos Internacionales, el final de un mes o el de la temporada. Eliges si se para antes de los Internacionales, de tus jornadas o de lo que tengas que decidir tú. Se puede parar en cualquier momento y al terminar enseña qué ha pasado, el dinero, la reputación y lo que decidió el juego por ti. Si te quedas en negativo, se para y te avisa.
 - **La misma partida en todos tus aparatos**: una página privada en tu cuenta de Claude donde las tres partidas, las fotos que pongas, los competidores que crees, los cambios de nivel y los logros se guardan solos. Se abre con el mismo enlace en cualquier aparato. Si una partida avanza en dos sitios, eliges con cuál sigues y la otra queda de copia. Lo que borras se puede recuperar desde ☁️. El archivo de siempre funciona igual que antes.
 - **Todos los campeones, en el juego**: 134 competidores nuevos (808 en total), los ganadores de cualquier competición que faltaban. Nivel, fama y estilo son estimaciones.
 - **Palmarés completo**: 124 competiciones con 903 ediciones reales y todos los campeones que constan, con buscador de competiciones y campeones, ranking de títulos y año a año. Las que ya no existen (El Quinto Escalón, Red Bull Venezuela o Bolivia, Dragones del Freestyle, Double AA, Hipnotik…) tienen su propio apartado y no salen en el calendario.
@@ -26,6 +28,10 @@
 - Filtros por estilo y precio en Freestylers, y dinero en millones.
 
 **Cambios**
+- **Red Bull 5 Vidas**: la primera pantalla colocaba a los cinco según su puesto final, así que el campeón siempre salía el primero. Ahora están por orden de salida, que es por sorteo, y solo cambian de sitio según las vidas que les quedan.
+- **Liga Bazooka y Línea Dieciséis**: el favorito salía siempre a la izquierda. Ahora el lado de cada uno es al azar.
+- La barra de arriba cabe en una sola fila en cualquier pantalla, deja a la vista la sección abierta y se difumina cuando quedan pestañas a la derecha.
+- La sede del Internacional de la temporada real se lee entera (salía «R.»).
 - **Fuera del calendario lo que ya no se celebra**: God Level, Ghetto Dreams League, El Club de la Pelea y la Copa Federación quedan solo en el palmarés. Se recuperan con un interruptor, en Ajustes o al final del Palmarés.
 - Las partidas ya empezadas reciben a los competidores nuevos y el palmarés completo al abrirlas. Lo que ya se había jugado no cambia.
 - Nost pasa a ser de Panamá.

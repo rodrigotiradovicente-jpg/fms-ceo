@@ -1889,7 +1889,34 @@ html{scrollbar-gutter:stable;}
 .nb-st[data-st="pend"],.nb-st[data-st="local"]{border-left-color:#8b8b96;} .nb-st[data-st="sube"]{border-left-color:#3f8cff;} .nb-st[data-st="mal"]{border-left-color:#e08a1e;} .nb-st[data-st="choque"]{border-left-color:#ff2436;}
 #nbCloud .step-note{border-top:1px solid var(--line,#2a2a33); padding-top:10px;} .nb-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:8px 2px 12px;} .nb-row+.nb-row{border-top:1px solid var(--line,#2a2a33); padding-top:12px;} .nb-row span{flex:1 1 260px; min-width:0;} .nb-row small{display:block; color:var(--gray); margin-top:2px;}
 .modal .slot-grid.nb-two{grid-template-columns:repeat(2,minmax(0,1fr));}
-@media (max-width:560px){ .modal .slot-grid.nb-two{grid-template-columns:1fr;} }</style>
+@media (max-width:560px){ .modal .slot-grid.nb-two{grid-template-columns:1fr;} }.intl-q{background:rgba(212,175,55,.16); color:#EFCB5E;} .intl-t{display:flex; flex-wrap:wrap; gap:4px; margin-top:3px;} .intl-t .tag-mini{margin-left:0;}
+/* modo de simular */
+.sim-btn{display:inline-flex; align-items:center; gap:6px;} .sim-btn svg{flex:none;}
+.modal.sim{max-width:760px; width:96vw;}
+.sim-t{font-family:var(--font-display); font-size:19px; letter-spacing:.03em; margin:16px 0 8px;}
+.sim-l{display:grid; grid-template-columns:repeat(auto-fit,minmax(212px,1fr)); gap:8px;}
+.sim-g{display:flex; align-items:center; gap:11px; justify-content:flex-start; text-align:left; text-transform:none; letter-spacing:0; min-width:0; padding:9px 12px; white-space:normal;}
+.sim-g b{display:block; font-size:15px; line-height:1.2;} .sim-g small{display:block; font-size:12.5px; font-weight:600; opacity:.75; margin-top:2px;}
+.sim-i{flex:none; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:22px;} .sim-i img{width:30px; height:30px; object-fit:contain; border-radius:6px;} .sim-i svg{width:20px; height:20px;}
+.sim-m{display:flex; flex-wrap:wrap; gap:6px;} .step-note.sim-in{margin:0;}
+.sim-k{display:flex; flex-wrap:wrap; gap:6px 18px; font-family:var(--font-cond); font-size:15px; color:var(--gray);} .sim-k b{color:#fff;} .sim-k .pos-v b{color:#4bd18f;} .sim-k .neg-v b{color:#ff6b6b;}
+.sim-n{max-height:44vh; overflow-y:auto; overscroll-behavior:contain; padding-right:4px;}
+.ca-next.sim{position:sticky; bottom:calc(-14px - env(safe-area-inset-bottom,0px)); margin:12px -16px calc(-14px - env(safe-area-inset-bottom,0px)); padding:9px 18px calc(9px + env(safe-area-inset-bottom,0px)); background:rgba(8,8,12,.97); border-top:1px solid #23232e; font-size:15px; line-height:1.3; min-height:2.6em;}
+/* con el calendario desplazado, la fecha y los botones siguen a la vista */
+#calAnim .ca-top{position:sticky; top:calc(-14px - env(safe-area-inset-top,0px)); z-index:5; margin:calc(-14px - env(safe-area-inset-top,0px)) -16px 8px; padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px; background:rgba(8,8,12,.97);} .ca-d{scroll-margin:74px 0;}
+@media (max-height:600px){ .step-note.sim-in{display:none;} .sim-l{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));} .sim-p{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:9px;} .modal.sim .sim-p .sim-t{margin:0;} .sim-n{max-height:none; overflow:visible;} .sim-t{font-size:16px; margin:9px 0 5px;} .sim-g{padding:6px 9px; gap:8px;} .sim-g b{font-size:14px;} .sim-g small{font-size:11.5px; margin-top:0;} .modal.sim .seg{padding:5px 10px; font-size:12.5px;} .modal.sim h3{margin-bottom:4px;} .ca-next.sim{font-size:13.5px;} }
+/* barra de arriba: siempre en una fila; con pantallas justas se aprieta y, si aun así no cabe, las pestañas se deslizan */
+.topbar{flex-wrap:nowrap;} .topbar .navtabs{flex:0 1 auto; min-width:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;} .topbar .navtabs::-webkit-scrollbar{display:none;}
+.topbar .navtab{flex:0 0 auto; white-space:nowrap;} .topbar .date-pill, .topbar .time-controls, .topbar .gear-btn, .topbar .brand{flex:0 0 auto; white-space:nowrap;} .topbar .time-controls{flex-wrap:nowrap;}
+@media (min-width:1151px) and (max-width:1560px){ .topbar{gap:12px; padding:12px 18px;} .topbar .navtabs{gap:1px;} .topbar .navtab{font-size:13.5px; padding:8px 9px; letter-spacing:.02em;} .topbar .date-pill{padding:7px 11px; font-size:13px;} }
+@media (min-width:1151px) and (max-width:1330px){ .topbar .brand .name{display:none;} }
+@media (max-width:1200px){ .topbar .sim-btn span{display:none;} .topbar .sim-btn{padding-left:8px; padding-right:8px;} }
+@media (max-width:1150px){ .topbar .navtabs{flex:1 1 auto; gap:0;} .topbar .navtab{font-size:13px; padding:8px 7px; letter-spacing:.01em;} }
+@media (max-width:1000px){ .topbar .navtab{font-size:11.5px; padding:6px 7px; letter-spacing:.02em;} }
+.topbar .navtabs.mas{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);}
+/* mientras se ve una competición paso a paso, detrás no se lee la noticia con el resultado */
+.modal-bg:has(.modal.fwc){background:rgba(4,4,8,.95);}
+</style>
 </head>
 <body>
 <div id="topbar"></div>
@@ -2934,15 +2961,15 @@ function monthEnd(s, m){
   }
 }
 
-function simulateDay(auto){ econMode();
+function simulateDay(auto, previo){ econMode(); const solo=auto && auto!=='ask', uqA=u=>auto && (solo || u.done || u.type==='refuse');   // auto=true: sin ventanas y el juego decide. auto='ask': sin ventanas, pero parándose en lo que tengas que decidir. previo: solo lo de antes del evento de ese día
   const s=cur(); if(s.phase!=='live') return null;
   const d=s.day, y=s.year, diy=daysInYear(y);
   if(!s.uqInit){ s.uqInit=true; uqSeasonStart(s); }
   cpuCards(s, d);   // carteles de las competiciones externas
   // eventos únicos pendientes
   const uq=(s.uq||[]).find(x=>!x.done && x.day<=d && x.type==='snub') || (s.uq||[]).find(x=>!x.done && x.day<=d);   // los enfados, siempre primero
-  if(uq){ if(!uq.applied){ uq.applied=true; uqApply(s, uq); } if(auto) uqAuto(s, uq); else if(!uq.done || uq.show) return {pause:'uq', uq}; }
-  for(const k of s.activeKeys){ const L=s.leagues[k]; if(L && L.pendingRep && L.pendingRep.length){ if(auto) uqAutoReplace(s,k); else return {pause:'replace', key:k}; } }
+  if(uq){ if(!uq.applied){ uq.applied=true; uqApply(s, uq); } if(uqA(uq)) uqAuto(s, uq); else if(!uq.done || uq.show) return {pause:'uq', uq}; }
+  for(const k of s.activeKeys){ const L=s.leagues[k]; if(L && L.pendingRep && L.pendingRep.length){ if(solo) uqAutoReplace(s,k); else return {pause:'replace', key:k}; } }
   const st=(s.streams||[]).find(x=>!x.done && x.day===d);
   if(st){ applyStream(s, st); if(!auto) return {pause:'stream', st}; }
   // exhibiciones: 7 días después, la comunidad opina
@@ -2955,13 +2982,13 @@ function simulateDay(auto){ econMode();
     if(!L.lu){ luGenerate(s, k); azukyCheck(s, k, d); }
     if(auto) L.lu.shown=true; else return {pause:'lineup', key:k}; }
   if(s.intlEnabled && s.intl.date!=null && !s.intl.played && !s.intl.jdDone && (d>=s.intl.date-15 || natKeys(s).every(k=>s.leagues[k].finished))){
-    if(auto || intlJdCands(s).length<=5) intlJdAuto(s); else return {pause:'ijud'}; }
+    if(solo || intlJdCands(s).length<=5) intlJdAuto(s); else return {pause:'ijud'}; }
   if(s.intlEnabled && s.intl.date!=null && !s.intl.played && !(s.intl.lu && s.intl.lu.shown) && natKeys(s).every(k=>s.leagues[k].finished)){
-    if(intlNeedsVote(s)){ if(auto){ const c=intlVoteCands(s); intlVoteResolve(s, c.ids, c.need); } else return {pause:'ivote'}; }   // 7 ligas: votación de terceros antes del line up
+    if(intlNeedsVote(s)){ if(solo){ const c=intlVoteCands(s); intlVoteResolve(s, c.ids, c.need); } else return {pause:'ivote'}; }   // 7 ligas: votación de terceros antes del line up
     if(!s.intl.lu) luGenerate(s, INTL.key);
     if(auto) s.intl.lu.shown=true; else return {pause:'lineup', key:INTL.key}; }
   if(s.intlEnabled && s.intl.date!=null && !s.intl.played && s.intl.lu && s.intl.lu.shown && !s.intl.spkDone && natKeys(s).every(k=>s.leagues[k].finished)){
-    if(auto || !intlSpkCands(s).length) intlSpkAuto(s); else return {pause:'ispk'}; }
+    if(solo || !intlSpkCands(s).length) intlSpkAuto(s); else return {pause:'ispk'}; }
   // los cruces de cada jornada tienen que estar elegidos 10 días antes
   for(const k of s.activeKeys){ const L=s.leagues[k]; if(!L || L.finished || !L.manual || L.confirmed[L.played]) continue;
     const nd=L.dates.slice().sort((a,b)=>a-b)[L.played]; if(nd!=null && d>=nd-PAIR_DEADLINE) return {pause:true, key:k, j:L.played+1, day:nd}; }
@@ -2976,7 +3003,7 @@ function simulateDay(auto){ econMode();
     const round=L.rounds[L.played]; if(!round || round.some(x=>x.postponed) || Math.random()>=0.03) continue;
     const epIds=new Set(round.filter(m=>m.ep).map(m=>m.a)); const opts=[]; round.forEach((m,mi)=>{ if(m.ep) return; [m.a,m.b].forEach(id=>{ if(!epIds.has(id)) opts.push([mi,id]); }); }); if(!opts.length) continue;
     const [mi,fid]=opts[Math.floor(Math.random()*opts.length)];
-    const u=uqPush(s, {day:d, type:'unavail', key:k, j:L.played, mi, fid, jday:nd, why:'se ha puesto enfermo'}); u.applied=true; uqApply(s,u); if(auto) uqAuto(s,u); else return {pause:'uq', uq:u}; }
+    const u=uqPush(s, {day:d, type:'unavail', key:k, j:L.played, mi, fid, jday:nd, why:'se ha puesto enfermo'}); u.applied=true; uqApply(s,u); if(uqA(u)) uqAuto(s,u); else return {pause:'uq', uq:u}; }
   // 9, 5 y 1 días antes de cada jornada: ¿falla alguien?
   for(const k of s.activeKeys){ const L=s.leagues[k]; if(!L || L.finished || isWS(k) || L.played>=nJ(k)-1) continue; if(!L.uaChk) L.uaChk={};
     const nd=L.dates.slice().sort((a,b)=>a-b)[L.played]; if(nd==null) continue;
@@ -2984,11 +3011,13 @@ function simulateDay(auto){ econMode();
       if(d<nd-lead || L.uaChk[ck]) continue;
       L.uaChk[ck]=true; uqCheckUnavailable(s, L, nd, lead);
       if(lead===5 && Math.random()<0.05) uqPush(s, {day:d, type:'factoria', key:k, j:L.played});
-      const u=(s.uq||[]).find(x=>!x.done && x.day<=d); if(u){ u.applied=true; uqApply(s,u); if(auto) uqAuto(s,u); else return {pause:'uq', uq:u}; } } }
+      const u=(s.uq||[]).find(x=>!x.done && x.day<=d); if(u){ u.applied=true; uqApply(s,u); if(uqA(u)) uqAuto(s,u); else return {pause:'uq', uq:u}; } } }
   // el día antes de cada jornada de FMS México: Azuky en Ecatepec
   { const L=s.leagues.fms_mexico; if(L && s.activeKeys.includes('fms_mexico') && !L.finished){ const nd=L.dates.slice().sort((a,b)=>a-b)[L.played];
       if(nd!=null && d>=nd-1 && d<nd && !(L.azChk && L.azChk[L.played])){ if(!L.azChk) L.azChk={}; L.azChk[L.played]=true; azEcatCheck(s, L, d);
-        const u=(s.uq||[]).find(x=>!x.done && x.day<=d); if(u){ u.applied=true; uqApply(s,u); if(auto) uqAuto(s,u); else return {pause:'uq', uq:u}; } } } }
+        const u=(s.uq||[]).find(x=>!x.done && x.day<=d); if(u){ u.applied=true; uqApply(s,u); if(uqA(u)) uqAuto(s,u); else return {pause:'uq', uq:u}; } } } }
+  if(previo) return {pause:'hoy'};
+  if(!auto){ const I=urI(s); if(I && I.date===d && urIntlReady(s,d)) return {pause:'rb', key:INTL.key}; }   // antes que lo demás de ese día: se juega aparte, sin pasar de día
   const u0=underByDay(s)[d];
   if(u0 && !u0.presented){ if(auto || (s.skipUnder && !underStar(u0.key))) u0.presented=true; else return {pause:'under', key:u0.key, day:d}; }
   const rb0=rbByDay(s)[d];
@@ -3020,7 +3049,7 @@ function advance(mode){
   const played=[]; const startMonth=monthOf(s.year,s.day);
   let guard=0;
   while(s.phase==='live' && guard++<400){
-    const ev=simulateDay(mode==='year');
+    const ev=simulateDay(false);
     if(s.ascPop){ const e=s.ascPop; s.ascPop=null; render(); showAscGain(e.key, e.day); return; }
     if(ev && ev.pause==='uq'){
       if(state.view.name==='calendar') state.ui.calMonth=monthOf(s.year,s.day);
@@ -3316,7 +3345,7 @@ function applyViewTheme(){
   if(t){ el.style.setProperty('--red',t.red); el.style.setProperty('--red-bright',t.bright); el.style.setProperty('--red-dark',t.dark); }
   else { el.style.removeProperty('--red'); el.style.removeProperty('--red-bright'); el.style.removeProperty('--red-dark'); }
 }
-function render(){
+function render(){ if(QUIET) return;
   const active=document.activeElement; let focusId=null, s0=null, s1=null;
   if(active && active.id && document.getElementById('app').contains(active)){ focusId=active.id; if(typeof active.selectionStart==='number'){ s0=active.selectionStart; s1=active.selectionEnd; } }
   const skip=_skipScrollRestore; _skipScrollRestore=false;
@@ -3338,7 +3367,7 @@ function render(){
   if(typeof requestAnimationFrame==='function') requestAnimationFrame(paint); else setTimeout(paint,0);
 }
 let _toastTimer=null;
-function toast(msg){
+function toast(msg){ if(QUIET) return;
   if(typeof SHOW!=='undefined' && SHOW) return;   // durante el espectáculo manda la línea de estado
   let el=document.getElementById('toast');
   if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
@@ -3365,7 +3394,7 @@ function renderTopbar(){
   if(!state.company){ tb.innerHTML=`<div class="topbar"><div class="brand">${gameMark()}<div class="name">FMS <span>CEO</span></div></div><div class="top-spacer"></div>${cloudBtn()}<button class="btn small gear-btn" onclick="openSettings()" title="Ajustes" aria-label="Ajustes">${GEAR_SVG}</button></div>`; return; }
   const s=cur();
   const tabs=[['dashboard','Inicio'],['calendar','Calendario'],['leagues','Ligas']];
-  if(s.intlEnabled || s.intl.played) tabs.push(['intl','Internacional']);
+  if(s.intlEnabled || s.intl.played || urI(s)) tabs.push(['intl','Internacional']);
   tabs.push(['redbull','Red Bull'],['freestylers','Freestylers'],['palmares','Palmarés'],['mvps','Records'],['history','Historial']);
   const dateTxt = s.phase==='pre' ? `Pretemporada ${yl(s.year)}` : (s.phase==='done' ? `Temporada ${yl(s.year)} cerrada` : fmtDay(s.year,s.day)+' '+dayToDate(s.year,s.day).getUTCFullYear());
   tb.innerHTML=`<div class="topbar">
@@ -3375,10 +3404,15 @@ function renderTopbar(){
     ${cloudBtn()}<button class="btn small gear-btn" onclick="openSettings()" title="Ajustes" aria-label="Ajustes">${GEAR_SVG}</button>
     <div class="date-pill">${dateTxt} &nbsp;<span class="m ${state.company.money<0?'neg':''}">${isSandbox()?'∞':moneyK(state.company.money)}</span></div>
     ${s.phase==='live'? `<div class="time-controls">
+      <button class="btn small sim-btn" onclick="openSim()" title="Simular: el calendario avanza solo hasta donde digas" aria-label="Simular">${SIM_SVG}<span>Simular</span></button>
       <button class="btn small primary" onclick="animatedAdvance('event')">Próxima fecha</button>
     </div>`:''}
   </div>`;
+  tabsFit();
 }
+function tabsFit(){ const n=document.querySelector('.topbar .navtabs'); if(!n) return; const a=n.querySelector('.active'), f=()=>n.classList.toggle('mas', n.scrollWidth-n.clientWidth-n.scrollLeft>4);
+  if(a && n.scrollWidth>n.clientWidth) n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2; n.onscroll=f; f(); }
+window.addEventListener('resize', tabsFit);
 function renderView(){
   if(!state.company) return state.ui.slot ? renderWelcome() : renderMenu();
   switch(state.view.name){
@@ -3536,7 +3570,7 @@ function renderLiveDashboard(s){
   h+=ascCard(s);
   if(!isSandbox() && !state.company.lost && state.company.money<0 && s.phase!=='done') h=`<div class="banner lost-banner" style="margin:0 0 14px">⚠️ <b>Estás en negativo (${money(state.company.money)}).</b> Si terminas la temporada así no podrás pagar ningún line up: bancarrota y fin de la partida.</div>`+h;
   if(s.phase==='live'){
-    h+=`<div class="section-title"><h2>Próximas fechas</h2></div>${nextDatesHtml(s)}`;
+    h+=`<div class="section-title"><h2>Próximas fechas</h2><button class="btn small sim-btn" onclick="openSim()">${SIM_SVG}Simular</button></div>${nextDatesHtml(s)}`;
   }
   h+=`<div class="section-title"><h2>Noticias</h2></div>${s.log.length?`<div class="news">${s.log.slice(0,25).map(n=>`<div class="news-item ${n.type}"><span class="nd">${fmtDay(s.year,Math.max(0,n.day))}</span><span>${n.text}</span></div>`).join('')}</div>`:'<div class="step-note">Aún no ha pasado nada.</div>'}`;
   return h;
@@ -3550,10 +3584,7 @@ function leagueCard(s,k){
     <div class="hype-row" style="justify-content:space-between;"><span>${L.finished?'Campeón':'Líder'}: <b style="text-align:left">${st[0]&&st[0].pj? fnameH(st[0].id):'—'}</b></span><span>${nextD!=null?'Próxima '+fmtDay(s.year,nextD):''}</span></div>
   </div>`;
 }
-function confirmSimYear(){
-  openModal(`<h3>Simular hasta fin de año</h3><p class="step-note">Se jugarán todas las fechas que quedan y se cerrará la temporada ${yl(cur().year)}.</p>
-  <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="closeModal(); animatedAdvance('year')">Simular</button></div>`);
-}
+
 function sumRight(s){
   const asc=ascOn(s);
   return `<div class="sum-tabs"><button class="seg on" onclick="sumTab(this,0)">Top 10 batallas</button><button class="seg" onclick="sumTab(this,1)">Top 10 freestylers</button>${asc?`<button class="seg" onclick="sumTab(this,3)">⬆️ Ascenso</button>`:''}<button class="seg vt" onclick="sumTab(this,2)">📊 Visitas totales</button></div>
@@ -3758,7 +3789,7 @@ function urQual(s){ const T=[...natKeys(s).filter(k=>!ldef(k).sbx).map(k=>({k, L
   return {ids:out, own:out.filter(id=>signedLeagueOf(s,id)), note:`Van ${['','el primero','los dos primeros','los tres primeros','los cuatro primeros'][base]||`los ${base} primeros`} de cada liga${champ?`${wc.length?',':' y'} el campeón vigente (${fname(champ)})`:''}${wc.length?` y ${wc.length===1?'el mejor de los siguientes':'los mejores de los siguientes'}: ${wc.map(fname).joinY()}`:''}.`}; }
 function urIntlDraw(s, d){ const I=s.ur.intl; if(!I || I.played || (I.qualifiers||[]).length===16) return; const q=urQual(s); if(q.ids.length<16) return; I.qualifiers=q.ids; I.note=q.note; I.order=koSpread(q.ids);
   addLog(s, d, `📣 Ya están los 16 del ${INTL.name} de Urban Roosters (${fmtDay(s.year,I.date)}, ${I.sede}).${q.own.length?` De tus ligas van ${q.own.map(fname).join(', ')}.`:''}`, 'gold'); }
-function urIntl(s, d){ const I=s.ur.intl; if(I.order && I.order.some(id=>!fby(id))){ I.qualifiers=[]; I.order=null; } urIntlDraw(s,d); if(!I.order){ s.ur.intl=null; return; }
+function urIntl(s, d){ if(!urIntlReady(s,d)){ s.ur.intl=null; return; } const I=s.ur.intl;
   const ko=runKnockout(I.order, id=>(fby(id)||{}).country===I.sede?LOCAL_BONUS:0, 1); Object.assign(I, {bracket:ko.bracket, champion:ko.champion, runnerUp:ko.runnerUp, third:ko.third, fourth:ko.fourth, played:true, presented:true}); const hn=finalHype(ko.champion, ko.runnerUp, true), mine=signedLeagueOf(s,ko.champion); if(mine) state.company.reputation+=8;
   addLog(s, d, `🌎 <b>${fname(ko.champion)}</b> gana el ${INTL.name} de Urban Roosters en ${I.sede} ante ${fname(ko.runnerUp)}.${mine?` Es de tu ${ldef(mine).name}: +8 rep.`:''}${hn}`, 'gold'); }
 // cada día: sus jornadas y su Internacional
@@ -3780,7 +3811,7 @@ function urTable(s, L){ const st=urRows(L), I=s.ur && s.ur.intl, nl=urLeagues(s)
   ${st.map((r,i)=>{ const rel=i>=st.length-2; return `<tr class="${i<Math.max(q,1)?'q':''} ${rel?'rel':''}"><td class="pos">${i+1}</td><td><span style="display:inline-flex;align-items:center;gap:8px;cursor:pointer" onclick="showFreestyler('${r.id}')">${miniAvatar(r.id,24)} ${fnameH(r.id)}</span>${i===0&&L.finished?' 🏆':''}${rel&&L.played?`<span class="tag-mini" style="background:#2a2a2e;color:var(--gray)">${L.finished?'Descendió':'Descenso'}</span>`:''}</td>
     <td class="num">${r.pj}</td><td class="num">${r.v}</td><td class="num">${r.vr}</td><td class="num">${r.dr}</td><td class="num">${r.d}</td><td class="num ptb">${r.ptb?fpt(r.ptb):'—'}</td><td class="pts num">${r.pts}</td></tr>`; }).join('')}
   </tbody></table></div>`; }
-function vtx(L, j){ return (L.vtx && L.vtx[j]) || ''; }   // nombre del recinto, si se sabe
+function vtx(L, j){ return (typeof L.vtx==='string' ? L.vtx : L.vtx && L.vtx[j]) || ''; }   // nombre del recinto, si se sabe
 function urMatches(s, L, nk){ const n=L.rounds.length; if(!n) return ''; let j=state.ui[nk]; if(j==null) j=Math.max(0,Math.min(n-1,L.played?L.played-1:0)); j=clamp(j,0,n-1); const R=L.rounds[j]||[], done=j<L.played, known=done||j===L.played, c=vtx(L,j)||venueName(L,j);
   const nm=id=>pName(id), side=(m,id,cl,won)=>`<div class="match-side ${cl} ${won?'win':''}">${cl==='left'?pFace(id,22):''}<span class="side-name ${fby(id)?'lk':''}" ${fby(id)?`onclick="showFreestyler('${id}')"`:''}>${nm(id)}${m.ep&&id===m.b?` <span class="tag-mini ep">${m.po?'Vida o muerte':'EP'}</span>`:''}</span>${cl==='right'?pFace(id,22):''}</div>`;
   return `<div class="section-title"><h2>Jornadas</h2></div><div class="jornada-nav"><button class="btn small" ${j===0?'disabled':''} onclick="state.ui['${nk}']=${j-1}; render()">‹</button>
@@ -3796,14 +3827,26 @@ function renderUrLeague(){ const p=state.view.params||{}, s=p.num?state.seasons.
   return `${compBack(p.from||'leagues')}<div class="detail-head">${leagueHeadLogo(p.key)}<h1>${ldef(p.key).name} ${yl(s.year)}</h1>${urTag()}</div>${urStaffHtml(L)}${urTable(s,L)}${urMatches(s,L,'urj_'+(p.num||'')+p.key)}`; }
 function urCard(s, L){ const st=urRows(L), nd=L.finished?null:L.dates[L.played]; return `<div class="step ur-card" onclick="goto('urleague',{key:'${L.key}', from:'leagues'})"><div class="urc-h">${leagueDot(L.key)} ${ldef(L.key).name}<span class="top-spacer"></span><span class="status ${L.finished?'done':'live'}">${L.finished?'Finalizada':`J${L.played}/${L.rounds.length}`}</span></div>
   <div class="hype-row" style="justify-content:space-between;"><span>${L.finished?'Campeón':'Líder'}: <b style="text-align:left">${st[0]&&st[0].pj?fnameH(st[0].id):'—'}</b></span><span>${nd!=null?'Próxima '+fmtDay(s.year,nd):''}</span></div></div>`; }
-function urCalChip(s, u, done){ const c=ldef(u.key), I=u.I; return `<div class="cal-ev ur ${done?'played':''}" style="--c:${c.badge}">${LOGOS[u.key]?`<img class="cal-logo" src="${LOGOS[u.key]}" alt="">`:''}${I?'INTL':c.short+' · J'+(u.j+1)}<small>${I?(I.champion?'🏆 '+fnameH(I.champion):'Urban Roosters'):(u.L.mvps[u.j]?'⭐ '+fnameH(u.L.mvps[u.j].id):'Urban Roosters')}</small></div>`; }
+function urCalChip(s, u, done){ const c=ldef(u.key); if(u.I) return `<div class="cal-ev ${done?'played':''}" style="background:${c.badge}; color:${c.fg}">${LOGOS[u.key]?`<img class="cal-logo" src="${LOGOS[u.key]}" alt="">`:''}INTL<small>${u.I.champion?'🏆 '+fnameH(u.I.champion):'📍 '+esc(u.I.sede)}</small></div>`; return `<div class="cal-ev ur ${done?'played':''}" style="--c:${c.badge}">${LOGOS[u.key]?`<img class="cal-logo" src="${LOGOS[u.key]}" alt="">`:''}${c.short+' · J'+(u.j+1)}<small>${u.L.mvps[u.j]?'⭐ '+fnameH(u.L.mvps[u.j].id):'Urban Roosters'}</small></div>`; }
 function urGo(day){ const u=urByDay(cur())[day]; if(!u) return false; if(u.I) goto('intl',{from:'calendar'}); else { state.ui['urj_'+u.key]=u.j; goto('urleague',{key:u.key, from:'calendar'}); } return true; }
 function urSeasonPage(s, L){ return `<div class="detail-head" style="margin-top:6px">${leagueHeadLogo(L.key)}<h2 style="margin:0">${esc(ldef(L.key).name)} ${yl(s.year)}</h2>${urTag()}</div>${urTable(s,L)}${urMatches(s,L,'urj_'+s.number+L.key)}`; }
 function urSection(s){ const LL=urLeagues(s), I=s.ur && s.ur.intl; const T='<div class="section-title"><h2>Las FMS de Urban Roosters</h2></div>';
   if(s.phase==='pre'){ const i=state.seasons.indexOf(s), K=urKeysFor(s, i>0?state.seasons[i-1]:null); return K.length ? T+`<p class="step-note">Las ligas que no lleves tú las sigue organizando Urban Roosters: <b>${K.map(k=>ldef(k).name.replace('FMS ','')).join(', ')}</b>. Sus plantillas y sus fechas se cierran cuando empieces la temporada, así que tú fichas primero.</p>` : ''; }
   if(!LL.length) return ''; return T+`<div class="league-toggle-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));">${LL.map(L=>urCard(s,L)).join('')}${I?`<div class="step ur-card" onclick="goto('intl',{from:'leagues'})"><div class="urc-h">${leagueDot(INTL.key)} ${INTL.name}<span class="top-spacer"></span><span class="status ${I.played?'done':'live'}">${I.played?'Finalizado':'16 plazas'}</span></div><div class="hype-row" style="justify-content:space-between;"><span>${I.champion?`Campeón: <b style="text-align:left">${fnameH(I.champion)}</b>`:`📍 ${esc(I.sede)}`}</span><span>${I.played?'':fmtDay(s.year,I.date)}</span></div></div>`:''}</div>`; }
-function urIntlHtml(s){ const I=s.ur.intl; if(I.bracket) return `<div class="banner">📍 ${esc(vtx(I,0)||I.sede)}. ${esc(I.note||'')}</div>${rbBracketHtml(I)}`;
-  return `<div class="banner">Lo organiza Urban Roosters. 📍 ${esc(vtx(I,0)||I.sede)}. Se juega el <b>${fmtDay(s.year,I.date)}</b>: van los mejores de cada FMS, también de las tuyas.</div>${s.defendingChampion?`<p class="step-note">Campeón vigente: <b>${fnameH(s.defendingChampion)}</b></p>`:''}${(I.qualifiers||[]).length?secH('Clasificados', `<p class="step-note">${esc(I.note||'')}</p>`+tmCards(I.qualifiers)):''}`; }
+/* ---- el Internacional de Urban Roosters, cuando no lo organizas tú: para el calendario y se vive como las demás competiciones ---- */
+function urI(s){ return (s && !s.intlEnabled && !(s.intl && s.intl.bracket) && s.ur && s.ur.intl) || null; }
+// los 16 listos para jugar (si alguno ya no existe, se rehace la lista)
+function urIntlReady(s, d){ const I=s.ur && s.ur.intl; if(!I || I.played) return false; if(I.order && I.order.some(id=>!fby(id))){ I.qualifiers=[]; I.order=null; } urIntlDraw(s,d); return !!I.order; }
+// de dónde sale cada uno: su liga y su puesto
+function urIntlWhy(s){ const P={}; [...natKeys(s).map(k=>[k,s.leagues[k]]), ...urLeagues(s).map(L=>[L.key,L])].forEach(([k,L])=>{ const F=L.finished && (L.finalStandings||[]).length ? L.finalStandings : computeStandings(L).map(r=>r.id); F.forEach((id,i)=>{ if(!P[id]) P[id]=`${ldef(k).name.replace('FMS ','')} · ${i+1}º`; }); }); return P; }
+function urIntlHtml(s){ const I=s.ur.intl, W=urIntlWhy(s), D=s.defendingChampion, in16=(I.qualifiers||[]).length===16;
+  const grid=ids=>rbPeopleGrid(ids, id=>`<span class="intl-t">${W[id]?`<span class="tag-mini intl-q">${esc(W[id])}</span>`:''}${id===D?'<span class="tag-mini rb-seed">Campeón vigente</span>':''}${(fby(id)||{}).country===I.sede?'<span class="tag-mini rb-local">Local</span>':''}</span>`);
+  const h=`<div class="banner">📍 ${esc(vtx(I)||I.sede)} · ${fmtDay(s.year,I.date)}. Lo organiza Urban Roosters con los mejores de cada FMS, también de las tuyas. Los freestylers de ${esc(I.sede)} juegan como locales (+${LOCAL_BONUS} de nivel en sus batallas).</div>`;
+  if(I.bracket) return h+rbBracketHtml(I)+secH('Participantes', `<p class="step-note" style="margin:-4px 0 10px">${esc(I.note||'')}</p>`+grid((I.qualifiers||[]).filter(fby)));
+  const cv=D && fby(D) ? `<p class="step-note">Campeón vigente: <b>${fnameH(D)}</b></p>` : '';
+  if(in16) return h+cv+secH('Clasificados', `<p class="step-note" style="margin:-4px 0 10px">${esc(I.note||'')} Los cruces se sortean el día del evento.</p>`+grid(I.qualifiers.filter(fby)));
+  const go=[...natKeys(s).map(k=>s.leagues[k]), ...urLeagues(s)].some(L=>L.played>0), q=go?urQual(s):null, cierre=`Las 16 plazas se cierran el <b>${fmtDay(s.year,Math.max(0,I.date-7))}</b>, una semana antes.`;
+  return h+cv+(q && q.ids.length===16 ? secH('Si se jugara hoy', `<p class="step-note" style="margin:-4px 0 10px">${cierre} ${esc(q.note)}</p>`+grid(q.ids)) : `<p class="step-note">${cierre} Salen de las clasificaciones de las ligas.</p>`); }
 /* =========================================================================
    EMPEZAR CON LA TEMPORADA REAL 2026/27 EN MARCHA
    La partida arranca el 24 de diciembre de 2026 con todo lo que ha pasado de verdad hasta ese día ya registrado: jornadas con sus votos,
@@ -4044,9 +4087,9 @@ function renderSigning(s,key){
 /* ---------- internacional ---------- */
 function renderIntl(){
   const s=cur(); const b=s.intl.bracket;
-  const uI=!s.intlEnabled && !b && s.ur && s.ur.intl, fr=(state.view.params||{}).from;
+  const uI=urI(s), fr=(state.view.params||{}).from;
   let h=`${fr?compBack(fr):''}<div class="detail-head">${leagueHeadLogo(INTL.key)}<h1>${INTL.name} ${yl(s.year)}</h1>${uI?urTag():''}</div>`;
-  if(uI) return h+urIntlHtml(s);
+  if(uI) return h+urIntlHtml(s)+compPast(INTL.key);
   if(s.intl.champTw) h+=`<div class="lu-again"><button class="btn small" onclick="openChamp('${INTL.key}')">🏆 Reacciones al campeón en X</button></div>`;
   if(s.intl.lu && s.intl.lu.shown) h+=`<div class="lu-again"><button class="btn small" onclick="openLineup('${INTL.key}')">📣 Revelación del line up · ${s.intl.lu.delta>=0?'+':''}${s.intl.lu.delta}% visitas</button></div>`;
   if(!s.intlEnabled && !b) return h+`<div class="empty-state"><span class="big">No activo</span>Necesitas 4 ligas activas para organizarlo.</div>`;
@@ -4845,13 +4888,13 @@ function shStatus(t){ const el=document.getElementById('shStatus'); if(el) el.in
 
 function isUnder(key){ return /^u_/.test(key||''); }
 function isFU(key){ return /^fu_/.test(key||''); }
-function showEv(s,key){ if(isFU(key)){ const L=s.leagues[key.slice(3)]; if(!L.fu) L.fu={}; if(L.fu.day==null) L.fu.day=L.fuDate; return L.fu; } return key===INTL.key ? s.intl : (isUnder(key) ? (s.under||[]).find(e=>e.key===key) : rbEvent(s,key)); }
+function showEv(s,key){ if(isFU(key)){ const L=s.leagues[key.slice(3)]; if(!L.fu) L.fu={}; if(L.fu.day==null) L.fu.day=L.fuDate; return L.fu; } return key===INTL.key ? (urI(s) || s.intl) : (isUnder(key) ? (s.under||[]).find(e=>e.key===key) : rbEvent(s,key)); }
 function showName(key){ if(isFU(key)) return fuDef(key.slice(3)).name; return key===INTL.key ? INTL.name : (isUnder(key) ? udef(key).name : rbdef(key).name); }
 function showLogo(key){ if(isFU(key)) return (typeof EXTRA_IMG!=='undefined' && EXTRA_IMG.fms_under) || LOGOS[key.slice(3)]; return key===INTL.key ? LOGOS.fms_internacional : (isUnder(key) ? (ulogo(key)||RB_LOGO) : RB_LOGO); }
 function openRBShow(key){
   const s=cur(); const ev=showEv(s,key); let ids;
   if(key===INTL.key){
-    if(!ev.order){ const q=intlQualifiers(s); ev.qualifiers=q.ids; ev.note=q.note; ev.order=koSpread(q.ids); }
+    if(!ev.order){ if(urI(s)) urIntlReady(s, s.day); else { const q=intlQualifiers(s); ev.qualifiers=q.ids; ev.note=q.note; ev.order=koSpread(q.ids); } }
     ids=ev.qualifiers;
   } else if(isFU(key)){
     if(!ev.participants || ev.participants.length!==8) ev.participants=fuDraw(s, key.slice(3));
@@ -4911,7 +4954,7 @@ function shStart(mode){
   const s=cur(); const ev=showEv(s,SHOW.key);
   shSetBottom('');
   ev.presented=true;
-  advance('day');            // juega el día (resultados ya decididos)
+  if(SHOW.key===INTL.key && urI(s)){ urIntl(s, s.day); render(); } else advance('day');   // juega el día (resultados ya decididos)
   if(!ev.played){ closeRBShow(); return; }
   if(mode==='sim') shFinal(); else { SHOW.phase='play'; shPlay(++SHOW.tok); }
 }
@@ -5797,7 +5840,7 @@ function wrDraw(s, ev){ const key=ev.key, C=WR_CFG[key]; ev.city=pick(C.city); c
   const card=[]; pool.sort((a,b)=>(wrP(b).fm+wrP(b).lv)-(wrP(a).fm+wrP(a).lv));
   const star=pool.splice(0,2); if(last.has(star.slice().sort().join()) && pool.length) { const x=star.pop(); star.push(pool.shift()); pool.unshift(x); }   // la estelar no se repite dos años seguidos
   if(C.duo && pool.length>=4){ const t=pool.splice(pool.length-4,4); card.push({a:[t[0],t[3]], b:[t[1],t[2]]}); }
-  while(pool.length>=2) card.unshift({a:[pool.shift()], b:[pool.shift()]}); card.reverse(); card.push({a:[star[0]], b:[star[1]], star:true}); ev.card=card; }
+  while(pool.length>=2) card.unshift({a:[pool.shift()], b:[pool.shift()]}); card.reverse(); card.push({a:[star[0]], b:[star[1]], star:true}); card.forEach(m=>{ if(Math.random()<0.5) [m.a,m.b]=[m.b,m.a]; }); ev.card=card; }
 function runWr(s, ev, d){ const key=ev.key, C=WR_CFG[key]; if(!ev.card) wrDraw(s, ev); const card=ev.card;
   const lv=T=>T.reduce((a,x)=>a+wrP(x).lv,0)/T.length, fm=T=>Math.max(...T.map(x=>wrP(x).fm));
   card.forEach(m=>{ const df=lv(m.a)-lv(m.b)+gauss()*4; m.r=C.rounds.map(()=>Math.round(clamp(50+df*1.3+gauss()*9,14,86))).map(x=>x===50?51:x); const n=m.r.filter(x=>x>50).length; m.w=n>=2?'a':'b'; m.sc=[n,3-n]; m.views=Math.round((m.star?1500000:350000)*(0.5+(fm(m.a)+fm(m.b))/140)*rnd(0.7,1.3)); });
@@ -6126,8 +6169,8 @@ function runV5(s, ev, d){ if(!cpuDrawn(ev)) v5Set(s, ev); const ids=ev.participa
 function hearts(v){ return `<span class="hrt" aria-label="${v} vidas">${'♥'.repeat(v)}<i>${'♥'.repeat(5-v)}</i></span>`; }
 // vidas de cada uno después de n batallas
 function v5At(ev, n){ const V={}; ev.participants.forEach(id=>V[id]=5); ev.v5.log.slice(0,n).forEach(([a,b,w,va,vb])=>{ V[a]=va; V[b]=vb; }); return V; }
-function v5Lives(ev, n){ const end=n>=ev.v5.log.length, V=v5At(ev,n), W={}; ev.v5.log.slice(0,n).forEach(([a,b,w])=>{ const x=w?a:b; W[x]=(W[x]||0)+1; }); const L=ev.v5.L.map(r=>r.id).sort((a,b)=>V[b]-V[a]);
-  return `<div class="v5-g">${(end?ev.v5.L.map(r=>r.id):L).map(id=>`<div class="v5-c ${V[id]<=0?'out':''} ${end&&id===ev.champion?'win':''}" onclick="showFreestyler('${id}')">${miniAvatar(id,58)}<b>${flagH((fby(id)||{}).country)} ${fnameH(id)}</b>${hearts(Math.max(0,V[id]))}<small>${V[id]<=0?'Sin vidas · ':''}${W[id]||0} ganada${W[id]===1?'':'s'}</small></div>`).join('')}</div>`; }
+function v5Lives(ev, n){ const end=n>=ev.v5.log.length, V=v5At(ev,n), W={}; ev.v5.log.slice(0,n).forEach(([a,b,w])=>{ const x=w?a:b; W[x]=(W[x]||0)+1; }); const R=ev.v5.L.map(r=>r.id), L=ev.participants.slice().sort((a,b)=>V[b]-V[a] || (V[a]<=0 ? R.indexOf(a)-R.indexOf(b) : 0));
+  return `<div class="v5-g">${(end?R:L).map((id,i)=>`<div class="v5-c ${V[id]<=0?'out':''} ${end&&id===ev.champion?'win':''}" onclick="showFreestyler('${id}')">${miniAvatar(id,58)}<b>${flagH((fby(id)||{}).country)} ${fnameH(id)}</b>${hearts(Math.max(0,V[id]))}<small>${n?`${V[id]<=0?'Sin vidas · ':''}${W[id]||0} ganada${W[id]===1?'':'s'}`:`Sale ${i+1}º`}</small></div>`).join('')}</div>`; }
 function v5Log(ev, i, j){ return `<div class="v5-l">${ev.v5.log.slice(i,j).map(([a,b,w,va,vb],k)=>{ const s=(id,won)=>`<span class="v5-s ${won?'w':'l'}">${miniAvatar(id,28)}<b class="lk" onclick="showFreestyler('${id}')">${fnameH(id)}</b></span>`, v=w?vb:va;
   return `<div class="v5-r"><small>${i+k+1}</small>${s(a,w)}<em>vs</em>${s(b,!w)}<span class="v5-v">${v<=0?`❌ ${fnameH(w?b:a)}, fuera`:hearts(v)}</span></div>`; }).join('')}</div>`; }
 function v5Cuts(ev){ const c=[]; ev.v5.log.forEach(([a,b,w,va,vb],i)=>{ if((w?vb:va)<=0) c.push(i+1); }); return c; }   // batalla en la que cae cada eliminado
@@ -6957,13 +7000,13 @@ function showStream(st){
 }
 
 /* =========================================================================
-   ANIMACIÓN DEL CALENDARIO al avanzar ("Próxima fecha" / "Simular hasta fin de año")
+   ANIMACIÓN DEL CALENDARIO al avanzar ("Próxima fecha") y al simular
 ========================================================================= */
 let CAL_ANIM=null;
-function nextStopDay(s, mode){
+function nextStopDay(s){
   const diy=daysInYear(s.year); const d0=s.day;
-  if(mode==='year'){ const v=rbOn(s)&&!s.rb.inter.voted ? s.rb.inter.voteDay : null; return (v!=null && v>=d0) ? v : diy-1; }
   const days=[...seasonEvents(s).map(e=>e.day), ...Object.keys(fuByDay(s)).map(Number), ...rbEventsList(s).map(e=>e.day), ...((s.streams||[]).filter(x=>!x.done).map(x=>x.day)), ...((s.exEvents||[]).filter(x=>!x.done).map(x=>x.day)), ...((s.uq||[]).filter(x=>!x.done).map(x=>x.day)), ...(s.under||[]).filter(x=>!x.played && (!s.skipUnder || underStar(x.key))).map(x=>x.day)];
+  { const I=urI(s); if(I && !I.played) days.push(I.date); }
   if(!s.uqInit) days.push(d0);
   s.activeKeys.forEach(k=>{ const L=s.leagues[k]; if(!L||L.finished||isWS(k)||L.played>=nJ(k)-1||(L.uaChk&&L.uaChk[L.played])) return; const nd=L.dates.slice().sort((a,b)=>a-b)[L.played]; if(nd!=null) days.push(Math.max(d0, nd-5)); });
   s.activeKeys.forEach(k=>{ const L=s.leagues[k]; if(!L||L.finished||!L.manual||L.confirmed[L.played]) return; const nd=L.dates.slice().sort((a,b)=>a-b)[L.played]; if(nd!=null) days.push(Math.max(d0, nd-PAIR_DEADLINE)); });
@@ -6973,17 +7016,16 @@ function nextStopDay(s, mode){
 function dayEventInfo(s, d){
   const e=eventsByDay(s)[d]; if(e) return {cls:'fms', color:ldef(e.key).badge, label:e.key===INTL.key?'INTL':ldef(e.key).short+' J'+e.j};
   const r=rbByDay(s)[d]; if(r) return {cls:'rb'+(r.key===RB_INT.key?' int':''), color:null, label:'RB '+rbdef(r.key).short};
+  { const I=urI(s); if(I && I.date===d) return {cls:'fms', color:INTL.badge, label:'INTL'}; }
   if(rbOn(s) && d===s.rb.inter.voteDay) return {cls:'vote', color:null, label:'Votación'};
   const u=underByDay(s)[d]; if(u) return {cls:'under', color:udef(u.key).color, label:udef(u.key).short};
   const fk=fuByDay(s)[d]; if(fk) return {cls:'fms', color:ldef(fk).badge, label:fuDef(fk).name};
   return null;
 }
-function animatedAdvance(mode){
-  const s=cur(); if(s.phase!=='live' || CAL_ANIM) return;
-  const target=nextStopDay(s, mode);
-  if(target<=s.day){ advance(mode); return; }
-  const y=s.year; const diy=daysInYear(y);
-  let html=`<div class="ca" role="dialog" aria-label="Avanzando el calendario"><div class="ca-top"><div><div class="rbs-title">Calendario ${y}</div><div class="rbs-sub" id="caLbl">${fmtDay(y,s.day)}</div></div><span class="top-spacer"></span><button class="btn small ghost" onclick="caSkip()">Saltar</button></div><div class="ca-grid">`;
+// pinta el año entero con sus fechas y marca el día de hoy
+function caOpen(s, target, foot, btns){
+  const y=s.year;
+  let html=`<div class="ca" role="dialog" aria-label="Avanzando el calendario"><div class="ca-top"><div><div class="rbs-title">Calendario ${yl(y)}</div><div class="rbs-sub" id="caLbl">${fmtDay(y,s.day)}</div></div><span class="top-spacer"></span>${btns}</div><div class="ca-grid">`;
   for(let mi=0;mi<12;mi++){ const m=mAt(mi);
     const first=dateToDay(y,m,1), dim=new Date(Date.UTC(y,m+1,0)).getUTCDate(), lead=(dayToDate(y,first).getUTCDay()+6)%7;
     html+=`<div class="ca-m"><div class="ca-mt">${MESES[m]}</div><div class="ca-days">${DOW.map(x=>`<i>${x}</i>`).join('')}${'<span></span>'.repeat(lead)}`;
@@ -6991,27 +7033,117 @@ function animatedAdvance(mode){
       html+=`<span id="ca${d}" class="ca-d ${d<s.day?'past':''} ${ev?'ev '+ev.cls:''} ${d===target?'target':''}" ${ev&&ev.color?`style="--ev:${ev.color}"`:''} title="${ev?esc(ev.label):''}">${dd}</span>`; }
     html+=`</div></div>`;
   }
-  const tev=dayEventInfo(s,target);
-  html+=`</div><div class="ca-next">${mode==='year'? (target===diy-1?'Simulando hasta el fin de año…':'Hasta la votación de Red Bull…') : `Próxima fecha: <b>${tev?esc(tev.label):'—'}</b> · ${fmtDay(y,target)}`}</div></div>`;
   let root=document.getElementById('calAnim'); if(!root){ root=document.createElement('div'); root.id='calAnim'; document.body.appendChild(root); }
-  root.innerHTML=html;
-  const span=target-s.day; const step=clamp((mode==='year'?4200:2000)/span, 12, 120);
-  CAL_ANIM={mode, tok:Date.now(), d:s.day, target};
-  const tok=CAL_ANIM.tok; let d=s.day;
+  root.innerHTML=html+`</div>${foot}</div>`;
+  const st=document.getElementById('ca'+s.day); if(st){ st.classList.add('now'); st.scrollIntoView({block:'nearest'}); }
+}
+// mueve la marca del día a al día d
+function caMove(y, a, d, target){
+  for(let i=a;i<d;i++){ const p=document.getElementById('ca'+i); if(p){ p.classList.remove('now'); p.classList.add('past'); } }
+  const el=document.getElementById('ca'+d); if(el){ el.classList.add('now'); if(d-a>1 || d%7===0 || d===target) el.scrollIntoView({block:'nearest'}); }
+  const lb=document.getElementById('caLbl'); if(lb) lb.textContent=fmtDay(y,Math.min(d,daysInYear(y)-1));
+}
+// si la partida de la que salió ya no es la que está abierta (menú, otra partida…), se quita sin tocar nada
+function caViva(s){ if(state.company && cur()===s) return true; SIM=null; CAL_ANIM=null; const r=document.getElementById('calAnim'); if(r) r.innerHTML=''; return false; }
+function animatedAdvance(mode){
+  const s=cur(); if(s.phase!=='live' || CAL_ANIM) return;
+  const target=nextStopDay(s);
+  if(target<=s.day){ advance(mode); return; }
+  const y=s.year, tev=dayEventInfo(s,target), span=target-s.day, step=clamp(2000/span, 12, 120), tok=Date.now();
+  caOpen(s, target, `<div class="ca-next">Próxima fecha: <b>${tev?esc(tev.label):'—'}</b> · ${fmtDay(y,target)}</div>`, '<button class="btn small ghost" onclick="caSkip()">Saltar</button>');
+  CAL_ANIM={mode, tok, s, d:s.day, target}; let d=s.day;
   const tick=()=>{
-    if(!CAL_ANIM || CAL_ANIM.tok!==tok) return;
-    const prev=document.getElementById('ca'+d); if(prev){ prev.classList.remove('now'); prev.classList.add('past'); }
-    d++; const el=document.getElementById('ca'+d);
-    if(el){ el.classList.add('now'); if(d%7===0||d===target) el.scrollIntoView({block:'nearest'}); }
-    const lb=document.getElementById('caLbl'); if(lb) lb.textContent=fmtDay(y,Math.min(d,diy-1));
+    if(!CAL_ANIM || CAL_ANIM.tok!==tok || !caViva(s)) return;
+    d++; caMove(y, d-1, d, target);
     if(d>=target){ setTimeout(()=>caFinish(tok), 450); return; }
     setTimeout(tick, step);
   };
-  const st=document.getElementById('ca'+s.day); if(st) st.classList.add('now');
   setTimeout(tick, 350);
 }
-function caFinish(tok){ if(!CAL_ANIM || (tok && CAL_ANIM.tok!==tok)) return; const mode=CAL_ANIM.mode; CAL_ANIM=null; const r=document.getElementById('calAnim'); if(r) r.innerHTML=''; advance(mode); }
+function caFinish(tok){ if(!CAL_ANIM || SIM || (tok && CAL_ANIM.tok!==tok) || !caViva(CAL_ANIM.s)) return; const mode=CAL_ANIM.mode; CAL_ANIM=null; const r=document.getElementById('calAnim'); if(r) r.innerHTML=''; advance(mode); }
 function caSkip(){ caFinish(); }
+
+/* =========================================================================
+   MODO DE SIMULAR: el calendario avanza solo hasta donde tú digas, sin abrir cada ventana
+========================================================================= */
+var SIM=null, QUIET=false;   // QUIET: mientras se juega cada día no se redibuja la página ni salen avisos
+var SIM_SVG='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></svg>';
+// antes de qué se para por el camino: al empezar, solo antes de los dos Internacionales
+function simPref(){ const c=state.company; return c.simP || (c.simP={intl:true, mia:false, dec:false}); }
+function simIntl(s){ const I=s.intlEnabled ? s.intl : urI(s); return I && I.date!=null && !I.played ? I : null; }
+function simRbInt(s){ const e=rbOn(s) && !s.rb.inter.played && rbEventsList(s).find(x=>x.key===RB_INT.key); return e||null; }
+function simJ(e){ return `J${e.j} de ${ldef(e.key).name}`; }
+// hasta dónde se puede simular: siempre después de hoy
+function simGoals(s){ const G=[], add=(t,d,ic)=>{ if(d!=null && d>s.day) G.push({t,d,ic}); }, im=x=>x?`<img src="${x}" alt="">`:'';
+  const nx=seasonEvents(s).find(e=>e.key!==INTL.key && e.day>s.day); if(nx) add(simJ(nx), nx.day, im(LOGOS[nx.key]));
+  const I=simIntl(s), R=simRbInt(s); if(R) add(RB_INT.name, R.day, im(RB_LOGO)); if(I) add(INTL.name, I.date, im(LOGOS[INTL.key]));
+  return G.sort((a,b)=>a.d-b.d); }
+function simMonths(s){ const y=s.year, L=[]; for(let i=0;i<12;i++){ const m=mAt(i), d=monthEndDay(y,m)+1; if(d>s.day+1 && d<daysInYear(y)) L.push({t:MESES[m].toLowerCase(), d}); } return L; }
+function openSim(){ const s=cur(); if(!s || s.phase!=='live' || CAL_ANIM || SHOW) return; const y=s.year, P=simPref(), M=simMonths(s), q=state.ui.simGoal, sg=q && q.y===y && q.d>s.day ? q : null;
+  const B=(ic,t,sub,go,c)=>`<button class="btn sim-g ${c||''}" onclick="${go}"><span class="sim-i">${ic}</span><span><b>${t}</b><small>${sub}</small></span></button>`;
+  const O=(k,t)=>`<button class="seg ${P[k]?'on':''}" aria-pressed="${!!P[k]}" onclick="simOpt('${k}')">${P[k]?'✓ ':''}${t}</button>`;
+  openModal(`<h3>Simular</h3><p class="step-note sim-in">El calendario avanza solo y resuelve lo que haya por el camino. Al terminar te enseña qué ha pasado.</p>
+    <div class="sim-t">¿Hasta cuándo?</div><div class="sim-l">
+      ${sg?B(SIM_SVG, `Seguir hasta ${sg.t}`, fmtDay(y,Math.min(sg.d,daysInYear(y)-1)), 'simGo()', 'primary'):''}
+      ${simGoals(s).map(g=>B(g.ic, esc(g.t), fmtDay(y,g.d), `simRun(${g.d},'${esc(g.t)}')`)).join('')}
+      ${B('🏁','El final de la temporada', `Se cierra ${yl(y)}`, 'simEndAsk()')}</div>
+    ${M.length?`<div class="sim-t">Hasta el final de…</div><div class="sim-m">${M.map(x=>`<button class="seg" onclick="simRun(${x.d},'el final de ${x.t}')">${x.t}</button>`).join('')}</div>`:''}
+    <div class="sim-p"><div class="sim-t">Párate antes de…</div><div class="sim-m">${O('intl','Los dos Internacionales')}${O('mia','Mis jornadas')}${O('dec','Lo que tenga que decidir yo')}</div></div>
+    <p class="step-note" style="margin:8px 0 0">${P.dec?'Se para cuando haya cruces, votaciones, sustitutos o imprevistos.':'Los cruces, las votaciones, los sustitutos y los imprevistos los decide el juego.'}</p>
+    <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancelar</button></div>`, 'sim'); }
+function simOpt(k){ const P=simPref(); P[k]=!P[k]; save(); openSim(); }
+function simGo(){ const q=state.ui.simGoal; if(q) simRun(q.d, q.t); }
+function simEndAsk(){ const s=cur(); openModal(`<h3>Simular hasta el final de la temporada</h3><p class="step-note">Se jugarán todas las fechas que quedan y se cerrará la temporada ${yl(s.year)}.${simPref().intl && (simIntl(s)||simRbInt(s))?' Por el camino se para antes de los Internacionales, como has elegido.':''}</p>${simRed()?`<p class="neg-v" style="margin:8px 0 0">⚠️ Ahora mismo estás en negativo (${money(state.company.money)}). ${SIM_RED}</p>`:''}
+  <div class="modal-actions"><button class="btn" onclick="openSim()">Volver</button><button class="btn primary" onclick="simRun(${daysInYear(s.year)},'el final de la temporada')">Simular</button></div>`); }
+
+function simRun(d, t){ const s=cur(); if(!s || s.phase!=='live' || CAL_ANIM || SHOW || !(d>s.day)) return; closeModal(); const y=s.year, tok=Date.now(), P=simPref();
+  SIM={tok, s, d, t, from:s.day, money:state.company.money, rep:state.company.reputation, P:{...P}, rojo:simRed(), neg:false, news:[], did:[], fast:false}; state.ui.simGoal=null;
+  caOpen(s, Math.min(d,daysInYear(y)-1), `<div class="ca-next sim" id="simNow">Simulando hasta ${t}…</div>`, '<button class="btn small" onclick="simStop()">Parar</button><button class="btn small ghost" onclick="simSkip()">Saltar</button>');
+  CAL_ANIM={mode:'sim', tok, d:s.day, target:d}; const step=clamp(5200/(d-s.day), 14, 110); let vis=s.day;
+  const tick=()=>{ const r=SIM; if(!r || r.tok!==tok || !caViva(s)) return; const t0=performance.now(); let sigue;
+    do sigue=simDay(r); while(sigue && r.fast && performance.now()-t0<40);
+    caMove(y, vis, s.day, d); vis=s.day; const n=r.news[r.news.length-1], el=document.getElementById('simNow'); if(n && el && r.last!==n){ r.last=n; el.innerHTML=n.text; }
+    if(!sigue){ simEnd(r); return; }
+    setTimeout(tick, r.fast ? 0 : Math.max(0, step-(performance.now()-t0))); };
+  setTimeout(tick, 350); }
+function simStop(){ if(SIM) SIM.stop=true; }
+function simSkip(){ if(SIM) SIM.fast=true; }
+// lo que hay hoy que merezca pararse, según lo que hayas elegido
+function simBig(s, P){ const d=s.day, I=simIntl(s), R=simRbInt(s), e=eventsByDay(s)[d]; return !!((P.intl && ((I && I.date===d) || (R && R.day===d))) || (P.mia && e && e.key!==INTL.key)); }
+// en negativo al cerrar la temporada la empresa quiebra (simRed). Aviso para antes de que pase
+var SIM_RED='Si la temporada termina así, la empresa quiebra y se acaba la partida.';
+// juega un día entero; del último solo resuelve lo previo, y su evento queda para ti. Devuelve false cuando hay que terminar
+function simDay(r){ const s=r.s, d=s.day; if(r.stop || s.phase!=='live') return false; const hoy=d>=r.d || (d>r.from && simBig(s,r.P));
+  const l0=s.log[0]; QUIET=true;
+  try{ for(let g=0; s.phase==='live' && s.day===d; g++){ const p=simulateDay(r.P.dec?'ask':true, hoy || (g<30 && simPend(s))); if(!p || !p.pause) break; if(p.pause==='hoy'){ if(g<30 && (!hoy || simPend(s))) continue; break; } if(g>40 || r.P.dec || !simDecide(s,p,r)){ r.pause=p; break; } } }
+  catch(e){ console.error(e); r.err=true; } finally{ QUIET=false; }
+  const n=[]; for(const x of s.log){ if(x===l0) break; n.push(x); } r.news.push(...n.reverse());
+  if(s.phase==='live' && !r.rojo && simRed()) r.neg=true;   // te acabas de quedar en negativo: se para una vez para avisarte
+  return !hoy && !r.pause && !r.err && !r.neg; }
+function simRed(){ return !isSandbox() && state.company.money<0; }
+// avisos e imprevistos de hoy sin resolver: el juego los saca de uno en uno
+function simPend(s){ const d=s.day, q=x=>!x.done && x.day<=d; return (s.uq||[]).some(q) || (s.exEvents||[]).some(q) || (s.streams||[]).some(x=>!x.done && x.day===d); }
+// los cruces de una liga que llevas a mano y los comodines de Red Bull
+function simDecide(s, p, r){ if(p.pause==='vote'){ rbResolveVote(s, []); r.did.push('Comodines de Red Bull: se votaron sin ti.'); return true; }
+  if(p.pause!==true) return false; const k=p.key, L=s.leagues[k], j=L.played, m0=state.company.money, w=isWSF(k), va=()=>{ if(w){ if(wsAuto(k,true)) wsConfirm(k); } else { autoFillPairs(k); confirmRound(k); } return L.confirmed[j]; };
+  if(!va()){ delete state.ui[(w?'wsd_':'draft_')+k]; if(!va()) return false; }   // si lo que tenías a medias no tiene arreglo, se empieza de cero
+  const c=m0-state.company.money; r.did.push(`Cruces de la ${simJ({j:j+1,key:k})}${c>0?`: extraplayers por ${money(c)}`:''}.`); return true; }
+function simEnd(r){ const s=r.s, d1=daysInYear(s.year); SIM=null; CAL_ANIM=null; if((window._achQ||[]).length && !document.querySelector('.ach-pop')) achShowNext(); const el=document.getElementById('calAnim'); if(el) el.innerHTML='';
+  if(state.view.name==='calendar' && s.phase==='live') state.ui.calMonth=monthOf(s.year,s.day);
+  if(s.phase==='live' && r.d>s.day) state.ui.simGoal={y:s.year, d:r.d, t:r.t};   // se ha parado antes: se puede seguir
+  save(); render(); if(s.phase==='done'){ showSummary(); return; }
+  if(r.err) toast('Ha fallado algo al simular ese día. Sigue con «Próxima fecha».'); simReport(r); }
+// qué se juega hoy
+function simToday(s){ const d=s.day, e=eventsByDay(s)[d], I=simIntl(s), R=rbByDay(s)[d], u=underByDay(s)[d]; return I && I.date===d ? INTL.name : e ? simJ(e) : R ? (R.key===RB_INT.key?RB_INT.name:rbdef(R.key).name) : u && !u.played && underStar(u.key) ? udef(u.key).name : null; }
+function simAsk(p){ const L=p.key && ldef(p.key).name; return p.pause===true ? `elegir los cruces de la ${simJ(p)}` : p.pause==='vote' ? 'votar los comodines de Red Bull' : p.pause==='replace' ? `buscar sustituto en ${L}` : p.pause==='ivote' ? 'votar las últimas plazas del Internacional' : p.pause==='ijud' ? 'elegir a los jueces del Internacional' : p.pause==='ispk' ? 'elegir a los speakers del Internacional' : 'responder a un imprevisto'; }
+function simReport(r){ const s=r.s, dm=state.company.money-r.money, dr=state.company.reputation-r.rep, n=s.day-r.from, hoy=!r.pause && simToday(s), sg=(x,t)=>`<span class="${x<0?'neg-v':x>0?'pos-v':''}"><b>${x<0?'−':x>0?'+':''}${t}</b></span>`;
+  openModal(`<h3>${r.neg?'Te has quedado en negativo':r.pause?'Te toca decidir':hoy&&!r.stop?`Hoy: ${esc(hoy)}`:`Simulado hasta el ${fmtDay(s.year,s.day)}`}</h3>
+    <div class="sim-k"><span><b>${n}</b> día${n===1?'':'s'}</span>${isSandbox()?'':sg(dm,money(Math.abs(dm)))}<span>${sg(dr,Math.abs(dr))} de reputación</span><span>${fmtDay(s.year,r.from)} → ${fmtDay(s.year,s.day)}</span></div>
+    ${r.neg?`<p class="neg-v" style="margin:10px 0 0">⚠️ Tienes ${money(state.company.money)}. ${SIM_RED}</p>`:''}
+    ${r.pause?`<p style="margin:10px 0 0">Hay que ${esc(simAsk(r.pause))}.</p>`:''}
+    ${r.did.length?`<div class="sim-t">Lo decidió el juego por ti</div>${r.did.map(x=>`<p class="step-note" style="margin:0 0 4px">${x}</p>`).join('')}`:''}
+    <div class="sim-t">Esto ha pasado</div>${r.news.length?`<div class="news sim-n">${r.news.map(x=>`<div class="news-item ${x.type}"><span class="nd">${fmtDay(s.year,Math.max(0,x.day))}</span><span>${x.text}</span></div>`).join('')}</div>`:'<p class="step-note">Días tranquilos: no ha habido novedades.</p>'}
+    <div class="modal-actions"><button class="btn" onclick="closeModal()">Cerrar</button><button class="btn" onclick="openSim()">Seguir simulando</button>${r.pause?`<button class="btn primary" onclick="closeModal(); advance('day')">Decidir ahora</button>`:hoy?`<button class="btn primary" onclick="closeModal(); advance('day')">Jugar hoy</button>`:''}</div>`, 'sim'); }
 
 /* =========================================================================
    CELEBRACIONES DE CAMPEÓN (FMS nacional, FMS Internacional, Red Bull Internacional)
@@ -7067,8 +7199,9 @@ function celebrateFMSLeague(key){
 }
 function celebrateIntl(key){
   const s=cur(); const ev=showEv(s,key);
-  if(key===INTL.key){ state.ui.afterCel='intlViews'; } else if(key===RB_INT.key && ascOf(s).mode==='rank') state.ui.afterCel='ascRB'; if(key===INTL.key) openCelebration({theme:'gold', logo:LOGOS.fms_internacional, kicker:`${INTL.name} ${yl(s.year)}${ev.sede?' · '+ev.sede:''}`, icon:'🏆', id:ev.champion,
-      title:'Campeón Internacional', sub:`Ganó la final a ${esc(fname(ev.runnerUp))}`, colors:['#D4AF37','#EFCB5E','#fff3c4','#8A6E1F']});
+  const mia=key===INTL.key && urI(s) && signedLeagueOf(s, ev.champion);   // campeón de una de tus ligas
+  if(key===INTL.key){ if(!urI(s)) state.ui.afterCel='intlViews'; } else if(key===RB_INT.key && ascOf(s).mode==='rank') state.ui.afterCel='ascRB'; if(key===INTL.key) openCelebration({theme:'gold', logo:LOGOS.fms_internacional, kicker:`${INTL.name} ${yl(s.year)}${ev.sede?' · '+ev.sede:''}`, icon:'🏆', id:ev.champion,
+      title:'Campeón Internacional', sub:`Ganó la final a ${esc(fname(ev.runnerUp))}${mia?` · Es de tu ${esc(ldef(mia).name)}: +8 de reputación`:''}`, colors:['#D4AF37','#EFCB5E','#fff3c4','#8A6E1F']});
   else openCelebration({theme:'rb', logo:RB_LOGO, kicker:`${RB_INT.name} ${yl(s.year)} · ${ev.sede}`, icon:'🏆', id:ev.champion,
       title:'Campeón del mundo de Red Bull Batalla', sub:`Ganó la final a ${esc(fname(ev.runnerUp))}`, colors:['#DB0A40','#1B2A6B','#F5C400','#ffffff']});
 }
@@ -9411,7 +9544,7 @@ function achHas(id){ return !!achStore()[id]; }
 function unlockAch(id){ const a=ACHIEVEMENTS.find(x=>x.id===id); if(!a || achHas(id)) return false;
   const st=achStore(); st[id]=Date.now(); try{ localStorage.setItem(ACH_KEY, JSON.stringify(st)); }catch(e){}
   achPopup(a); return true; }
-function achPopup(a){ const q=window._achQ||(window._achQ=[]); q.push(a); if(q.length===1) achShowNext(); }
+function achPopup(a){ const q=window._achQ||(window._achQ=[]); q.push(a); if(q.length===1 && !SIM) achShowNext(); }
 function achShowNext(){ const q=window._achQ||[]; const a=q[0]; if(!a) return;
   const el=document.createElement('div'); el.className='ach-pop';
   el.innerHTML=`<span class="ach-pop-ic">${achIcon(a,30)}</span><span class="ach-pop-tx"><small>Logro desbloqueado${a.pts?` · ${a.pts}G`:''}</small><b>${esc(a.name)}</b></span>`;
