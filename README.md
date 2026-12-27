@@ -48,14 +48,14 @@ La carpeta **`cuenta/`** es una página para publicar el juego en tu cuenta de [
 
 ## 🏆 Qué incluye
 - **Temporada real 2026/27**: puedes empezar con la liga ya en marcha, con todas sus batallas, jornadas y clasificaciones, o desde cero.
-- **Ligas nacionales**: España, Argentina, México, Chile, Perú, Colombia y Caribe, más la **FMS Internacional** y la **FMS World Series**.
+- **15 ligas nacionales**: España, Argentina, México, Chile, Perú, Colombia y Caribe, y ocho más que se pueden abrir (Venezuela, Uruguay, Ecuador, Bolivia, Paraguay, Centroamérica, República Dominicana y Estados Unidos), más la **FMS Internacional** y la **FMS World Series**. Con las 5 estrellas puedes llevarlas todas.
 - **808 freestylers** reales, cada uno con su nivel, fama, hype y estilo (Punchline, Ingenio, Métrico, Flow, Showman, Disonante, Teatral, Coherencia, Poético). Los que ya no compiten salen como retirados.
-- **Palmarés real** de 124 competiciones: 903 ediciones con todos los campeones que constan, también de las que ya no existen.
+- **Palmarés real** de 124 competiciones: 903 ediciones con todos los campeones que constan, también de las que ya no existen. Y desde que empieza tu partida, cómo queda cada FMS cada temporada.
 - **Jornadas en directo** con formato corto y largo (Easy, Hard, Temáticas, Random, Minutos, Deluxe), réplicas y PTB.
-- **Urban Roosters** lleva las FMS que no controlas tú: se juegan solas y puedes seguirlas.
-- **Red Bull Batalla** (nacionales, Torneo de Plazas, Internacional, 5 Vidas y Mundial por Equipos), la **Freestyle World Cup** y más de 50 competiciones (Supremacía MC, Liga Bazooka, DEM, BDM, Gold Battle, Combate Mortal…).
+- **Urban Roosters** lleva las FMS que no controlas tú: se juegan solas y puedes seguirlas. También abre otras nuevas, por su cuenta o cuando tú digas.
+- **Red Bull Batalla** (regionales, nacionales, Torneo de Plazas, Internacional, 5 Vidas y Mundial por Equipos), la **Freestyle World Cup** y más de 50 competiciones (Supremacía MC, Liga Bazooka, DEM, BDM, Gold Battle, Combate Mortal…).
 - **Gestión de la empresa**: estrellas, fichajes, salarios, patrocinadores, speakers/hosts, exhibiciones, calendario y visitas, y un **modo de simular** que avanza el calendario hasta donde quieras.
-- **Eventos únicos**: rechazos, bajas, rivalidades, polémicas, edits de Ryker, streamers…
+- **Eventos únicos**: pujas de otras FMS por tus MCs, retiradas, rechazos, bajas, rivalidades, polémicas, edits de Ryker, streamers…
 - **Twitter/X dentro del juego**: la comunidad reacciona a los line ups, a los cruces de cada jornada y a los campeones, con más de 180 tuiteros reales y su forma de hablar según el país.
 
 ## 🌐 Activar la web en GitHub (para jugar en móvil)
