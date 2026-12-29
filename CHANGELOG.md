@@ -2,8 +2,16 @@
 
 ## Versión modificada (sobre la 1.2.4)
 **Nuevo**
+- **El juego te monta las ligas**: «✨ Rellenar lo que falta» abre ahora una propuesta completa (cartel, host, DJ, jurado, patrocinadores, sedes y calendario) antes de fichar a nadie. De cada MC dice por qué está, y puedes fijarlo, cambiarlo o pedir otra propuesta. Hay cinco maneras de montarlo: **Mezcla** (unos 6 de casa y 4 de fuera), **Solo del país**, **De todas partes**, **Estrellas** y **Ahorrar**. Los que ya habías fichado se quedan. Si el dinero no llega para todas las ligas, completa primero las más importantes, dice cuáles se quedan sin montar y nunca vacía la caja.
+- **El juego lleva la liga por ti**: en cada liga eliges quién la lleva, tú o el juego. Si se la dejas, elige los cruces, resuelve imprevistos, sustitutos, pujas y retiradas, te deja apuntado lo que ha hecho y te monta la temporada siguiente. Puedes seguir viendo sus jornadas y volver a llevarla cuando quieras.
+- **Los mejores patrocinadores**: un botón reparte tus marcas entre las ligas donde más pagan, sin juntar dos que sean competencia. Se pueden cambiar hasta que empiece la temporada.
+- **Host, DJ y jurado de cada país**: 34 hosts, 32 DJs y 76 jurados más (61, 49 y 175 en total). Los que son del país de la liga llevan su etiqueta y salen los primeros. Todas las FMS tienen gente de casa, también las nuevas.
+- **Simular, en directo**: mientras avanza el calendario se ven las clasificaciones moviéndose, los últimos resultados, la caja y la reputación. Al terminar, un informe por apartados: cada liga con su campeón, quién sube y quién baja en la tabla, las demás competiciones, los regionales de Red Bull, las FMS de Urban Roosters y las cuentas.
+- **Varias temporadas seguidas**: en «Simular» puedes pedir de 2 a 10. El juego monta tus ligas cada año, abre más si quieres y hay estrellas y dinero, y al final enseña la historia con los campeones de cada temporada.
+- **Los mejores cruces**: un botón elige los duelos de la jornada que más interesan sin repetir ninguno y dejando que el resto de la temporada cuadre. Sortearlos sigue estando.
+- **En forma**: cada MC tiene rachas que duran unas semanas y se notan en las batallas. 🔥 y 🧊 salen en la clasificación, al elegir los cruces y en su ficha.
 - **15 FMS**: a las siete de siempre se suman Venezuela, Uruguay, Ecuador, Bolivia, Paraguay, Centroamérica, República Dominicana y Estados Unidos, cada una con su mapa de sedes, su plantilla y sus ascensos y descensos. Al ser más pequeñas, producir una jornada cuesta un 35 % menos.
-- **Todas las FMS a la vez**: con las 5 estrellas (o en Sandbox) puedes llevar las 15. Con menos, de 1 a 5. El botón «✨ Rellenar lo que falta» completa el host, el DJ, el jurado y la plantilla de una liga o de todas con el dinero que tengas y, si no llega, te dice a quién soltar.
+- **Todas las FMS a la vez**: con las 5 estrellas (o en Sandbox) puedes llevar las 15. Con menos, de 1 a 5.
 - **Urban Roosters abre más FMS**: al empezar la temporada puede abrir una o dos por su cuenta, y en «Las que lleva Urban Roosters» decides tú cuáles se juegan y cuáles no.
 - **Pujas por tus MCs**: otra FMS puede ofrecerle más dinero a uno de los tuyos. Subes la oferta o le dejas ir; si subes, pueden volver a subir, y así hasta que uno se canse. Solo pagas si se queda, y solo la diferencia con lo que ya cobraba. Si se va, recuperas la parte de su contrato que queda y buscas sustituto.
 - **Retiradas**: cada temporada lo dejan unos pocos MCs, tres o cuatro de media. Si es uno de los tuyos, eliges entre que lo deje ya (recuperas parte de su contrato y buscas sustituto) o pagarle una prima para que acabe la temporada. Las estrellas lo hacen muy rara vez, los competidores que creas tú nunca, y cada país conserva siempre gente de sobra. Algunos vuelven con los años y, si quieres, los devuelves tú desde su ficha.
@@ -36,6 +44,7 @@
 - Filtros por estilo y precio en Freestylers, y dinero en millones.
 
 **Cambios**
+- **Batallas más creíbles**: los marcadores, las réplicas de cada formato, la diferencia de puntos y las sorpresas se han ajustado a las batallas reales de la FMS. Quien tiene menos nivel gana una de cada cuatro o cinco, y el mejor de la liga se la lleva unas cuatro de cada diez veces.
 - Con nueve FMS o más, cada host, DJ y jurado puede estar en dos ligas a la vez y el Internacional reúne al campeón de cada una, al vigente y a los mejores segundos. El recargo por llevar muchas ligas deja de crecer a partir de la sexta.
 - Simular o cerrar justo cuando terminaba un sorteo podía dejar la pantalla a medias. Corregido.
 - **Red Bull 5 Vidas**: la primera pantalla colocaba a los cinco según su puesto final, así que el campeón siempre salía el primero. Ahora están por orden de salida, que es por sorteo, y solo cambian de sitio según las vidas que les quedan.
