@@ -55,6 +55,7 @@ La carpeta **`cuenta/`** es una página para publicar el juego en tu cuenta de [
 - **Urban Roosters** lleva las FMS que no controlas tú: se juegan solas y puedes seguirlas. También abre otras nuevas, por su cuenta o cuando tú digas.
 - **Red Bull Batalla** (regionales, nacionales, Torneo de Plazas, Internacional, 5 Vidas y Mundial por Equipos), la **Freestyle World Cup** y más de 50 competiciones (Supremacía MC, Liga Bazooka, DEM, BDM, Gold Battle, Combate Mortal…).
 - **Gestión de la empresa**: estrellas, fichajes, salarios, patrocinadores, speakers/hosts, exhibiciones, calendario y visitas.
+- **A tu ritmo**: el juego solo se detiene en tus ligas y en los dos Internacionales. Lo demás se juega solo y sale en las noticias, y en Ajustes puedes pedir verlo todo.
 - **El juego te ayuda cuanto quieras**: te monta una liga o todas (cartel con gente de casa y de fuera, host, DJ, jurado, patrocinadores y calendario), y puede llevarlas por ti durante la temporada.
 - **Modo de simular**: el calendario avanza hasta donde digas, o varias temporadas seguidas, con las clasificaciones y los resultados en directo y un informe al terminar.
 - **Hosts, DJs y jurados** de todos los países: 61, 49 y 175.

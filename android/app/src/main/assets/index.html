@@ -2014,7 +2014,25 @@ body:has(#calAnim) #verTag{display:none;}
 @media (max-width:700px){ .his{gap:10px;} .his-y{width:78px;} .his-c{grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:8px 8px;} }
 #calAnim .mk-r .mk-im{width:30px; height:30px; object-fit:contain; flex:none;}
 @media (max-height:600px){ .modal.sim:not(.con-inf){max-width:830px;} .modal.sim .sim-l{grid-template-columns:repeat(auto-fit,minmax(122px,1fr)); gap:6px;} .modal.sim .sim-g{padding:4px 8px; gap:7px;} .modal.sim .sim-i{width:24px; height:24px; font-size:18px;} .modal.sim .sim-i img{width:24px; height:24px;} .modal.sim .sim-g b{font-size:13px; line-height:1.15;} .modal.sim:not(.con-inf) .step-note{margin-top:5px !important; line-height:1.25;} .modal.sim:not(.con-inf) .sim-t{margin:7px 0 4px;} .modal.sim:not(.con-inf) .sim-p .sim-t{margin:0;} .modal.sim:not(.con-inf) .modal-actions{margin-top:6px; padding-top:6px;} }
-@media (max-height:400px){ .modal.sim:not(.con-inf) h3{font-size:19px; margin-bottom:0;} .modal.sim:not(.con-inf) .sim-t{margin:5px 0 3px; font-size:15px;} .modal.sim .sim-g{padding:3px 7px;} .modal.sim:not(.con-inf) .sim-p{margin-top:6px;} }</style>
+@media (max-height:400px){ .modal.sim:not(.con-inf) h3{font-size:19px; margin-bottom:0;} .modal.sim:not(.con-inf) .sim-t{margin:5px 0 3px; font-size:15px;} .modal.sim .sim-g{padding:3px 7px;} .modal.sim:not(.con-inf) .sim-p{margin-top:6px;} }/* === lo tuyo primero === */
+.ver-l{margin-top:10px;} .modal .sim-mas{margin-right:auto;} .btn:disabled{opacity:.45; cursor:not-allowed;}
+.nav-pop{position:fixed; z-index:60; min-width:180px; display:grid; gap:2px; padding:6px; border-radius:12px; background:#16161c; border:1px solid var(--line); box-shadow:0 16px 44px rgba(0,0,0,.6);} .nav-pop::before{content:''; position:fixed; inset:0; z-index:-1;}
+.nav-pop button{min-height:42px; padding:0 14px; border:0; border-radius:8px; background:transparent; color:var(--white); text-align:left; font-family:var(--font-cond); font-weight:700; font-size:15px; letter-spacing:.03em; text-transform:uppercase; cursor:pointer;} .nav-pop button:hover, .nav-pop button:focus-visible{background:var(--card);} .nav-pop button.on{background:var(--red-dark);}
+.ach-pop{right:auto; bottom:auto; transform:translateY(24px);} .ach-pop.arr{transform:translateY(-24px);} .ach-pop.in{transform:none;}
+.prep h3, .lig-t{font-size:22px; margin:0 0 6px;} .prep .step-note{margin:0 0 14px;} .prep-b{display:flex; flex-wrap:wrap; gap:10px;} .step.prep.ok{border-color:#2c5f49;}
+.pzs{margin-top:16px;} .pz{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:4px 12px; padding:14px 0; border-top:1px solid var(--line);} .step.ok .pz:not(.ok) .step-num{background:var(--bg-alt); border-color:var(--line); color:inherit;} .pz.ok .step-num{background:#12241d; border-color:#4bd18f; color:#4bd18f;}
+.pz-t b{display:block; font-size:16px; line-height:1.25;} .pz-t small{display:block; color:var(--gray); font-family:var(--font-cond); font-size:14px; line-height:1.35;} .pz-b{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;} .pz-m{grid-column:1 / -1; margin-top:8px;} .pz-m .sede-picker{margin:0;}
+.pz-f{display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding-top:14px; border-top:1px solid var(--line);} .prep .pz-f .step-note{flex:1; min-width:200px; margin:0;}
+.lig-t{margin-bottom:10px;} .lig-b{margin-top:10px;} .lig-p{margin-top:4px;} .lig-h{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:12px;} .lig-h b{font-size:16px;} .lig-h .step-note{flex:1; min-width:150px; margin:0;}
+.step.mas-c{padding:0;} .mas-h{display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%; padding:16px 18px; background:transparent; border:0; border-radius:12px; color:inherit; text-align:left; text-transform:none; letter-spacing:0; cursor:pointer;} .mas-h b{display:block; font-family:var(--font-display); font-weight:400; font-size:22px; letter-spacing:.03em; line-height:1.2;} .mas-h small{display:block; margin-top:4px; color:var(--gray); font-family:var(--font-cond); font-weight:500; font-size:14px;}
+.mas-h i{flex:none; padding:8px 13px; border:1px solid var(--line); border-radius:8px; background:var(--bg-alt); font-style:normal; font-family:var(--font-cond); font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase;} .mas-op{padding:0 18px 16px;} .op{padding:16px 0; border-top:1px solid var(--line);} .op:last-child{padding-bottom:0;} .op>h3{font-size:19px; margin:0 0 10px;} .op .asc-list{margin-top:10px;}
+.pleg{margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--card);} .pleg>summary{display:flex; align-items:center; gap:10px; min-height:48px; padding:10px 16px; border-radius:12px; font-weight:700; font-size:16px; cursor:pointer; list-style:none;} .pleg>summary::-webkit-details-marker{display:none;} .pleg>summary::after{content:'▾'; margin-left:auto; color:var(--gray);} .pleg[open]>summary::after{content:'▴';} .pleg>summary:hover{background:var(--bg-alt);} .pleg-n{color:var(--gray); font-family:var(--font-cond); font-weight:600; font-size:15px;} .pleg-c{padding:4px 16px 16px;}
+.para-n{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0 0 12px; color:var(--gray); font-family:var(--font-cond); font-size:15px;}
+.cal-toolbar .ver-c{margin-left:auto;} .cal-cell.oc{opacity:.5;}
+@media (max-height:600px){ .prep h3, .lig-t, .mas-h b{font-size:20px;} .step.prep, .step.mas-c .mas-h{padding-top:13px; padding-bottom:13px;} .pz{padding:11px 0;} }
+@media (max-width:719px){ .topbar{gap:6px; padding-left:10px; padding-right:10px;} .topbar .navtab{padding:6px 4px; font-size:11px; letter-spacing:0;} }
+@media (max-width:700px){ .pz{grid-template-columns:auto minmax(0,1fr);} .pz-b{grid-column:2; justify-content:flex-start; margin-top:6px;} }
+</style>
 </head>
 <body>
 <div id="topbar"></div>
@@ -2529,12 +2547,13 @@ function autoCalendar(){
   render();
 }
 function calClick(day){
-  const s=cur(); if(s.phase!=='pre' && dayMenu(day)) return;
+  const s=cur(), todo=verT('cal'); if(s.phase!=='pre' && dayMenu(day)) return;
   const byDay=eventsByDay(s); const ev=byDay[day];
-  const rev=rbByDay(s)[day]; { const j1=(s.under||[]).find(e=>e.j1d===day); if(j1){ openComp(j1.key, j1.day); return; } }
+  if(s.phase==='pre' && !todo && !ev){ const q=diaDe(s,day); if(q){ toast(`Ese día se juega ${q}: elige otro.`); return; } }
+  const r0=rbByDay(s)[day], rev=r0 && (todo || (r0.key===RB_INT.key && s.phase!=='pre')) ? r0 : null; if(todo){ const j1=(s.under||[]).find(e=>e.j1d===day); if(j1){ openComp(j1.key, j1.day); return; } }
   if(rev){ goto('redbull',{key:rev.key, from:'calendar'}); return; }
-  const uev=underByDay(s)[day]; if(uev && !ev){ if(uev.played && uev.step!=null){ if(uev.key===FWC.key) showFWC(s.year); else showBig(s.year, uev.key, day); return; } openComp(uev.key, day); return; }
-  if(!ev && urGo(day)) return;
+  const uev=todo && underByDay(s)[day]; if(uev && !ev){ if(uev.played && uev.step!=null){ if(uev.key===FWC.key) showFWC(s.year); else showBig(s.year, uev.key, day); return; } openComp(uev.key, day); return; }
+  if(!ev && (todo || (urByDay(s)[day]||{}).I) && urGo(day)) return;
   const fuk=fuByDay(s)[day]; if(fuk){ if(s.phase==='pre'){ delete s.leagues[fuk].fuDate; render(); } else if(s.leagues[fuk].fu && s.leagues[fuk].fu.played) fuShowModal(fuk); else toast(`Ese día se juega la ${fuDef(fuk).name}.`); return; }
   if(s.phase!=='pre'){
     if(ev){ if(ev.key===INTL.key) goto('intl'); else { state.ui['jnav_'+ev.key]=ev.j-1; goto('league',{key:ev.key}); } }
@@ -2667,15 +2686,15 @@ function preseasonIssues(s){
   if(!natKeys(s).length) issues.push('Activa al menos una liga.');
   s.activeKeys.forEach(k=>{
     const L=s.leagues[k]; const d=ldef(k);
-    if(L.competitors.length<lgSize(k,s)) issues.push(`${d.name}: faltan ${lgSize(k,s)-L.competitors.length} fichajes.`);
-    else if(L.competitors.length>lgSize(k,s)) issues.push(`${d.name}: sobran ${L.competitors.length-lgSize(k,s)} fichajes (este formato es de ${lgSize(k,s)}).`);
+    if(L.competitors.length<lgSize(k,s)) { const n=lgSize(k,s)-L.competitors.length; issues.push(`${d.name}: ${n===1?'falta 1 fichaje':`faltan ${n} fichajes`}.`); }
+    else if(L.competitors.length>lgSize(k,s)) issues.push(`${d.name}: ${L.competitors.length-lgSize(k,s)===1?'sobra 1 fichaje':`sobran ${L.competitors.length-lgSize(k,s)} fichajes`} (este formato es de ${lgSize(k,s)}).`);
     poList(L).filter(P=>P.b && !P.done).forEach(P=>{ const f=fby(P.b); if(!f) return;
       if(foreignLocked() && isForeignTo(k,f)) issues.push(`${d.name}: ${f.name} no puede jugar el Vida o muerte (${isPandemic()?'en Pandemia no se puede fichar fuera del país':'los extranjeros se desbloquean con la primera estrella'}).`);
       if(isJudgeId(s,P.b) || isSpeakerId(s,P.b)) issues.push(`${d.name}: ${f.name} está en el staff (jurado o host) y no puede jugar el Vida o muerte.`); });
-    if(L.dates.length<nJ(k)) issues.push(`${d.name}: faltan ${nJ(k)-L.dates.length} fechas en el calendario.`);
+    if(L.dates.length<nJ(k)) issues.push(`${d.name}: ${nJ(k)-L.dates.length===1?'falta 1 fecha':`faltan ${nJ(k)-L.dates.length} fechas`} en el calendario.`);
     if(!spkList(L).length) issues.push(`${d.name}: falta elegir el host (speaker).`);
     if(!L.dj) issues.push(`${d.name}: falta elegir el DJ.`);
-    if(jdList(s,k).length<5) issues.push(`${d.name}: faltan ${5-jdList(s,k).length} jurados.`);
+    if(jdList(s,k).length<5) issues.push(`${d.name}: ${5-jdList(s,k).length===1?'falta 1 jurado':`faltan ${5-jdList(s,k).length} jurados`}.`);
   });
   natKeys(s).forEach(k=>{ const L=s.leagues[k]; const d=ldef(k);
     if(L.ascTie && !L.ascUp) issues.push(`${d.name}: empate en el ranking de ascenso, elige quién sube.`);
@@ -2818,7 +2837,7 @@ function startSeason(){
     L.lastEventDay = gapBase(s); L.played=0; L.finished=false;
   });
   s.lastFmsDay=gapBase(s); jdSeasonStart(s);
-  s.phase='live'; s.day=0; state.ui.calMonth=null; s.formatLocked=s.format;   // el formato ya no puede cambiar en toda la temporada
+  s.phase='live'; delete s.pre; s.day=0; state.ui.calMonth=null; s.formatLocked=s.format;   // el formato ya no puede cambiar en toda la temporada
   try{ urStart(s); }catch(e){ console.error(e); if(!s.ur) s.ur={leagues:{}, intl:null}; }
   try{ teamRQSelect(s); }catch(e){ console.error(e); }
   rbDraw(s);
@@ -3078,7 +3097,7 @@ function monthEnd(s, m){
   }
 }
 
-function simulateDay(auto, previo){ econMode(); const s=cur(), solo=auto && auto!=='ask', uqA=u=>pilEv(s,u) || (auto && (solo || u.done || u.type==='refuse'));   // auto=true: sin ventanas y el juego decide. auto='ask': sin ventanas, pero parándose en lo que tengas que decidir. previo: solo lo de antes del evento de ese día
+function simulateDay(auto, previo){ econMode(); const s=cur(), solo=auto && auto!=='ask', uqA=u=>uqFuera(s,u) || pilEv(s,u) || (auto && (solo || u.done || u.type==='refuse'));   // auto=true: sin ventanas y el juego decide. auto='ask': sin ventanas, pero parándose en lo que tengas que decidir. previo: solo lo de antes del evento de ese día
   if(s.phase!=='live') return null;
   const d=s.day, y=s.year, diy=daysInYear(y);
   if(!s.uqInit){ s.uqInit=true; uqSeasonStart(s); }
@@ -3139,7 +3158,7 @@ function simulateDay(auto, previo){ econMode(); const s=cur(), solo=auto && auto
   const u0=underByDay(s)[d];
   if(u0 && !u0.presented){ if(auto || underSkip(s,u0.key)) u0.presented=true; else return {pause:'under', key:u0.key, day:d}; }
   const rb0=rbByDay(s)[d];
-  if(rb0 && !rbEvent(s,rb0.key).presented){ if(auto) rbEvent(s,rb0.key).presented=true; else return {pause:'rb', key:rb0.key}; }
+  if(rb0 && !rbEvent(s,rb0.key).presented){ if(auto || (rb0.key!==RB_INT.key && !verT('para'))) rbEvent(s,rb0.key).presented=true; else return {pause:'rb', key:rb0.key}; }
   { const fk=fuByDay(s)[d]; if(fk){ const L=s.leagues[fk]; if(!L.fu) L.fu={}; if(!L.fu.played && !L.fu.presented){ if(auto || pilCalla(fk)) L.fu.presented=true; else return {pause:'fu', key:fk}; } } }
   const ev0=eventsByDay(s)[d];
   if(ev0 && ev0.key!==INTL.key){ const L0=s.leagues[ev0.key]; if(L0.manual && !L0.confirmed[L0.played]) return {pause:true, ...ev0};
@@ -3155,12 +3174,12 @@ function simulateDay(auto, previo){ econMode(); const s=cur(), solo=auto && auto
   try{ urDay(s,d); }catch(e){ console.error(e); }
   const rev=rbByDay(s)[d];
   if(rev){ if(rev.key===RB_INT.key) runRBInter(s,d); else runRBEvent(s, rbEvent(s,rev.key), d); }
-  const uev=underByDay(s)[d]; if(uev && !uev.played){ runUnder(s, uev, d); if(isReg(uev.key)){ if(!auto && uev.played && s.skipReg) setTimeout(()=>toast(`🎟️ ${udef(uev.key).name}: ${uev.c.flatMap(c=>c.q).map(fname).joinY()} se clasifican.`), 80); } else if(s.skipUnder && !auto && uev.played && ascOf(s).mode==='rank' && ascGainRows(s,uev).length){ s.ascPop={key:uev.key, day:uev.day}; } else if(s.skipUnder && !auto && uev.played && !underStar(uev.key)){ const nm=udef(uev.key).name+(uev.n?' #'+uev.n:''); setTimeout(()=>toast(uev.battles ? `🟢 ${nm}: ganan ${uev.battles.map(m=>fname(m.result.winner)).join(', ')}.` : `🟢 ${underWin(uev)} gana${(uev.champs||[]).length>1?'n':''} ${laC(nm)}.`), 80); } }
+  const uev=underByDay(s)[d]; if(uev && !uev.played){ runUnder(s, uev, d); if(!auto && verT('para')) underAviso(s, uev); }
   { const fk=fuByDay(s)[d]; if(fk && !(s.leagues[fk].fu&&s.leagues[fk].fu.played)) runFMSUnder(s, fk, d); }
   if(d===diy-1 || monthOf(y,d+1)!==monthOf(y,d)) monthEnd(s, monthOf(y,d));
   s.day++;
   if(s.day>=diy) endSeason(s);
-  return ev||rev||null;
+  return ev || (rev && (rev.key===RB_INT.key || verT('para')) ? rev : null);
 }
 function advance(mode){
   const s=cur(); if(s.phase!=='live') return;
@@ -3295,15 +3314,15 @@ function showTutorial(t){
       <p class="tut-warn">Bueno… casi todos. Papo sigue siendo Papo.</p>${state.ui.sbxNew?'<p>🔓 <b>Modo Sandbox desbloqueado</b>: ya puedes elegirlo al empezar una partida nueva.</p>':''}`
     : t==='todas' ? `<div class="tut-icon">🌟</div><h3>¡5 estrellas: todas las FMS son tuyas!</h3>
       <p>Ya no hay límite: puedes llevar <b>las ${maxLeagues(c.stars)} FMS a la vez</b>${isPandemic()?'':', y también la World Series'}. Las que no quieras las sigue llevando Urban Roosters.</p>
-      <p>Para no fichar uno a uno, en <b>Fichajes</b> tienes el botón <b>✨ Rellenar lo que falta</b>: pone el staff y la plantilla que mejor encajen con tu dinero, y luego cambias lo que quieras.</p>`
+      <p>Para no fichar uno a uno, <b>✨ Que la monte el juego</b> pone el staff y la plantilla que mejor encajen con tu dinero, y luego cambias lo que quieras.</p>`
     : t==='s2' ? `<div class="tut-icon">⭐</div><h3>¡Has ganado tu primera estrella!</h3>
       <p>Empieza la temporada 2. Con cada estrella tu empresa crece: ahora puedes tener <b>${maxLeagues(c.stars)} FMS activas</b> a la vez y cada liga admite <b>3 patrocinadores</b>.</p>
-      <p>Abre la nueva liga desde <b>Ligas</b>, ficha a su plantilla y colócala en el calendario.</p>
+      <p>Para coger otra liga, toca <b>＋ Añadir otra liga</b> en Inicio.</p>
       ${gameMode()==='empresario'?`<p>A partir de ahora el juego aprieta: cada estrella exige más <b>reputación</b>, la <b>producción</b> cuesta más cuanto más creces y el <b>hype</b> de cada liga depende de su cartel.</p>`:''}
       <p class="tut-warn">⚠️ Ojo: si repites las mismas batallas temporada tras temporada, la gente se cansa y esas batallas tendrán cada vez menos visitas. Renueva los carteles.</p>`
     : `<div class="tut-icon">🌎</div><h3>¡Has desbloqueado la FMS Internacional!</h3>
       <p>Con ${c.stars} estrellas puedes tener <b>4 FMS activas</b>, y con 4 ligas se abre la <b>FMS Internacional</b>: los mejores de cada liga se clasifican y se juega en eliminatorias en la sede que elijas.</p>
-      <p>Actívala en el menú de la temporada, elige sede y ponle fecha después de la última jornada nacional. Es el evento que más taquilla y visitas deja.</p>`;
+      <p>Actívala en <b>＋ Añadir otra liga</b>, elige sede y ponle fecha después de la última jornada nacional. Es el evento que más taquilla y visitas deja.</p>`;
   openModal(`<div class="tut">${body}</div><div class="modal-actions"><button class="btn primary" onclick="closeModal()">Entendido</button></div>`);
 }
 function nextSeason(){
@@ -3517,13 +3536,11 @@ function renderTopbar(){
   const tb=document.getElementById('topbar');
   if(!state.company){ tb.innerHTML=`<div class="topbar"><div class="brand">${gameMark()}<div class="name">FMS <span>CEO</span></div></div><div class="top-spacer"></div>${cloudBtn()}<button class="btn small gear-btn" onclick="openSettings()" title="Ajustes" aria-label="Ajustes">${GEAR_SVG}</button></div>`; return; }
   const s=cur();
-  const tabs=[['dashboard','Inicio'],['calendar','Calendario'],['leagues','Ligas']];
-  if(s.intlEnabled || s.intl.played || urI(s)) tabs.push(['intl','Internacional']);
-  tabs.push(['redbull','Red Bull'],['freestylers','Freestylers'],['palmares','Palmarés'],['mvps','Records'],['history','Historial']);
+  const tabs=[['dashboard','Inicio'],['calendar','Calendario'],['leagues','Ligas'],['freestylers','Freestylers'],['palmares','Palmarés']], M=navMas(s), T=[...tabs,...M]; navCierra();
   const dateTxt = s.phase==='pre' ? `Pretemporada ${yl(s.year)}` : (s.phase==='done' ? `Temporada ${yl(s.year)} cerrada` : fmtDay(s.year,s.day)+' '+dayToDate(s.year,s.day).getUTCFullYear());
   tb.innerHTML=`<div class="topbar">
     <div class="brand">${gameMark()}<div class="name">FMS <span>CEO</span></div></div>
-    <div class="navtabs">${tabs.map(([k,l])=>`<button class="navtab ${state.view.name===k||(k==='leagues'&&state.view.name==='league')||(k==='history'&&state.view.name==='hseason')||(state.view.name==='comp'&&k===(tabs.some(t=>t[0]===state.view.params.from)?state.view.params.from:'calendar'))?'active':''}" onclick="goto('${k}')">${l}</button>`).join('')}</div>
+    <div class="navtabs">${tabs.map(([k,l])=>`<button class="navtab ${navAct(k,T)?'active':''}" onclick="goto('${k}')">${l}</button>`).join('')}<button class="navtab ${M.some(([k])=>navAct(k,T))?'active':''}" id="navMas" aria-haspopup="menu" aria-expanded="false" onclick="navAbre(this)">Más ▾</button></div>
     <div class="top-spacer"></div>
     ${cloudBtn()}<button class="btn small gear-btn" onclick="openSettings()" title="Ajustes" aria-label="Ajustes">${GEAR_SVG}</button>
     <div class="date-pill">${dateTxt} &nbsp;<span class="m ${state.company.money<0?'neg':''}">${isSandbox()?'∞':moneyK(state.company.money)}</span></div>
@@ -3608,40 +3625,11 @@ function renderCompanyHero(){
 }
 function renderDashboard(){
   const s=cur();
-  let h=renderCompanyHero();
-  if(s.phase==='pre') h+=armaCard(s);
-  h+=sponsorBanner();
-  if(s.phase==='pre') h+=renderPreseason(s);
-  else h+=renderLiveDashboard(s);
-  return h;
+  return renderCompanyHero()+(s.phase==='pre' ? renderPreseason(s) : sponsorBanner()+renderLiveDashboard(s));
 }
 function lgToggle(s, l, limit){ if(pandHidden(l.key)) return ''; const on=s.activeKeys.includes(l.key), locked=!on && natKeys(s).length>=limit;
   return `<button class="ltoggle ${on?'on':''} ${locked?'locked':''}" onclick="toggleLeague('${l.key}')" aria-pressed="${on}">${leagueDot(l.key)}<span>${l.name}<small>${on?'Activa':(locked?`Necesitas más estrellas`:'Inactiva')}</small></span></button>`; }
-function renderPreseason(s){
-  const stars=state.company.stars; const limit=maxLeagues(stars);
-  const leaguesOk = s.activeKeys.length>0;
-  const rostersOk = leaguesOk && s.activeKeys.every(k=>s.leagues[k].competitors.length===lgSize(k,s));
-  const totalDates = s.activeKeys.reduce((a,k)=>a+nJ(k)+(fuOn(s)&&!isWS(k)?1:0),0) + (s.intlEnabled?1:0);
-  const placed = s.activeKeys.reduce((a,k)=>a+s.leagues[k].dates.length+(fuOn(s)&&!isWS(k)&&s.leagues[k].fuDate!=null?1:0),0) + (s.intl.date!=null && s.intlEnabled?1:0);
-  const issues=preseasonIssues(s);
-  const calOk = leaguesOk && placed===totalDates && !issues.some(i=>i.includes('calendario')||i.includes('Internacional'));
-  return `<div class="section-title"><h2>Pretemporada</h2></div>${urNewHtml(s)}
-  <div class="steps">
-    <div class="step ${leaguesOk?'ok':''}">
-      <div class="step-head"><div class="step-num">1</div><h3>Ligas activas</h3><span class="counter"><span class="n">${natKeys(s).length}</span>/${limit}</span></div>
-      <div class="league-toggle-grid">
-        ${LEAGUES.filter(l=>!l.opt).map(l=>lgToggle(s,l,limit)).join('')}
-        ${isPandemic()?'':`<button class="ltoggle ${s.intlEnabled?'on':''} ${natKeys(s).length<4?'locked':''}" onclick="toggleIntl()" aria-pressed="${s.intlEnabled}">${leagueDot(INTL.key)}<span>${INTL.name}<small>${natKeys(s).length<4?'Requiere 4 ligas':(s.intlEnabled?'Activo · 16 plazas':'Inactivo')}</small></span></button>
-        <button class="ltoggle ${s.activeKeys.includes(WS.key)?'on':''} ${(state.company.stars||0)<5?'locked':''}" onclick="toggleLeague('${WS.key}')" aria-pressed="${s.activeKeys.includes(WS.key)}">${leagueDot(WS.key)}<span>${WS.name}<small>${(state.company.stars||0)<5?'Requiere 5 estrellas':(s.activeKeys.includes(WS.key)?'Activa · no ocupa cupo':'Inactiva · no ocupa cupo')}</small></span></button>`}
-      </div>
-      <div class="lg-more">Más FMS</div>
-      <div class="league-toggle-grid">${LEAGUES.filter(l=>l.opt).map(l=>lgToggle(s,l,limit)).join('')}</div>
-      ${urPanel(s)}
-      ${ecoOn()?`<p class="step-note" style="margin-top:8px">🎬 Producción: <b>${money(prodBase(s))}</b> por jornada de cada liga (${money(Math.round(prodBase(s)*PROD_OPT))} en las de «Más FMS», que son más pequeñas), con ${state.company.stars}★ y ${s.activeKeys.length} liga${s.activeKeys.length===1?'':'s'}. Cada liga más la encarece en todas (hasta la sexta): abre otra solo si puedes pagar un buen cartel.</p>`:''}
-      ${s.intlEnabled? sedePicker() : ''}
-    </div>
-    <div class="step ok">
-      <div class="step-head"><div class="step-num">2</div><h3>Formato de batalla</h3></div>
+function formatoHtml(s){ return `<section class="op"><h3>Formato de batalla</h3>
       <div class="mode-toggle" role="group" aria-label="Formato de batalla">
         <button class="seg ${!['long','ws','f11'].includes(s.format)?'on':''}" onclick="setFormat('short')" aria-pressed="${!['long','ws','f11'].includes(s.format)}">Corto</button>
         <button class="seg ${seasonFormat(s)==='long'&&s.format!=='ws'?'on':''}" onclick="setFormat('long')" aria-pressed="${s.format==='long'}">Largo</button>
@@ -3649,31 +3637,7 @@ function renderPreseason(s){
           return `<button class="seg ${s.format==='f11'?'on':''} ${lk11?'locked':''}" onclick="setFormat('f11')" aria-pressed="${s.format==='f11'}" title="${isPandemic()?'No disponible en el modo Pandemia':((state.company.stars||0)<2?'Se desbloquea con 2 estrellas':'12 competidores y 11 jornadas')}">${lk11?'🔒 ':''}11 Jornadas</button>
         <button class="seg ${s.format==='ws'?'on':''} ${lk5?'locked':''}" onclick="setFormat('ws')" aria-pressed="${s.format==='ws'}" title="${isPandemic()?'No disponible en el modo Pandemia':((state.company.stars||0)<4?'Se desbloquea con 4 estrellas':'5 jornadas, 2 batallas por competidor y extraplayers')}">${lk5?'🔒 ':''}5 Jornadas</button>`; })()}
       </div>
-      <p class="step-note" style="margin-top:8px;">${s.format==='f11' ? 'Formato de 11 Jornadas: 12 competidores por liga, todos contra todos en 11 jornadas (6 batallas por jornada), en formato corto. Descienden el 11º y el 12º; con el Vida o muerte activado hay dos play offs (10º y 9º).' : s.format==='ws' ? 'Formato de 5 Jornadas: las ligas nacionales se juegan como la World Series, con 5 jornadas, cada competidor hace 2 batallas por jornada y hay 2 batallas contra extraplayers. Siempre en formato corto. Contra los extraplayers se puntúa igual que en el resto de batallas. Después, la comunidad opina de los extraplayers como en las exhibiciones.' : seasonFormat(s)==='short' ? 'Random Mode, 2 minutos libres y Deluxe. Cada juez puntúa del 1 al 10 por ronda.'+(s.activeKeys.includes(WS.key)?' La World Series siempre se juega en formato corto.':'') : 'Easy Mode (0-30), Hard Mode (0-30), Temáticas (0-44), Random Mode (0-38), 2 minutos libres (0-30 cada uno) y Deluxe (0-42). Más rondas, más peso de los estilos.'+(s.activeKeys.includes(WS.key)?' La World Series siempre se juega en formato corto.':'')}</p>
-    </div>
-    <div class="step ${rostersOk?'ok':''}">
-      <div class="step-head"><div class="step-num">3</div><h3>Fichajes</h3><span class="top-spacer"></span><span class="fill-bts">${s.activeKeys.some(k=>fillNeeds(s,k))?`<button class="btn small" onclick="armaOpen()">✨ Rellenar lo que falta</button>`:''}${state.seasons.length>1?`<button class="btn small" onclick="repeatStaff()">🔁 Repetir staff</button>`:''}</span></div>
-      <p class="step-note" style="margin-bottom:10px;">${s.format==='f11'?12:10} freestylers por liga. El contrato de la temporada se paga al fichar. Cada freestyler solo puede estar en una liga nacional${s.activeKeys.includes(WS.key)?' (la World Series va aparte: cobran la mitad y pueden compaginarla)':''}.</p>
-      <div class="card-list">${s.activeKeys.map(k=>{ const L=s.leagues[k]; const pay=L.competitors.reduce((a,id)=>a+(L.contracts[id]||0),0);
-        return `<div class="tcard" onclick="goto('league',{key:'${k}'})">${leagueDot(k)}<div class="info"><div class="tname">${ldef(k).name}</div><div class="tmeta">Nómina ${moneyK(pay)}</div></div><span class="status ${L.competitors.length===lgSize(k,s)?'done':'pending'}">${L.competitors.length}/${lgSize(k,s)}</span></div>`; }).join('')}</div>
-    </div>
-    <div class="step ${calOk?'ok':''}">
-      <div class="step-head"><div class="step-num">4</div><h3>Calendario</h3><span class="counter"><span class="n">${placed}</span>/${totalDates} fechas</span></div>
-      <p class="step-note" style="margin-bottom:10px;">Con las fechas que tienes esta temporada, lo ideal es que no pasen más de ${gapLim(s).ok} días entre un evento FMS y el siguiente (jornada de cualquier liga, World Series o Internacional). Si pasan más, tus ligas pierden hype; pasados ${gapLim(s).warn}, lo pierden rápido. El botón ⚡ Automático las reparte lo mejor posible. Cada evento también reparte hype al resto de ligas. Cada mes del año sin ningún evento te cuesta reputación.</p>
-      ${rostersOk? `<button class="btn" onclick="goto('calendar',{from:'dashboard'})">Abrir calendario</button>` : `<button class="btn" disabled style="opacity:.45;cursor:not-allowed">Abrir calendario</button> <span class="step-note">Se desbloquea al completar los fichajes.</span>`}
-    </div>
-  </div>
-  ${renderAscStep(s)}
-  <div class="step ok" style="margin-top:14px;">
-    <div class="step-head"><div class="step-num">6</div><h3>Competiciones under</h3></div>
-    <label class="asc-vom ${s.skipUnder?'on':''}"><input type="checkbox" ${s.skipUnder?'checked':''} onchange="toggleSkipUnder()"> <b>⏭️ Skipear compes under</b><small>No verás el sorteo ni las batallas de las competiciones under (Cuna de Oro, General Rap, BDM, Monster Fu…): solo te dirá quién ha ganado. Las Red Bull, la FMS Under, el Mundial, Supremacía MC, God Level, Bazooka y Línea Dieciséis se siguen viendo.</small></label>
-    ${(s.under||[]).some(e=>isReg(e.key))?`<label class="asc-vom ${s.skipReg?'on':''}"><input type="checkbox" ${s.skipReg?'checked':''} onchange="toggleSkipReg()"> <b>⏭️ Saltar los regionales de Red Bull</b><small>No verás los cuadros de cada ciudad: solo te dirá quién se clasifica para la nacional.</small></label>`:''}
-  </div>
-  <div style="display:flex; align-items:center; gap:14px; margin-top:20px; flex-wrap:wrap;">
-    <div class="step-note" style="flex:1;">${issues.length? `Falta: ${esc(issues[0])}${issues.length>1?` (y ${issues.length-1} más)`:''}` : 'Todo listo.'}</div>
-    <button class="btn primary ${issues.length?'is-disabled':''}" ${issues.length?'aria-disabled="true"':''} onclick="${issues.length?'showStartIssues()':'startSeason()'}">Iniciar temporada ${yl(s.year)}</button>
-  </div>`;
-}
+      <p class="step-note" style="margin-top:8px;">${s.format==='f11' ? 'Formato de 11 Jornadas: 12 competidores por liga, todos contra todos en 11 jornadas (6 batallas por jornada), en formato corto. Descienden el 11º y el 12º; con el Vida o muerte activado hay dos play offs (10º y 9º).' : s.format==='ws' ? 'Formato de 5 Jornadas: las ligas nacionales se juegan como la World Series, con 5 jornadas, cada competidor hace 2 batallas por jornada y hay 2 batallas contra extraplayers. Siempre en formato corto. Contra los extraplayers se puntúa igual que en el resto de batallas. Después, la comunidad opina de los extraplayers como en las exhibiciones.' : seasonFormat(s)==='short' ? 'Random Mode, 2 minutos libres y Deluxe. Cada juez puntúa del 1 al 10 por ronda.'+(s.activeKeys.includes(WS.key)?' La World Series siempre se juega en formato corto.':'') : 'Easy Mode (0-30), Hard Mode (0-30), Temáticas (0-44), Random Mode (0-38), 2 minutos libres (0-30 cada uno) y Deluxe (0-42). Más rondas, más peso de los estilos.'+(s.activeKeys.includes(WS.key)?' La World Series siempre se juega en formato corto.':'')}</p></section>`; }
 function showStartIssues(){ const s=cur(); const iss=preseasonIssues(s); if(!iss.length){ startSeason(); return; }
   openModal(`<h3>⚠️ Aún no puedes empezar la temporada</h3><p class="step-note" style="margin-bottom:8px">Te falta:</p>
     <ul class="iss-list">${iss.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
@@ -3697,12 +3661,11 @@ function renderLiveDashboard(s){
 
   }
   h+=`<div class="section-title"><h2>Ligas</h2></div><div class="league-toggle-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));">${s.activeKeys.map(k=>leagueCard(s,k)).join('')}</div>`;
-  h+=ascCard(s);
   if(!isSandbox() && !state.company.lost && state.company.money<0 && s.phase!=='done') h=`<div class="banner lost-banner" style="margin:0 0 14px">⚠️ <b>Estás en negativo (${money(state.company.money)}).</b> Si terminas la temporada así no podrás pagar ningún line up: bancarrota y fin de la partida.</div>`+h;
   if(s.phase==='live'){
-    h+=`<div class="section-title"><h2>Próximas fechas</h2><button class="btn small sim-btn" onclick="openSim()">${SIM_SVG}Simular</button></div>${nextDatesHtml(s)}`;
+    h+=fechasHtml(s);
   }
-  h+=`<div class="section-title"><h2>Noticias</h2></div>${s.log.length?`<div class="news">${s.log.slice(0,25).map(n=>`<div class="news-item ${n.type}"><span class="nd">${fmtDay(s.year,Math.max(0,n.day))}</span><span>${n.text}</span></div>`).join('')}</div>`:'<div class="step-note">Aún no ha pasado nada.</div>'}`;
+  h+=notiHtml(s);
   return h;
 }
 function leagueCard(s,k){
@@ -3758,7 +3721,7 @@ function renderCalendar(){
   const s=cur(); const y=s.year;
   if(state.ui.calMonth==null) state.ui.calMonth = s.phase==='live'? monthOf(y,s.day) : mAt(0);
   const m=state.ui.calMonth;
-  const byDay=eventsByDay(s); const months=monthsWithEvents(s); const rbDay=rbByDay(s), urDays=urByDay(s);
+  const byDay=eventsByDay(s), todo=verT('cal'); const months=monthsWithEvents(s); const rbDay=rbByDay(s), urDays=urByDay(s);
   const tool=state.ui.calTool && (s.activeKeys.includes(state.ui.calTool) || state.ui.calTool===INTL.key) ? state.ui.calTool : s.activeKeys[0];
   const back=state.view.params&&state.view.params.from==='dashboard';
   let h=`${back?`<div class="back-link" onclick="goto('dashboard')">‹ Inicio</div>`:''}<div class="detail-head"><h1>Calendario ${yl(y)}</h1>${back?`<button class="btn small" style="margin-left:auto" onclick="goto('dashboard')">Volver al inicio</button>`:''}</div>`;
@@ -3767,7 +3730,7 @@ function renderCalendar(){
       const pend=s.activeKeys.filter(k=>s.leagues[k].competitors.length<lgSize(k,s));
       return h+`<div class="empty-state"><span class="big">Primero el line up</span>El calendario se elige cuando todas las ligas tienen su line up completo.${pend.length?` Falta: ${pend.map(k=>`${ldef(k).name} (${s.leagues[k].competitors.length}/${lgSize(k,s)})`).join(', ')}.`:''}<div style="margin-top:14px;"><button class="btn primary" onclick="goto('dashboard')">Ir a fichajes</button></div></div>`;
     }
-    h+=`<div class="banner">Elige una liga y toca días vacíos para poner sus jornadas. Toca una fecha ya puesta para quitarla. No puede haber dos eventos el mismo día, y los días de Red Bull están ocupados. De lunes a jueves la taquilla es un ${Math.round((1-WEEKDAY_TICKET)*100)}% menor que de viernes a domingo (🎟).${s.intlEnabled?' El Internacional se coloca cuando estén todas las jornadas nacionales, y siempre después de la última.':''}</div>
+    h+=`<div class="banner">Elige una liga y toca días vacíos para poner sus jornadas. Toca una fecha ya puesta para quitarla. No puede haber dos eventos el mismo día${todo?', y los días de Red Bull están ocupados':': los que están en gris ya los ocupa otra competición'}. De lunes a jueves la taquilla es un ${Math.round((1-WEEKDAY_TICKET)*100)}% menor que de viernes a domingo (🎟).${s.intlEnabled?' El Internacional se coloca cuando estén todas las jornadas nacionales, y siempre después de la última.':''}</div>
     <div class="cal-tools">
       ${s.activeKeys.map(k=>{ const n=s.leagues[k].dates.length; return `<button class="cal-tool ${tool===k?'sel':''}" onclick="state.ui.calTool='${k}'; render()" aria-pressed="${tool===k}">${leagueDot(k)}${ldef(k).short}<span class="cnt ${n+(fuOn(s)&&!isWS(k)&&s.leagues[k].fuDate!=null?1:0)===nJ(k)+(fuOn(s)&&!isWS(k)?1:0)?'full':''}">${n+(fuOn(s)&&!isWS(k)&&s.leagues[k].fuDate!=null?1:0)}/${nJ(k)+(fuOn(s)&&!isWS(k)?1:0)}</span></button>`; }).join('')}
       ${s.intlEnabled?`<button class="cal-tool ${tool===INTL.key?'sel':''}" onclick="state.ui.calTool='${INTL.key}'; render()">${leagueDot(INTL.key)}INTL<span class="cnt ${s.intl.date!=null?'full':''}">${s.intl.date!=null?1:0}/1</span></button>`:''}
@@ -3780,7 +3743,7 @@ function renderCalendar(){
     <button class="btn small" ${mPos(m)===0?'disabled':''} onclick="state.ui.calMonth=${(m+11)%12}; render()" aria-label="Mes anterior">‹</button>
     <div class="cal-month-title">${MESES[m]}${realCal()?` <small>${dayToDate(y,dateToDay(y,m,1)).getUTCFullYear()}</small>`:''}</div>
     <button class="btn small" ${mPos(m)===11?'disabled':''} onclick="state.ui.calMonth=${(m+1)%12}; render()" aria-label="Mes siguiente">›</button>
-    ${s.phase==='live'?`<button class="btn small ghost" onclick="state.ui.calMonth=${monthOf(y,s.day)}; render()">Hoy</button>`:''}
+    ${s.phase==='live'?`<button class="btn small ghost" onclick="state.ui.calMonth=${monthOf(y,s.day)}; render()">Hoy</button>`:''}<span class="ver-c">${verB('cal','Ver también Red Bull y las demás','Ver solo lo mío')}</span>
   </div>`;
   const first=dateToDay(y,m,1); const dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
   const lead=(dayToDate(y,first).getUTCDay()+6)%7;
@@ -3794,7 +3757,8 @@ function renderCalendar(){
     if(s.phase==='pre' && !ev && tool!==INTL.key && s.intlEnabled && s.intl.date!=null && d>=s.intl.date) cls.push('blocked'); if(s.phase==='live' && d===s.day) cls.push('today');
     const resv = s.phase==='pre' && !ev && d<LU_RESERVED && tool!==INTL.key; if(resv) cls.push('reserved');
     const adj = s.phase==='pre' && !ev && !resv && tool!==INTL.key && s.leagues[tool] && s.leagues[tool].dates.some(x=>Math.abs(x-d)===1); if(adj) cls.push('blocked','adj');
-    let inner=`<span class="cal-dnum">${dd}</span>${resv?'<span class="cal-na">No disponible</span>':''}`;
+    const oc=s.phase==='pre' && !todo && !ev && !resv ? diaDe(s,d) : null; if(oc) cls.push('oc');
+    let inner=`<span class="cal-dnum">${dd}</span>${resv?'<span class="cal-na">No disponible</span>':oc?'<span class="cal-na">Ocupado</span>':''}`;
     for(const ev of seasonEvents(s).filter(e=>e.day===d)){
       const def=ldef(ev.key); const played = s.phase!=='pre' && d<s.day || s.phase==='done';
       let sub='';
@@ -3803,15 +3767,15 @@ function renderCalendar(){
       inner+=`<div class="cal-ev ${played?'played':''}" style="background:${def.badge}; color:${def.fg}">${LOGOS[ev.key]?`<img class="cal-logo" src="${LOGOS[ev.key]}" alt="">`:''}${ev.key===INTL.key?'INTL':def.short+' · J'+ev.j}<small>${sub}</small></div>`;
     }
     const rev=rbDay[d];
-    for(const rev of rbEventsList(s).filter(e=>e.day===d)){ const played=(s.phase==='live'&&d<s.day)||s.phase==='done'; const re=rbEvent(s,rev.key);
+    for(const rev of rbEventsList(s).filter(e=>e.day===d && (todo || (e.key===RB_INT.key && !oc)))){ const played=(s.phase==='live'&&d<s.day)||s.phase==='done'; const re=rbEvent(s,rev.key);
       inner+=`<div class="cal-ev rb ${rev.key===RB_INT.key?'int':''} ${played?'played':''}">RB ${rbdef(rev.key).short}<small>${re.champion?'🏆 '+fnameH(re.champion):(rev.key===RB_INT.key?'📍 '+s.rb.inter.sede:rbdef(rev.key).name)}</small></div>`; }
     { const fk=fuByDay(s)[d]; if(fk){ const fd=fuDef(fk); const L=s.leagues[fk]; const pl=L.fu&&L.fu.played; inner+=`<div class="cal-ev fu ${pl?'played':''}" style="background:${fd.color}; color:${fd.fg}">${EXTRA_IMG.fms_under?`<img class="cal-logo" src="${EXTRA_IMG.fms_under}" alt="">`:''}${ldef(fk).short} · J${nJ(fk)+1}<small>${pl?'⬆️ '+fnameH(L.fu.champion):'FMS Under'}</small></div>`; } }
-    for(const r of (s.under||[]).filter(e=>e.day===d && isReg(e.key))) inner+=`<div class="cal-ev rb reg ${r.played?'played':''}">${udef(r.key).short}<small>${r.played?`🎟️ ${2*r.c.length} clasificados`:'Regionales'}</small></div>`;
-    for(const uev of (s.under||[]).filter(e=>e.day===d && !isReg(e.key))){ const ud=udef(uev.key); const pl=uev.played; inner+=`<div class="cal-ev under ${pl?'played':''}" style="background:${ud.color}">${ulogo(uev.key)?`<img class="cal-logo" src="${ulogo(uev.key)}" alt="">`:''}${ud.short}${uev.n?' '+uev.n:''}<small>${uev.played&&underWin(uev)?(uev.card?'✍️ ':'🏆 ')+underWin(uev,true):uev.sede?'📍 '+esc(uev.sede):ud.name}</small></div>`; }
-    (s.under||[]).filter(e=>e.j1d===d).forEach(e=>{ const ud=udef(e.key); inner+=`<div class="cal-ev under played" style="background:${ud.color}">${ulogo(e.key)?`<img class="cal-logo" src="${ulogo(e.key)}" alt="">`:''}${ud.short} · J1<small>📍 ${esc(e.j1c)}</small></div>`; });
-    for(const u of urAt(s,d)){ inner+=urCalChip(s, u, (s.phase==='live'&&d<s.day)||s.phase==='done'); }
+    if(todo) for(const r of (s.under||[]).filter(e=>e.day===d && isReg(e.key))) inner+=`<div class="cal-ev rb reg ${r.played?'played':''}">${udef(r.key).short}<small>${r.played?`🎟️ ${2*r.c.length} clasificados`:'Regionales'}</small></div>`;
+    if(todo) for(const uev of (s.under||[]).filter(e=>e.day===d && !isReg(e.key))){ const ud=udef(uev.key); const pl=uev.played; inner+=`<div class="cal-ev under ${pl?'played':''}" style="background:${ud.color}">${ulogo(uev.key)?`<img class="cal-logo" src="${ulogo(uev.key)}" alt="">`:''}${ud.short}${uev.n?' '+uev.n:''}<small>${uev.played&&underWin(uev)?(uev.card?'✍️ ':'🏆 ')+underWin(uev,true):uev.sede?'📍 '+esc(uev.sede):ud.name}</small></div>`; }
+    if(todo) (s.under||[]).filter(e=>e.j1d===d).forEach(e=>{ const ud=udef(e.key); inner+=`<div class="cal-ev under played" style="background:${ud.color}">${ulogo(e.key)?`<img class="cal-logo" src="${ulogo(e.key)}" alt="">`:''}${ud.short} · J1<small>📍 ${esc(e.j1c)}</small></div>`; });
+    for(const u of urAt(s,d).filter(u=>todo || u.I)){ inner+=urCalChip(s, u, (s.phase==='live'&&d<s.day)||s.phase==='done'); }
     if(rbOn(s) && d===s.rb.inter.voteDay) inner+=`<div class="cal-vote">🗳️ Votación RB</div>`;
-    h+=`<button class="${cls.join(' ')}" onclick="calClick(${d})" aria-label="${dd} de ${MESES[m]}${ev?', '+ldef(ev.key).name+(ev.j?' jornada '+ev.j:''):''}${rev?', '+rbdef(rev.key).name:''}">${inner}</button>`;
+    h+=`<button class="${cls.join(' ')}" onclick="calClick(${d})" aria-label="${dd} de ${MESES[m]}${ev?', '+ldef(ev.key).name+(ev.j?' jornada '+ev.j:''):''}${oc?', ocupado: '+oc:rev && (todo || rev.key===RB_INT.key)?', '+rbdef(rev.key).name:''}">${inner}</button>`;
   }
   h+=`</div>`;
   // tira de meses
@@ -3898,7 +3862,7 @@ function urOpen(s, prev){ if(!prev || !urAuto()) return []; const X=urxOf(s,prev
 function urNewHtml(s){ const N=(s.urNew||[]).filter(k=>urKeysFor(s,urPrevOf(s)).includes(k)); return N.length ? `<div class="banner ur-new">🆕 Urban Roosters abre ${N.map(k=>`${leagueDot(k,18)} <b>${ldef(k).name}</b>`).join(' y ')}. Si la quieres para ti, actívala en «Más FMS».</div>` : ''; }
 // quién lleva cada FMS que no es tuya: las de siempre, fijas; las demás se encienden y se apagan
 function urPanel(s){ const K=UR_KEYS.filter(k=>!pandHidden(k) && !s.activeKeys.includes(k)); if(!K.length) return ''; const X=urxOf(s,urPrevOf(s)), nu=s.urNew||[], nm=k=>`${leagueDot(k,20)}<b>${esc(ldef(k).name.replace('FMS ',''))}</b>`;
-  return `<div class="ur-panel"><div class="lg-more">Las que lleva Urban Roosters</div><div class="ur-ops">${K.filter(k=>!urIsOpt(k)).map(k=>`<span class="ur-op fija on">${nm(k)}<small>Siempre</small></span>`).join('')}${K.filter(urIsOpt).map(k=>{ const on=X.includes(k); return `<button class="ur-op ${on?'on':''}" onclick="urToggle('${k}')" aria-pressed="${on}">${nm(k)}<small>${on?(nu.includes(k)?'🆕 Nueva':'Abierta'):'Cerrada'}</small></button>`; }).join('')}</div>
+  return `<div class="ur-panel"><div class="ur-ops">${K.filter(k=>!urIsOpt(k)).map(k=>`<span class="ur-op fija on">${nm(k)}<small>Siempre</small></span>`).join('')}${K.filter(urIsOpt).map(k=>{ const on=X.includes(k); return `<button class="ur-op ${on?'on':''}" onclick="urToggle('${k}')" aria-pressed="${on}">${nm(k)}<small>${on?(nu.includes(k)?'🆕 Nueva':'Abierta'):'Cerrada'}</small></button>`; }).join('')}</div>
     <label class="ur-auto"><input type="checkbox" ${urAuto()?'checked':''} onchange="urAutoSet(this.checked)"> Que Urban Roosters abra FMS nuevas por su cuenta</label>
     <p class="step-note" style="margin-top:6px">Toca una cerrada para que Urban Roosters la abra esta temporada, o una abierta para que no se juegue. Las que se juegan siguen al año siguiente.</p></div>`; }// orden de reparto: primero las nuevas (su gente vuelve a casa), luego las de siempre y Caribe la última
 function urOrder(K){ const r=k=>ldef(k).opt?0:(k==='fms_caribe'?2:1); return K.slice().sort((a,b)=>r(a)-r(b)); }
@@ -4009,9 +3973,9 @@ function urCard(s, L){ const st=urRows(L), nd=L.finished?null:L.dates[L.played];
 function urCalChip(s, u, done){ const c=ldef(u.key); if(u.I) return `<div class="cal-ev ${done?'played':''}" style="background:${c.badge}; color:${c.fg}">${LOGOS[u.key]?`<img class="cal-logo" src="${LOGOS[u.key]}" alt="">`:''}INTL<small>${u.I.champion?'🏆 '+fnameH(u.I.champion):'📍 '+esc(u.I.sede)}</small></div>`; return `<div class="cal-ev ur ${done?'played':''}" style="--c:${c.badge}">${LOGOS[u.key]?`<img class="cal-logo" src="${LOGOS[u.key]}" alt="">`:''}${c.short+' · J'+(u.j+1)}<small>${u.L.mvps[u.j]?'⭐ '+fnameH(u.L.mvps[u.j].id):'Urban Roosters'}</small></div>`; }
 function urGo(day){ const u=urByDay(cur())[day]; if(!u) return false; if(u.I) goto('intl',{from:'calendar'}); else { state.ui['urj_'+u.key]=u.j; goto('urleague',{key:u.key, from:'calendar'}); } return true; }
 function urSeasonPage(s, L){ return `<div class="detail-head" style="margin-top:6px">${leagueHeadLogo(L.key)}<h2 style="margin:0">${esc(ldef(L.key).name)} ${yl(s.year)}</h2>${urTag()}</div>${urTable(s,L)}${urMatches(s,L,'urj_'+s.number+L.key)}`; }
-function urSection(s){ const LL=urLeagues(s), I=s.ur && s.ur.intl; const T='<div class="section-title"><h2>Las FMS de Urban Roosters</h2></div>';
-  if(s.phase==='pre'){ return T+urPanel(s)+`<p class="step-note">Sus plantillas y sus fechas se cierran cuando empieces la temporada, así que tú fichas primero.</p>`; }
-  if(!LL.length) return ''; return T+`<div class="league-toggle-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));">${LL.map(L=>urCard(s,L)).join('')}${I?`<div class="step ur-card" onclick="goto('intl',{from:'leagues'})"><div class="urc-h">${leagueDot(INTL.key)} ${INTL.name}<span class="top-spacer"></span><span class="status ${I.played?'done':'live'}">${I.played?'Finalizado':'16 plazas'}</span></div><div class="hype-row" style="justify-content:space-between;"><span>${I.champion?`Campeón: <b style="text-align:left">${fnameH(I.champion)}</b>`:`📍 ${esc(I.sede)}`}</span><span>${I.played?'':fmtDay(s.year,I.date)}</span></div></div>`:''}</div>`; }
+function urSection(s){ const LL=urLeagues(s), I=s.ur && s.ur.intl; const T='Las FMS de Urban Roosters';
+  if(s.phase==='pre') return pleg('ur', T, urKeysFor(s,urPrevOf(s)).length, ()=>urPanel(s)+`<p class="step-note">Sus plantillas y sus fechas se cierran cuando empieces la temporada, así que tú fichas primero.</p>`);
+  if(!LL.length) return ''; return pleg('ur', T, LL.length+(I?1:0), ()=>`<div class="league-toggle-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));">${LL.map(L=>urCard(s,L)).join('')}${I?`<div class="step ur-card" onclick="goto('intl',{from:'leagues'})"><div class="urc-h">${leagueDot(INTL.key)} ${INTL.name}<span class="top-spacer"></span><span class="status ${I.played?'done':'live'}">${I.played?'Finalizado':'16 plazas'}</span></div><div class="hype-row" style="justify-content:space-between;"><span>${I.champion?`Campeón: <b style="text-align:left">${fnameH(I.champion)}</b>`:`📍 ${esc(I.sede)}`}</span><span>${I.played?'':fmtDay(s.year,I.date)}</span></div></div>`:''}</div>`); }
 /* ---- el Internacional de Urban Roosters, cuando no lo organizas tú: para el calendario y se vive como las demás competiciones ---- */
 function urI(s){ return (s && !s.intlEnabled && !(s.intl && s.intl.bracket) && s.ur && s.ur.intl) || null; }
 // los 16 listos para jugar (si alguno ya no existe, se rehace la lista)
@@ -4135,20 +4099,20 @@ function rsHello(){ const s=cur(); if(!s || !s.real) return; const n=s.activeKey
     <div class="modal-actions"><button class="btn" onclick="closeModal(); goto('calendar')">Ver el calendario</button><button class="btn primary" onclick="closeModal(); goto('league',{key:'${s.activeKeys[0]}', from:'dashboard'})">Ir a mi liga</button></div>`); }
 /* ---- días con más de un evento ---- */
 function dayAll(s, d){ const L=[], im=x=>x?`<img src="${x}" alt="">`:''; seasonEvents(s).filter(e=>e.day===d).forEach(e=>L.push({i:im(LOGOS[e.key]), t:ldef(e.key).name+(e.j?` · J${e.j}`:''), g:e.key===INTL.key?`goto('intl')`:`state.ui['jnav_${e.key}']=${e.j-1}; goto('league',{key:'${e.key}', from:'calendar'})`}));
-  rbEventsList(s).filter(e=>e.day===d).forEach(e=>L.push({i:im(RB_LOGO), t:rbdef(e.key).name, g:`goto('redbull',{key:'${e.key}', from:'calendar'})`})); (s.under||[]).filter(e=>e.day===d || e.j1d===d).forEach(e=>L.push({i:im(ulogo(e.key)), t:udef(e.key).name+edTxt(e)+(e.j1d===d?' · Jornada 1':''), g:`openComp('${e.key}',${e.day})`}));
-  urAt(s,d).forEach(u=>L.push({i:im(LOGOS[u.key]), t:ldef(u.key).name+(u.I?'':` · J${u.j+1}`), g:u.I?`goto('intl',{from:'calendar'})`:`state.ui['urj_${u.key}']=${u.j}; goto('urleague',{key:'${u.key}', from:'calendar'})`})); return L; }
-function dayMenu(d){ const s=cur(), L=dayAll(s,d); if(L.length<2) return false; openModal(`<h3 style="margin-top:0">${fmtDay(s.year,d)}</h3><div class="day-m">${L.map(x=>`<button class="btn" onclick="closeModal(); ${x.g}">${x.i}<span>${esc(x.t)}</span></button>`).join('')}</div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cerrar</button></div>`); return true; }
+  rbEventsList(s).filter(e=>e.day===d).forEach(e=>L.push({fu:e.key!==RB_INT.key, i:im(RB_LOGO), t:rbdef(e.key).name, g:`goto('redbull',{key:'${e.key}', from:'calendar'})`})); (s.under||[]).filter(e=>e.day===d || e.j1d===d).forEach(e=>L.push({fu:1, i:im(ulogo(e.key)), t:udef(e.key).name+edTxt(e)+(e.j1d===d?' · Jornada 1':''), g:`openComp('${e.key}',${e.day})`}));
+  urAt(s,d).forEach(u=>L.push({fu:!u.I, i:im(LOGOS[u.key]), t:ldef(u.key).name+(u.I?'':` · J${u.j+1}`), g:u.I?`goto('intl',{from:'calendar'})`:`state.ui['urj_${u.key}']=${u.j}; goto('urleague',{key:'${u.key}', from:'calendar'})`})); return L; }
+function dayMenu(d){ const s=cur(), L=dayAll(s,d).filter(x=>!x.fu || verT('cal')); if(L.length<2) return false; openModal(`<h3 style="margin-top:0">${fmtDay(s.year,d)}</h3><div class="day-m">${L.map(x=>`<button class="btn" onclick="closeModal(); ${x.g}">${x.i}<span>${esc(x.t)}</span></button>`).join('')}</div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cerrar</button></div>`); return true; }
 function urAt(s, d){ const o=[]; urLeagues(s).forEach(L=>L.dates.forEach((x,j)=>{ if(x===d) o.push({key:L.key, j, L}); })); const I=s.ur && s.ur.intl; if(I && I.date===d) o.push({key:INTL.key, I}); return o; }
 /* próximas fechas: las tuyas, las FMS que lleva Urban Roosters, Red Bull y las competiciones grandes */
 function nextDates(s){ const L=[], ok=d=>d!=null && d>=s.day;
   seasonEvents(s).filter(e=>ok(e.day)).forEach(e=>L.push({d:e.day, me:1, i:anyDot(e.key), t:ldef(e.key).name+(e.j?` · Jornada ${e.j}`:' · Eliminatoria de 16'), g:e.j?`state.ui['jnav_${e.key}']=${e.j-1}; goto('league',{key:'${e.key}',from:'dashboard'})`:`goto('intl',{from:'dashboard'})`}));
   Object.entries(fuByDay(s)).forEach(([d,k])=>{ if(ok(+d)) L.push({d:+d, me:1, i:anyDot(k), t:`⬆️ ${fuDef(k).name}`, g:`goto('league',{key:'${k}',from:'dashboard'})`}); });
-  rbEventsList(s).filter(e=>ok(e.day)).forEach(e=>L.push({d:e.day, c:'rb', i:anyDot(e.key), t:rbdef(e.key).name+(e.key===RB_INT.key?' · 📍 '+s.rb.inter.sede:''), g:`goto('redbull',{key:'${e.key}'})`}));
-  if(rbOn(s) && !s.rb.inter.voted && ok(s.rb.inter.voteDay)) L.push({d:s.rb.inter.voteDay, c:'rb', i:rbDot(RB_INT.key), t:'🗳️ Votación de comodines Red Bull', g:`goto('redbull',{key:'${RB_INT.key}'})`});
+  rbEventsList(s).filter(e=>ok(e.day)).forEach(e=>L.push({d:e.day, c:'rb', mi:e.key===RB_INT.key, i:anyDot(e.key), t:rbdef(e.key).name+(e.key===RB_INT.key?' · 📍 '+s.rb.inter.sede:''), g:`goto('redbull',{key:'${e.key}'})`}));
+  if(rbOn(s) && !s.rb.inter.voted && ok(s.rb.inter.voteDay)) L.push({d:s.rb.inter.voteDay, c:'rb', mi:1, i:rbDot(RB_INT.key), t:'🗳️ Votación de comodines Red Bull', g:`goto('redbull',{key:'${RB_INT.key}'})`});
   urLeagues(s).forEach(U=>U.dates.forEach((d,j)=>{ if(ok(d) && j>=U.played) L.push({d, c:'ur', i:anyDot(U.key), t:`${ldef(U.key).name} · Jornada ${j+1}`, u:1, g:`state.ui['urj_${U.key}']=${j}; goto('urleague',{key:'${U.key}',from:'dashboard'})`}); }));
-  { const I=s.ur && s.ur.intl; if(I && !I.played && ok(I.date)) L.push({d:I.date, c:'ur', i:anyDot(INTL.key), t:`${INTL.name} · 📍 ${esc(I.sede)}`, u:1, g:`goto('intl',{from:'dashboard'})`}); }
+  { const I=s.ur && s.ur.intl; if(I && !I.played && ok(I.date)) L.push({d:I.date, c:'ur', mi:1, i:anyDot(INTL.key), t:`${INTL.name} · 📍 ${esc(I.sede)}`, u:1, g:`goto('intl',{from:'dashboard'})`}); }
   (s.under||[]).filter(e=>!e.played && ok(e.day) && underStar(e.key)).forEach(e=>{ const w=bigWhere(e), im=ulogo(e.key); L.push({d:e.day, i:im?`<img class="lg-logo" src="${im}" alt="" style="width:18px;height:18px">`:'', t:esc(udef(e.key).name)+edTxt(e)+(isReg(e.key)?` · 🎟️ ${e.c.length} ciudades`:w?' · 📍 '+esc(w):''), g:`openComp('${e.key}',${e.day})`}); });
-  L.sort((a,b)=>a.d-b.d); const out=L.slice(0,8); L.slice(8).filter(x=>x.me).slice(0, Math.max(0,2-out.filter(x=>x.me).length)).forEach(x=>out.push(x)); return out; }
+  L.sort((a,b)=>a.d-b.d); if(!verT('fechas')) return L.filter(x=>x.me||x.mi).slice(0,3); const out=L.slice(0,8); L.slice(8).filter(x=>x.me).slice(0, Math.max(0,2-out.filter(x=>x.me).length)).forEach(x=>out.push(x)); return out; }
 function nextDatesHtml(s){ const L=nextDates(s); return L.length ? `<div class="news">${L.map(x=>`<div class="news-item nx ${x.c||''} ${x.me?'me':''}" onclick="${x.g}"><span class="nd">${fmtDay(s.year,x.d)}</span>${x.i}<span>${x.t}${x.u?' <small class="step-note">Urban Roosters</small>':''}${x.d===s.day?' <span class="rtag">hoy</span>':''}</span></div>`).join('')}</div>` : '<div class="step-note">No quedan fechas este año.</div>'; }
 /* del palmarés a la edición de tu partida */
 function palGo(key, year){ const s=state.seasons.find(x=>x.year===year); if(!s) return; closeModal(); if(isRB(key)){ if(s===cur()) goto('redbull',{key}); else rbPast(key, year); return; }
@@ -4166,9 +4130,9 @@ function actChip(f){ if(f && f.rxEnd && !isRet(f)) return '<span class="tag-mini
 function renderLeagues(){
   const s=cur();
   return `<div class="detail-head"><h1>Ligas ${yl(s.year)}</h1></div>
-  ${urLeagues(s).length||s.phase==='pre'?'<div class="section-title" style="margin-top:0"><h2>Tus ligas</h2></div>':''}${pilBarra(s)}
+  ${pilBarra(s)}
   ${s.activeKeys.length? `<div class="league-toggle-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));">${s.activeKeys.map(k=> s.phase==='pre' ? `<div class="step" style="cursor:pointer" onclick="goto('league',{key:'${k}'})"><div style="display:flex;gap:8px;align-items:center;font-weight:700;">${leagueDot(k)} ${ldef(k).name} ${pilTag(k)}<span class="top-spacer"></span><span class="status ${s.leagues[k].competitors.length===lgSize(k,s)?'done':'pending'}">${s.leagues[k].competitors.length}/${lgSize(k,s)}</span></div></div>` : leagueCard(s,k)).join('')}</div>` : `<div class="empty-state"><span class="big">Sin ligas activas</span>Actívalas en Inicio.</div>`}
-  ${urSection(s)}`;
+  ${s.phase==='pre'?'':ascCard(s)}${urSection(s)}`;
 }
 function renderLeague(key){
   const s=cur(); const L=s.leagues[key]; const def=ldef(key);
@@ -4449,9 +4413,7 @@ function armaPinta(arriba){ const A=ARM, P=A&&A.P, s=cur(); if(!P) return; const
 function armaSi(){ const A=ARM, s=cur(); if(!A || !A.P) return; const P=A.P, caja0=state.company.money; ARM=null; closeModal(); armaAplica(P); const iss=preseasonIssues(s), g=caja0-state.company.money, mal=P.K.some(k=>fillNeeds(s,k)); if(iss.length || mal){ armaDice(s, [...P.K,...(P.sin||[])], g); return; }
   const ev=seasonEvents(s).filter(e=>!s.real || e.day>=s.real.day)[0];
   openModal(`<h3>✅ Todo listo</h3><p class="step-note" style="margin:0 0 8px">${s.activeKeys.length>1?`Tus ${s.activeKeys.length} ligas tienen`:`${esc(ldef(s.activeKeys[0]).name)} tiene`} cartel, host, DJ, jurado, patrocinadores, sedes y calendario.${ev?` La primera cita es el <b>${fmtDay(s.year,ev.day)}</b>.`:''}</p>${isSandbox()?'':`<div class="arm-fin"><span>Has gastado<b>${money(Math.max(0,g))}</b></span><span>Te quedan<b>${money(state.company.money)}</b></span></div>`}${pilFila(s.activeKeys)}<div class="modal-actions"><button class="btn" onclick="closeModal()">Revisarlo antes</button><button class="btn primary" onclick="closeModal(); startSeason()">Empezar la temporada</button></div>`); }
-// la tarjeta que lo ofrece en la pretemporada
-function armaCard(s){ if(!s.activeKeys.length) return ''; const falta=preseasonIssues(s).length>0, M=s.pilPre && s.pilPre.K.filter(k=>s.activeKeys.includes(k) && !fillNeeds(s,k));
-  if(M && M.length && M.length===s.pilPre.K.length) return `<div class="arm-card ok"><div><b>🤖 El juego te ha montado ${M.length>3?`tus ${M.length} ligas`:M.map(k=>ldef(k).name).joinY()}</b><small>${s.pilPre.g>0&&!isSandbox()?`Ha gastado ${money(s.pilPre.g)}. `:''}${falta?'Falta lo demás para poder empezar.':'Ya puedes empezar la temporada'}${falta?'':', o cambiar antes lo que quieras.'}</small></div><button class="btn small" onclick="armaOpen()">Ver propuesta</button></div>`; return `<div class="arm-card ${falta?'':'ok'}"><div><b>${falta?'✨ ¿Quieres que el juego te lo monte?':'✅ Ya lo tienes todo listo'}</b><small>${falta?`Cartel ${foreignLocked()?'con los mejores del país':'con gente de casa y de fuera'}, host, DJ, jurados, los mejores patrocinadores, sedes y calendario. Lo ves antes de fichar a nadie.`:'Puedes empezar la temporada o mirar qué montaría el juego.'}</small></div><button class="btn ${falta?'primary':'small'}" onclick="armaOpen()">Ver propuesta</button></div>`; }/* ---------- internacional ---------- */
+/* ---------- internacional ---------- */
 function renderIntl(){
   const s=cur(); const b=s.intl.bracket;
   const uI=urI(s), fr=(state.view.params||{}).from;
@@ -5121,13 +5083,13 @@ function renderRedBull(){
   h+=`<div class="step rb-inter-card" onclick="goto('redbull',{key:'${RB_INT.key}'})">
     <div style="display:flex;align-items:center;gap:10px;font-weight:700;">${rbDot(RB_INT.key)} ${RB_INT.name}<span class="top-spacer"></span>${rbStatus(s,I)}</div>
     <div class="hype-row" style="justify-content:space-between;"><span>📍 Sede: <b style="text-align:left">${I.sede}</b></span><span>${I.played?'🏆 '+fnameH(I.champion):'Votación: '+fmtDay(s.year,I.voteDay)}</span></div></div>
-  <div class="section-title"><h2>Clasificatorios</h2></div>
+  <div class="section-title"><h2>Clasificatorios</h2></div>${paraNota()}
   <div class="league-toggle-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));">${s.rb.events.slice().sort((a,b)=>a.day-b.day).map(ev=>`
     <div class="step" style="cursor:pointer" onclick="goto('redbull',{key:'${ev.key}'})">
       <div style="display:flex;align-items:center;gap:8px;font-weight:700;">${rbDot(ev.key)} ${rbdef(ev.key).name}<span class="top-spacer"></span>${rbStatus(s,ev)}</div>
       <div class="hype-row" style="justify-content:space-between;"><span>${ev.played?'Campeón: <b style="text-align:left">'+fnameH(ev.champion)+'</b>':(s.rb.drawn?(regPend(s,ev.key)?`${ev.participants.length} clasificados · ${regPend(s,ev.key)} plazas en los regionales`:`${ev.participants.length} participantes · ${ev.seeds.length} por podio`):'Participantes al iniciar temporada')}</span></div>${regCard(s,ev)}
     </div>`).join('')}</div>
-  <p class="step-note" style="margin-top:12px;">Cada campeón va al Internacional, junto al podio del último Internacional (que no juega nacionales) y 3 subcampeones elegidos por votación. El Torneo de Plazas reúne a uno por país de los que se quedaron fuera.</p>${(s.under||[]).some(e=>isReg(e.key))?`<p class="step-note">🎟️ <b>Regionales.</b> Unas semanas antes de cada nacional, 8 MCs compiten en cada ciudad y los dos finalistas se clasifican. Las demás plazas son para el podio del año anterior y los invitados.</p><label class="asc-vom ${s.skipReg?'on':''}"><input type="checkbox" ${s.skipReg?'checked':''} onchange="toggleSkipReg()"> <b>⏭️ Saltar los regionales</b><small>No verás los cuadros: solo te dirá quién se clasifica.</small></label>`:''}`;
+  <p class="step-note" style="margin-top:12px;">Cada campeón va al Internacional, junto al podio del último Internacional (que no juega nacionales) y 3 subcampeones elegidos por votación. El Torneo de Plazas reúne a uno por país de los que se quedaron fuera.</p>${(s.under||[]).some(e=>isReg(e.key))?`<p class="step-note">🎟️ <b>Regionales.</b> Unas semanas antes de cada nacional, 8 MCs compiten en cada ciudad y los dos finalistas se clasifican. Las demás plazas son para el podio del año anterior y los invitados.</p>`:''}${verT('para') && (s.under||[]).some(e=>isReg(e.key))?`<label class="asc-vom ${s.skipReg?'on':''}"><input type="checkbox" ${s.skipReg?'checked':''} onchange="toggleSkipReg()"> <b>⏭️ Saltar los regionales</b><small>No verás los cuadros: solo te dirá quién se clasifica.</small></label>`:''}`;
   return h;
 }
 
@@ -6485,7 +6447,7 @@ function regNat(s, key){ return rbOn(s) ? rbEvent(s, 'rb_'+key.slice(6)) : null;
 // plazas de una nacional que todavía están en juego en los regionales, y cuántos entran de momento por el podio, los premios y las invitaciones
 function regPend(s, rb){ const r=regOf(s,rb); return r && !r.played ? 2*r.c.length : 0; }
 function regCap(s, rb){ return 16-regPend(s,rb); }
-function underSkip(s, key){ return isReg(key) ? !!s.skipReg : !!s.skipUnder && !underStar(key); }
+function underSkip(s, key){ return !verT('para') || (isReg(key) ? !!s.skipReg : !!s.skipUnder && !underStar(key)); }
 function toggleSkipReg(){ const s=cur(); s.skipReg=!s.skipReg; save(); render(); }
 // ciudades de este año: la primera siempre está y las demás van cambiando
 function regCities(s, def){ const i=state.seasons.indexOf(s), pv=regOf(state.seasons[(i<0?state.seasons.length:i)-1], def.rb), old=pv?pv.c.map(c=>c.n):[]; const fr=L=>{ const x=shuffle(L.slice()); return [...x.filter(n=>!old.includes(n)), ...x.filter(n=>old.includes(n))]; };
@@ -6539,7 +6501,7 @@ function regStep(ev, tab){ const y=(state.seasons.find(s=>s.under&&s.under.inclu
   if(tab===0) return `<p class="step-note">${regInfo(ev)}</p>${regCols(ev,0,false)}`; if(tab<4) return regCols(ev, tab-1, true);
   return `<p class="step-note">Estos ${2*ev.c.length} van a la ${rbdef('rb_'+ev.key.slice(6)).name}${N?`, el ${fmtDay(y.year,N.day)}`:''}. El campeón de cada ciudad gana +${REG_HYPE[0]} de hype y el finalista, +${REG_HYPE[1]}.</p><div class="reg-g n${ev.c.length}" style="--n:${ev.c.length}">${ev.c.map(c=>`<div class="reg-c"><h4>📍 ${esc(c.n)}</h4>${c.q.map((id,i)=>`<div class="reg-q" onclick="showFreestyler('${id}')">${miniAvatar(id,44)}<span><b>${c.C?flagH((fby(id)||{}).country)+' ':''}${fnameH(id)}</b><small>${i?'🥈 Finalista':'🏆 Campeón'}</small></span></div>`).join('')}</div>`).join('')}</div>
     ${ascOf(y).mode==='rank' && ascGainRows(y,ev).length?`<button class="btn small reg-b" onclick="showAscGain('${ev.key}',${ev.day})">⬆️ Puntos de ascenso</button>`:''}
-    <label class="asc-vom reg-skip"><input type="checkbox" ${cur().skipReg?'checked':''} onchange="toggleSkipReg()"> <b>⏭️ Saltar los demás regionales</b><small>Solo te dirá quién se clasifica. Se puede cambiar en la página de Red Bull.</small></label>`; }
+    ${verT('para')?`<label class="asc-vom reg-skip"><input type="checkbox" ${cur().skipReg?'checked':''} onchange="toggleSkipReg()"> <b>⏭️ Saltar los demás regionales</b><small>Solo te dirá quién se clasifica. Se puede cambiar en la página de Red Bull.</small></label>`:''}`; }
 function regPage(ev){ if(!ev.participants) return ''; const n=ev.c.length, i=Math.min(state.ui.regC||0, n-1), c=ev.c[i];
   const tabs=`<div class="hs-tabs reg-tabs">${ev.c.map((x,k)=>`<button class="hs-tab ${k===i?'on':''}" onclick="state.ui.regC=${k}; render()">${esc(x.n)}</button>`).join('')}</div>`;
   const br=tabs+brHtml(koCols(regRounds(c), koNames(3), koM, null), !!c.C); if(!ev.played) return secH('Los cuadros', br);
@@ -7627,7 +7589,7 @@ function showStream(st){
 let CAL_ANIM=null;
 function nextStopDay(s){
   const diy=daysInYear(s.year); const d0=s.day;
-  const FU=fuByDay(s), days=[...seasonEvents(s).filter(e=>!pilCalla(e.key)).map(e=>e.day), ...Object.keys(FU).filter(d=>!pilCalla(FU[d])).map(Number), ...rbEventsList(s).map(e=>e.day), ...((s.streams||[]).filter(x=>!x.done && !pil(x.key)).map(x=>x.day)), ...((s.exEvents||[]).filter(x=>!x.done && !pil(x.key)).map(x=>x.day)), ...((s.uq||[]).filter(x=>!x.done && !pilEv(s,x)).map(x=>x.day)), ...(s.under||[]).filter(x=>!x.played && !underSkip(s,x.key)).map(x=>x.day)];
+  const FU=fuByDay(s), days=[...seasonEvents(s).filter(e=>!pilCalla(e.key)).map(e=>e.day), ...Object.keys(FU).filter(d=>!pilCalla(FU[d])).map(Number), ...rbEventsList(s).filter(e=>e.key===RB_INT.key || verT('para')).map(e=>e.day), ...((s.streams||[]).filter(x=>!x.done && !pil(x.key)).map(x=>x.day)), ...((s.exEvents||[]).filter(x=>!x.done && !pil(x.key)).map(x=>x.day)), ...((s.uq||[]).filter(x=>!x.done && !uqFuera(s,x) && !pilEv(s,x)).map(x=>x.day)), ...(s.under||[]).filter(x=>!x.played && !underSkip(s,x.key)).map(x=>x.day)];
   { const I=urI(s); if(I && !I.played) days.push(I.date); }
   if(!s.uqInit) days.push(d0);
   s.activeKeys.forEach(k=>{ const L=s.leagues[k]; if(!L||L.finished||pil(k)||isWS(k)||L.played>=nJ(k)-1||(L.uaChk&&L.uaChk[L.played])) return; const nd=L.dates.slice().sort((a,b)=>a-b)[L.played]; if(nd!=null) days.push(Math.max(d0, nd-5)); });
@@ -7637,10 +7599,10 @@ function nextStopDay(s){
 }
 function dayEventInfo(s, d){
   const e=eventsByDay(s)[d]; if(e) return {cls:'fms', color:ldef(e.key).badge, label:e.key===INTL.key?'INTL':ldef(e.key).short+' J'+e.j};
-  const r=rbByDay(s)[d]; if(r) return {cls:'rb'+(r.key===RB_INT.key?' int':''), color:null, label:'RB '+rbdef(r.key).short};
+  const r=rbByDay(s)[d]; if(r && (r.key===RB_INT.key || verT('para'))) return {cls:'rb'+(r.key===RB_INT.key?' int':''), color:null, label:'RB '+rbdef(r.key).short};
   { const I=urI(s); if(I && I.date===d) return {cls:'fms', color:INTL.badge, label:'INTL'}; }
   if(rbOn(s) && d===s.rb.inter.voteDay) return {cls:'vote', color:null, label:'Votación'};
-  const u=underByDay(s)[d]; if(u && isReg(u.key)) return {cls:'rb reg', color:null, label:udef(u.key).short}; if(u) return {cls:'under', color:udef(u.key).color, label:udef(u.key).short};
+  const u=verT('para') && underByDay(s)[d]; if(u && isReg(u.key)) return {cls:'rb reg', color:null, label:udef(u.key).short}; if(u) return {cls:'under', color:udef(u.key).color, label:udef(u.key).short};
   const fk=fuByDay(s)[d]; if(fk) return {cls:'fms', color:ldef(fk).badge, label:fuDef(fk).name};
   return null;
 }
@@ -7782,7 +7744,7 @@ function simGoals(s){ const G=[], add=(t,d,ic)=>{ if(d!=null && d>s.day) G.push(
   const I=simIntl(s), R=simRbInt(s); if(R) add(RB_INT.name, R.day, im(RB_LOGO)); if(I) add(INTL.name, I.date, im(LOGOS[INTL.key]));
   return G.sort((a,b)=>a.d-b.d); }
 function simMonths(s){ const y=s.year, L=[]; for(let i=0;i<12;i++){ const m=mAt(i), d=monthEndDay(y,m)+1; if(d>s.day+1 && d<daysInYear(y)) L.push({t:MESES[m].toLowerCase(), d}); } return L; }
-function openSim(){ const s=cur(); if(!s || s.phase!=='live' || CAL_ANIM || SHOW) return; const y=s.year, P=simPref(), M=simMonths(s), q=state.ui.simGoal, sg=q && q.y===y && q.d>s.day ? q : null;
+function openSim(){ const s=cur(); if(!s || s.phase!=='live' || CAL_ANIM || SHOW) return; const y=s.year, P=simPref(), M=simMonths(s), q=state.ui.simGoal, sg=q && q.y===y && q.d>s.day ? q : null, mas=!!state.ui.simMas;
   const B=(ic,t,sub,go,c)=>`<button class="btn sim-g ${c||''}" onclick="${go}"><span class="sim-i">${ic}</span><span><b>${t}</b><small>${sub}</small></span></button>`;
   const O=(k,t)=>`<button class="seg ${P[k]?'on':''}" aria-pressed="${!!P[k]}" onclick="simOpt('${k}')">${P[k]?'✓ ':''}${t}</button>`;
   openModal(`<h3>Simular</h3><p class="step-note sim-in">El calendario avanza solo y resuelve lo que haya por el camino. Al terminar te enseña qué ha pasado.</p>
@@ -7790,11 +7752,11 @@ function openSim(){ const s=cur(); if(!s || s.phase!=='live' || CAL_ANIM || SHOW
       ${sg?B(SIM_SVG, `Seguir hasta ${sg.t}`, fmtDay(y,Math.min(sg.d,daysInYear(y)-1)), 'simGo()', 'primary'):''}
       ${simGoals(s).map(g=>B(g.ic, esc(g.t), fmtDay(y,g.d), `simRun(${g.d},'${esc(g.t)}')`)).join('')}
       ${B('🏁','El final de la temporada', `Se cierra ${yl(y)}`, 'simEndAsk()')}
-      ${B('⏩','Varias temporadas', 'De 2 a 10 seguidas', 'simAniosAsk(3)')}</div>
-    ${M.length?`<div class="sim-t">Hasta el final de…</div><div class="sim-m">${M.map(x=>`<button class="seg" onclick="simRun(${x.d},'el final de ${x.t}')">${x.t}</button>`).join('')}</div>`:''}
-    <div class="sim-p"><div class="sim-t">Párate antes de…</div><div class="sim-m">${O('intl','Los dos Internacionales')}${O('mia','Mis jornadas')}${O('dec','Lo que tenga que decidir yo')}</div></div>
+      ${mas?B('⏩','Varias temporadas', 'De 2 a 10 seguidas', 'simAniosAsk(3)'):''}</div>
+    ${!mas?'':`${M.length?`<div class="sim-t">Hasta el final de…</div><div class="sim-m">${M.map(x=>`<button class="seg" onclick="simRun(${x.d},'el final de ${x.t}')">${x.t}</button>`).join('')}</div>`:''}
+    <div class="sim-p"><div class="sim-t">Párate antes de…</div><div class="sim-m">${O('intl','Los dos Internacionales')}${O('mia','Mis jornadas')}${O('dec','Lo que tenga que decidir yo')}</div></div>`}
     <p class="step-note" style="margin:8px 0 0">${P.dec?'Se para cuando haya cruces, votaciones, sustitutos o imprevistos.':'Los cruces, las votaciones, los sustitutos y los imprevistos los decide el juego.'}</p>
-    <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancelar</button></div>`, 'sim'); }
+    <div class="modal-actions"><button class="btn sim-mas" aria-expanded="${mas}" onclick="state.ui.simMas=!state.ui.simMas; openSim()">Más opciones ${mas?'▴':'▾'}</button><button class="btn" onclick="closeModal()">Cancelar</button></div>`, 'sim'); }
 function simOpt(k){ const P=simPref(); P[k]=!P[k]; save(); openSim(); }
 function simGo(){ const q=state.ui.simGoal; if(q) simRun(q.d, q.t); }
 function simEndAsk(){ const s=cur(); openModal(`<h3>Simular hasta el final de la temporada</h3><p class="step-note">Se jugarán todas las fechas que quedan y se cerrará la temporada ${yl(s.year)}.${simPref().intl && (simIntl(s)||simRbInt(s))?' Por el camino se para antes de los Internacionales, como has elegido.':''}</p>${simRed()?`<p class="neg-v" style="margin:8px 0 0">⚠️ Ahora mismo estás en negativo (${money(state.company.money)}). ${SIM_RED}</p>`:''}
@@ -7836,7 +7798,7 @@ function simEnd(r){ const s=r.s, d1=daysInYear(s.year); SIM=null; CAL_ANIM=null;
   r.money1=state.company.money; SIM_ULT=r; if(SIM_T){ simTFin(r); return; } save(); render(); if(s.phase==='done'){ showSummary(); return; }
   if(r.err) toast('Ha fallado algo al simular ese día. Sigue con «Próxima fecha».'); simReport(r); }
 // qué se juega hoy
-function simToday(s){ const d=s.day, e=eventsByDay(s)[d], I=simIntl(s), R=rbByDay(s)[d], u=underByDay(s)[d]; return I && I.date===d ? INTL.name : e ? simJ(e) : R ? (R.key===RB_INT.key?RB_INT.name:rbdef(R.key).name) : u && !u.played && underStar(u.key) ? udef(u.key).name : null; }
+function simToday(s){ const d=s.day, e=eventsByDay(s)[d], I=simIntl(s), R=rbByDay(s)[d], u=underByDay(s)[d]; return I && I.date===d ? INTL.name : e ? simJ(e) : R && (R.key===RB_INT.key || verT('para')) ? rbdef(R.key).name : verT('para') && u && !u.played && underStar(u.key) ? udef(u.key).name : null; }
 function simAsk(p){ const L=p.key && ldef(p.key).name; return p.pause===true ? `elegir los cruces de la ${simJ(p)}` : p.pause==='vote' ? 'votar los comodines de Red Bull' : p.pause==='replace' ? `buscar sustituto en ${L}` : p.pause==='ivote' ? 'votar las últimas plazas del Internacional' : p.pause==='ijud' ? 'elegir a los jueces del Internacional' : p.pause==='ispk' ? 'elegir a los speakers del Internacional' : 'responder a un imprevisto'; }
 function simUlt(){ const r=SIM_ULT, s=r&&r.s; if(!s || s!==cur()) return; openModal(`<h3>Qué ha pasado</h3><div class="sim-k"><span>${fmtDay(s.year,r.from)} → final de la temporada</span></div>${infCuerpo(r)}<div class="modal-actions"><button class="btn primary" onclick="showSummary(true)">Volver al resumen</button></div>`, 'sim con-inf'); }
 function simReport(r){ const s=r.s, dm=state.company.money-r.money, dr=state.company.reputation-r.rep, n=s.day-r.from, hoy=!r.pause && simToday(s), sg=(x,t)=>`<span class="${x<0?'neg-v':x>0?'pos-v':''}"><b>${x<0?'−':x>0?'+':''}${t}</b></span>`;
@@ -8025,6 +7987,98 @@ function pilBarra(s){ const K=s.activeKeys.filter(k=>!s.leagues[k].finished); if
 // al terminar de montar las ligas: quién las lleva durante la temporada
 function pilFila(K){ const on=K.every(pil); return `<div class="pil ${on?'on':''}" id="pilFila"><div class="pil-h"><div><b>Durante la temporada</b><small>¿Quién elige los cruces y resuelve lo que vaya pasando?</small></div>${pilSwitch(on,`pilFilaPon('${K.join()}',true)`,`pilFilaPon('${K.join()}',false)`,'Yo','El juego')}</div></div>`; }
 function pilFilaPon(K, v){ K=K.split(','); K.forEach(k=>pilPon(k,v)); save(); const e=document.getElementById('pilFila'); if(e) e.outerHTML=pilFila(K); }
+/* =========================================================================
+   LO TUYO PRIMERO: el juego solo te para en tus ligas y en los dos Internacionales, y las pantallas enseñan lo tuyo. Lo demás se juega igual
+   y está a un toque. Lo que dejes abierto se guarda con la partida: para (en qué te para), fechas, noti (noticias) y cal (calendario)
+========================================================================= */
+function verT(k){ const c=state.company; return !!(c && c.ver && c.ver[k]); }
+function verPon(k, v){ const c=state.company; if(!c) return; c.ver=c.ver||{}; if(v) c.ver[k]=1; else delete c.ver[k]; render(); }
+function verB(k, mas, menos){ const on=verT(k); return `<button class="btn small" id="ver_${k}" aria-pressed="${on}" onclick="verPon('${k}',${on?0:1})">${on?menos:mas}</button>`; }
+// de quienes se retiran, solo te paran los de tus ligas; de los demás te enteras por las noticias
+function uqFuera(s, u){ return u.type==='retnews' && !verT('para') && !signedLeagueOf(s,u.fid); }
+// si has pedido saltarte una under o un regional: te dice quién ha ganado o qué puntos de ascenso reparte
+function underAviso(s, e){ if(!e.played) return; const nm=udef(e.key).name+(e.n?' #'+e.n:''), di=t=>setTimeout(()=>toast(t), 80);
+  if(isReg(e.key)){ if(s.skipReg) di(`🎟️ ${nm}: ${e.c.flatMap(c=>c.q).map(fname).joinY()} se clasifican.`); return; }
+  if(!s.skipUnder) return; if(ascOf(s).mode==='rank' && ascGainRows(s,e).length){ s.ascPop={key:e.key, day:e.day}; return; }
+  if(!underStar(e.key)) di(e.battles ? `🟢 ${nm}: ganan ${e.battles.map(m=>fname(m.result.winner)).join(', ')}.` : `🟢 ${underWin(e)} gana${(e.champs||[]).length>1?'n':''} ${laC(nm)}.`); }
+// quién ha estado en tus ligas esta temporada, por su nombre, que es lo que sale en las noticias
+function misMcs(s){ const S=new Set(); s.activeKeys.forEach(k=>{ const L=s.leagues[k]; if(!L) return; L.competitors.forEach(id=>S.add(id)); (L.rounds||[]).flat().forEach(m=>{ if(m && !m.ep){ S.add(m.a); S.add(m.b); } }); }); return new Set([...S].filter(id=>fby(id)).map(fname)); }
+// ¿esta noticia es de lo tuyo? Se mira al enseñarla, así vale también para las partidas de antes
+function notiMia(s, n, M){ const t=String(n.text), p=t.replace(/<[^>]+>/g,'').trim();
+  if(n.type==='ur') return false;
+  if(n.type==='rb') return p.startsWith('🗳️') || p.startsWith('💔') || (p.startsWith('🏆') && p.includes(`de la ${RB_INT.name}`));
+  if(p.startsWith('🆕 Urban Roosters') || p.startsWith('Red Bull anuncia')) return false;
+  if(p.startsWith('🔙') || (p.startsWith('🎤') && /deja las batallas|última temporada|Se despiden/.test(p))){ M=M||misMcs(s); return [...t.matchAll(/<b>(.*?)<\/b>/g)].some(m=>M.has(m[1])); }
+  return true; }
+function notiHtml(s){ const all=verT('noti'), M=misMcs(s), L=all ? s.log.slice(0,25) : s.log.filter(n=>notiMia(s,n,M)).slice(0,4);
+  return `<div class="section-title"><h2>${all?'Noticias':'Noticias de tus ligas'}</h2></div>${L.length?`<div class="news">${L.map(n=>`<div class="news-item ${n.type}"><span class="nd">${fmtDay(s.year,Math.max(0,n.day))}</span><span>${n.text}</span></div>`).join('')}</div>`:'<div class="step-note">Aún no ha pasado nada.</div>'}${all||s.log.length>L.length?`<div class="ver-l">${verB('noti','Ver todas las noticias','Ver solo las de mis ligas')}</div>`:''}`; }
+function fechasHtml(s){ return `<div class="section-title"><h2>${verT('fechas')?'Próximas fechas':'Tus próximas fechas'}</h2></div>${nextDatesHtml(s)}<div class="ver-l">${verB('fechas','Ver también Red Bull y las demás','Ver solo lo mío')}</div>`; }
+// qué se juega ese día fuera de tus ligas: al poner tus fechas, esos días están cogidos
+function diaDe(s, d){ const r=rbEventsList(s).find(e=>e.day===d), u=(s.under||[]).find(e=>e.day===d || e.j1d===d); return r ? `la ${rbdef(r.key).name}` : u ? laC(udef(u.key).name) : null; }
+// en la página de Red Bull: verlas en directo o que se jueguen solas
+function paraNota(){ const on=verT('para'); return `<div class="para-n"><span>${on?'El juego se para en cada competición para que la veas.':'Se juegan solas y te enteras por las noticias.'}</span><button class="btn small" onclick="verPon('para',${on?0:1})">${on?'Que se jueguen solas':'Quiero verlas en directo'}</button></div>`; }
+// un bloque plegado: lo de dentro solo se dibuja cuando está abierto
+function pleg(id, t, n, body){ const on=!!(state.ui.ab||{})[id]; return `<details class="pleg" id="pl_${id}" ${on?'open':''} ontoggle="plegT('${id}',this.open)"><summary>${t}${n!=null?` <span class="pleg-n">${n}</span>`:''}</summary>${on?`<div class="pleg-c">${body()}</div>`:''}</details>`; }
+function plegT(id, v){ const A=state.ui.ab||(state.ui.ab={}); if(!!A[id]===!!v) return; A[id]=!!v; render(); requestAnimationFrame(()=>{ const x=document.querySelector(`#pl_${id}>summary`); if(x) x.focus({preventScroll:true}); }); }
+
+/* ---- menú de arriba: las páginas que se usan menos van en «Más» ---- */
+function navMas(s){ return [...(s.intlEnabled || s.intl.played || urI(s) ? [['intl','Internacional']] : []), ['redbull','Red Bull'], ['mvps','Records'], ['history','Historial']]; }
+function navAct(k, T){ const v=state.view.name, f=(state.view.params||{}).from; return v===k || (k==='leagues' && (v==='league' || v==='urleague')) || (k==='history' && v==='hseason') || (v==='comp' && k===(T.some(t=>t[0]===f) ? f : 'calendar')); }
+function navCierra(){ const p=document.querySelector('.nav-pop'), b=document.getElementById('navMas'); if(p) p.remove(); if(b) b.setAttribute('aria-expanded','false'); document.removeEventListener('keydown', navTecla, true); }
+function navTecla(e){ if(e.key!=='Escape') return; e.stopPropagation(); navCierra(); const b=document.getElementById('navMas'); if(b) b.focus(); }
+function navAbre(b){ if(document.querySelector('.nav-pop')){ navCierra(); return; } const T=navMas(cur()), el=document.createElement('div'); el.className='nav-pop'; el.setAttribute('role','menu'); el.onclick=e=>{ if(e.target===el) navCierra(); };   // tocar fuera también lo cierra
+  el.innerHTML=T.map(([k,l])=>`<button role="menuitem" class="${navAct(k,T)?'on':''}" onclick="navCierra(); goto('${k}')">${l}</button>`).join(''); document.body.appendChild(el);
+  const r=b.getBoundingClientRect(); el.style.top=Math.round(r.bottom+6)+'px'; el.style.left=Math.round(clamp(r.left, 8, Math.max(8,innerWidth-el.offsetWidth-8)))+'px'; b.setAttribute('aria-expanded','true'); document.addEventListener('keydown', navTecla, true); el.querySelector('button').focus({preventScroll:true}); }
+window.addEventListener('resize', navCierra);
+
+/* ---- el aviso de un logro no tapa nada que se pueda tocar: busca un hueco y, si la pantalla cambia mientras se ve, se mueve ---- */
+function achBtns(el){ const W=innerWidth, H=innerHeight, o=[]; document.querySelectorAll('button,select,input,textarea,a[href],summary,label,[onclick]').forEach(e=>{ if(el.contains(e)) return; const r=e.getBoundingClientRect(); if(!r.width || !r.height || r.bottom<=0 || r.top>=H || r.right<=0 || r.left>=W || r.width*r.height>W*H*0.5) return;
+    const q=document.elementFromPoint(clamp((r.left+r.right)/2,0,W-1), clamp((r.top+r.bottom)/2,0,H-1)); if(q && (q===e || e.contains(q))) o.push(r); }); return o; }
+function achTapa(B, x, y, w, h){ return B.reduce((a,r)=>a+Math.max(0,Math.min(x+w,r.right)-Math.max(x,r.left))*Math.max(0,Math.min(y+h,r.bottom)-Math.max(y,r.top)), 0); }
+function achSitio(el){ const w=el.offsetWidth, h=el.offsetHeight, W=innerWidth, H=innerHeight, B=achBtns(el), m=8, p=el._p; if(p && p.x+w<=W && p.y+h<=H && !achTapa(B,p.x,p.y,w,h)) return;
+  const X=[(W-w)/2, W-w-m, m], C=[]; [H-h-24, m].forEach(y=>X.forEach(x=>C.push([x,y]))); for(let y=H-h-m; y>=m; y-=12) for(const x of [...X, (W-w)/4, (W-w)*3/4]) C.push([x,y]);
+  let b=null; for(const [x,y] of C){ if(x<0 || y<0) continue; const t=achTapa(B,x,y,w,h); if(!b || t<b.t) b={x,y,t}; if(!t) break; } if(!b) return;
+  el._p=b; el.style.left=Math.round(b.x)+'px'; el.style.top=Math.round(b.y)+'px'; el.classList.toggle('arr', b.y+h/2<H/2); }
+
+/* ---- pretemporada: cómo la preparas, tus ligas y lo demás plegado. Lo que abras se guarda en la temporada hasta que empieza ---- */
+function preT(k){ const s=cur(); if(!s || s.phase!=='pre') return; const z=s.pre=s.pre||{}; if(z[k]) delete z[k]; else z[k]=1; if(!Object.keys(z).length) delete s.pre; render(); }
+function prepHtml(s, I){ const z=s.pre||{}, ok=!I.length, M=s.pilPre && s.pilPre.K.filter(k=>s.activeKeys.includes(k) && !fillNeeds(s,k)), au=!!(M && M.length && M.length===s.pilPre.K.length);
+  const t=au ? `🤖 El juego te ha montado ${M.length>3?`tus ${M.length} ligas`:M.map(k=>esc(ldef(k).name)).joinY()}` : ok ? '✅ Ya lo tienes todo listo' : '¿Cómo la preparamos?';
+  const d=au ? `${s.pilPre.g>0&&!isSandbox()?`Ha gastado ${money(s.pilPre.g)}. `:''}${ok?'Ya puedes empezar la temporada, o cambiar antes lo que quieras.':'Falta lo demás para poder empezar.'}` : ok ? 'Puedes empezar la temporada, o cambiar antes lo que quieras.' : 'Fichajes, host, DJ, jurado, patrocinadores, sedes y fechas.';
+  return `<div class="step prep ${ok?'ok':''}"><h3>${t}</h3><p class="step-note">${d}</p>
+    <div class="prep-b">${ok?`<button class="btn primary" onclick="startSeason()">Iniciar temporada ${yl(s.year)}</button>`:`<button class="btn primary" onclick="armaOpen()">✨ Que la monte el juego</button>`}<button class="btn" id="pre_yo" aria-expanded="${!!z.yo}" onclick="preT('yo')">${z.yo?'Ocultar los pasos':ok?'Cambiar algo':'Lo hago yo, paso a paso'}</button></div>
+    ${z.yo?pasosHtml(s,I):''}</div>${ok&&!z.yo?sponsorBanner():''}`; }
+// lo que le falta a una liga para estar completa
+function preFalta(s, k){ const L=s.leagues[k], n=lgSize(k,s)-L.competitors.length, j=5-jdList(s,k).length, o=[]; if(n<0) return `Sobran ${-n} fichajes`; if(n) o.push(`${n} fichaje${n===1?'':'s'}`); if(!spkList(L).length) o.push('host'); if(!L.dj) o.push('DJ'); if(j>0) o.push(j===5?'jurado':`${j} jurado${j===1?'':'s'}`); return o.length ? `Falta: ${o.joinY()}` : ''; }
+function pasosHtml(s, I){ const K=s.activeKeys, listo=rostersComplete(s), fu=k=>fuOn(s)&&!isWS(k), tot=K.reduce((a,k)=>a+nJ(k)+(fu(k)?1:0),0)+(s.intlEnabled?1:0), pu=K.reduce((a,k)=>a+s.leagues[k].dates.length+(fu(k)&&s.leagues[k].fuDate!=null?1:0),0)+(s.intlEnabled&&s.intl.date!=null?1:0);
+  const falta=K.some(k=>preFalta(s,k)), lim=sponsorSlotLimit(), of=natKeys(s).some(k=>leagueSponsors(k).slice(0,lim).some(x=>!x)) ? spState().sponsorPool.length : 0; let n=0;
+  const P=(ok,t,sub,bt,mas)=>`<div class="pz ${ok?'ok':''}"><span class="step-num">${n++, ok?'✓':n}</span><div class="pz-t"><b>${t}</b><small>${sub}</small></div>${bt?`<div class="pz-b">${bt}</div>`:''}${mas?`<div class="pz-m">${mas}</div>`:''}</div>`;
+  return `<div class="pzs">
+    ${P(!falta, 'Fichajes y staff', `Toca ${K.length>1?'cada liga':'tu liga'} para fichar a sus ${s.format==='f11'?12:10} MCs y elegir host, DJ y jurado.`, `<button class="btn small" onclick="armaOpen()">✨ ${falta?'Rellenar lo que falta':'Ver otra propuesta'}</button>${state.seasons.length>1?`<button class="btn small" onclick="repeatStaff()">🔁 Repetir staff</button>`:''}`,
+      `<div class="card-list">${K.map(k=>{ const L=s.leagues[k], f=preFalta(s,k), pay=L.competitors.reduce((a,id)=>a+(L.contracts[id]||0),0); return `<div class="tcard" onclick="goto('league',{key:'${k}',from:'dashboard'})">${leagueDot(k)}<div class="info"><div class="tname">${esc(ldef(k).name)}</div><div class="tmeta">${f||`Completa · nómina ${moneyK(pay)}`}</div></div><span class="status ${f?'pending':'done'}">${L.competitors.length}/${lgSize(k,s)}</span></div>`; }).join('')}</div>`)}
+    ${P(!of, 'Patrocinadores', of?`Tienes ${of} oferta${of===1?'':'s'} sin colocar. Pagan en cada jornada.`:'Nada pendiente.', of?`<button class="btn small" onclick="spAuto()">✨ Poner los mejores</button><button class="btn small" onclick="goto('league',{key:'${K[0]}',from:'dashboard'})">Elegir a mano</button>`:'')}
+    ${P(pu===tot && listo, 'Fechas', `${pu} de ${tot} puestas${listo?'':'. Se abre al completar los fichajes'}.`, `<button class="btn small" ${listo?`onclick="goto('calendar',{from:'dashboard'})"`:'disabled'}>Abrir calendario</button>`)}
+    ${s.intlEnabled?P(!!s.intl.sede, 'Internacional', s.intl.sede?`Se juega en ${esc(s.intl.sede)}.`:'Elige dónde se juega.', '', sedePicker()):''}
+    ${I.length?`<div class="pz-f"><span class="step-note">Falta: ${esc(I[0])}${I.length>1?` (y ${I.length-1} más)`:''}</span><button class="btn primary is-disabled" aria-disabled="true" onclick="showStartIssues()">Iniciar temporada ${yl(s.year)}</button></div>`:''}</div>`; }
+// tus ligas y, al tocar el botón, todas las que puedes coger
+function ligasHtml(s){ const K=s.activeKeys, st=state.company.stars||0, N=natKeys(s).length, lim=maxLeagues(st), todas=lim>=LEAGUES.length, tope=N>=lim && !todas, fi=tope && N>=4 && !s.intlEnabled && !isPandemic(), ab=!K.length || !!(s.pre||{}).lig, mas=tope && !fi?'Cambiar de liga':'Añadir otra liga';
+  const C=(k,sub,go)=>`<button class="ltoggle on lig-c" onclick="${go}">${leagueDot(k)}<span>${esc(ldef(k).name)}<small>${sub}</small></span></button>`;
+  const mis=ab?'':K.map(k=>C(k, `Activa · ${s.leagues[k].competitors.length}/${lgSize(k,s)} fichajes`, `goto('league',{key:'${k}',from:'dashboard'})`)).join('')+(s.intlEnabled?C(INTL.key, `Activo · ${s.intl.sede?esc(s.intl.sede):'sin sede'}`, `goto('intl',{from:'dashboard'})`):'');
+  return `<div class="step"><h3 class="lig-t">${K.length?'Tus ligas':'Elige tu liga'}</h3>${mis?`<div class="league-toggle-grid">${mis}</div>`:''}
+    ${ab?`<div class="lig-p"><div class="lig-h"><b>${K.length?mas:'¿Cuál quieres llevar?'}</b><span class="counter"><span class="n">${N}</span>/${lim}</span><span class="step-note">${todas?'Puedes llevar todas a la vez.':fi?`Con ${st}★ no caben más, pero ya puedes añadir la FMS Internacional.`:tope?`Con ${st}★ no caben más: quita una para coger otra.`:''}</span>${K.length?`<button class="btn small" id="pre_lig" aria-expanded="true" onclick="preT('lig')">Listo</button>`:''}</div>${urNewHtml(s)}
+    <div class="league-toggle-grid">${LEAGUES.filter(l=>!l.opt).map(l=>lgToggle(s,l,lim)).join('')}
+      ${isPandemic()?'':`<button class="ltoggle ${s.intlEnabled?'on':''} ${N<4?'locked':''}" onclick="toggleIntl()" aria-pressed="${!!s.intlEnabled}">${leagueDot(INTL.key)}<span>${INTL.name}<small>${N<4?'Requiere 4 ligas':(s.intlEnabled?'Activo · 16 plazas':'Inactivo')}</small></span></button>
+      <button class="ltoggle ${K.includes(WS.key)?'on':''} ${st<5?'locked':''}" onclick="toggleLeague('${WS.key}')" aria-pressed="${K.includes(WS.key)}">${leagueDot(WS.key)}<span>${WS.name}<small>${st<5?'Requiere 5 estrellas':(K.includes(WS.key)?'Activa · no ocupa cupo':'Inactiva · no ocupa cupo')}</small></span></button>`}</div>
+    <div class="lg-more">Más FMS</div><div class="league-toggle-grid">${LEAGUES.filter(l=>l.opt).map(l=>lgToggle(s,l,lim)).join('')}</div>
+    ${s.intlEnabled?sedePicker():''}
+    ${ecoOn()&&K.length?`<p class="step-note" style="margin-top:8px">🎬 Producción: <b>${money(prodBase(s))}</b> por jornada de cada liga (${money(Math.round(prodBase(s)*PROD_OPT))} en las de «Más FMS»). Cada liga más la encarece en todas (hasta la sexta).</p>`:''}</div>`
+    : `<div class="lig-b"><button class="btn small" id="pre_lig" aria-expanded="false" onclick="preT('lig')">${tope && !fi?'⇄':'＋'} ${mas}</button></div>`}${ascPreInfo(s)}</div>`; }
+function paraHtml(s){ const on=verT('para'); return `<section class="op"><h3>Qué te para</h3><div class="mode-toggle" role="group" aria-label="Qué te para"><button class="seg ${on?'':'on'}" onclick="verPon('para',0)" aria-pressed="${!on}">Solo lo tuyo</button><button class="seg ${on?'on':''}" onclick="verPon('para',1)" aria-pressed="${on}">Todas las competiciones</button></div>
+    <p class="step-note" style="margin-top:8px">${on?'El juego también se para en cada Red Bull y en las competiciones grandes.':'El juego se para en tus ligas y en los dos Internacionales. Red Bull, las under y las demás se juegan solas y salen en las noticias.'}</p>
+    ${on?`<label class="asc-vom ${s.skipUnder?'on':''}"><input type="checkbox" ${s.skipUnder?'checked':''} onchange="toggleSkipUnder()"> <b>⏭️ Saltar las under pequeñas</b><small>De la Cuna de Oro, General Rap, BDM, Monster Fu y parecidas solo te dirá quién ha ganado.</small></label>
+    ${(s.under||[]).some(e=>isReg(e.key))?`<label class="asc-vom ${s.skipReg?'on':''}"><input type="checkbox" ${s.skipReg?'checked':''} onchange="toggleSkipReg()"> <b>⏭️ Saltar los regionales de Red Bull</b><small>Solo te dirá quién se clasifica para la nacional.</small></label>`:''}`:''}</section>`; }
+function masHtml(s){ const ab=!!(s.pre||{}).mas, ur=urPanel(s); return `<div class="step mas-c"><button class="mas-h" id="pre_mas" aria-expanded="${ab}" onclick="preT('mas')"><span><b>Más opciones</b><small>Formato, ascenso${ur?', qué te para y las FMS de Urban Roosters':' y qué te para'}.</small></span><i>${ab?'Cerrar ▴':'Abrir ▾'}</i></button>${ab?`<div class="mas-op">${formatoHtml(s)}${renderAscStep(s)}${paraHtml(s)}${ur?`<section class="op"><h3>Las FMS de Urban Roosters</h3>${ur}</section>`:''}</div>`:''}</div>`; }
+function renderPreseason(s){ natKeys(s).forEach(k=>leagueSponsors(k)); const I=preseasonIssues(s); return `<div class="section-title"><h2>Pretemporada</h2></div><div class="steps">${s.activeKeys.length?prepHtml(s,I):''}${ligasHtml(s)}${masHtml(s)}</div>`; }
 /* ---------- elección de enfrentamientos ---------- */
 function renderModeToggle(key){
   const L=cur().leagues[key];
@@ -8912,7 +8966,7 @@ function luResult(lu, isI){
 
 /* ---- tutorial tras la primera competición Under ---- */
 function underTutQueue(key, winners){
-  const c=state.company; if(!c) return; if(!c.tut) c.tut={}; if(c.tut.under) return;
+  const c=state.company; if(!c || !verT('para')) return; if(!c.tut) c.tut={}; if(c.tut.under) return;
   c.tut.under=true; state.ui.tutQ={t:'under', key, ids:winners.slice()};
 }
 function tutTick(){
@@ -10028,6 +10082,7 @@ function openSettings(){
       <button class="set-item ${state.company&&isPandemic()?'locked':''}" onclick="state.ui.edQ=''; openEditor()"><span class="set-ic">${state.company&&isPandemic()?'🔒':'✏️'}</span><span><b>Modo editor</b><small>${state.company&&isPandemic()?'Bloqueado en el modo Pandemia':state.company?'Cambia nivel, fama, hype y estilo de los freestylers. A los creados por ti también el nombre y la foto':'Edita el nombre, la foto y el estilo de tus competidores creados. Carga una partida para editar a todos'}</small></span></button>
       ${fsAvailable()?`<button class="set-item" onclick="toggleFullscreen(); setTimeout(openSettings,250)"><span class="set-ic">🖥️</span><span><b>Pantalla completa: ${fsOn()?'activada':'desactivada'}</b><small>${fsOn()?'Pulsa para salir':'Pulsa para activarla'} · también con la tecla F11</small></span></button>`:''}
       <button class="set-item" onclick="openAchievements(true)"><span class="set-ic">${achImg(28)}</span><span><b>Logros</b><small>${achDone().length} de ${ACHIEVEMENTS.length} desbloqueados</small></span></button>
+      ${state.company?`<button class="set-item" onclick="verPon('para',${verT('para')?0:1}); openSettings()"><span class="set-ic">✋</span><span><b>Qué te para: ${verT('para')?'todas las competiciones':'solo lo tuyo'}</b><small>${verT('para')?'El juego se para en todo: también en cada Red Bull y en las competiciones grandes. Pulsa para que esas se jueguen solas':'Tus ligas y los dos Internacionales. Red Bull y las demás se juegan solas y salen en las noticias. Pulsa para verlas en directo'}</small></span></button>`:''}
       ${state.company?`<button class="set-item" onclick="setOldC(${!state.company.oldC}); openSettings()"><span class="set-ic">🕰️</span><span><b>Competiciones que ya no se celebran: ${state.company.oldC?'sí':'no'}</b><small>${state.company.oldC?'God Level, Ghetto Dreams League, El Club de la Pelea y la Copa Federación vuelven a jugarse en esta partida':'God Level, Ghetto Dreams League, El Club de la Pelea y la Copa Federación solo están en el palmarés. Pulsa para recuperarlas'}</small></span></button>`:''}
       <button class="set-item" onclick="openAddFS()"><span class="set-ic">➕</span><span><b>Añadir competidor</b><small>Crea un freestyler nuevo con su nacionalidad, foto y estilo</small></span></button>
       ${state.company?`<button class="set-item" onclick="exportGame()"><span class="set-ic">💾</span><span><b>Exportar partida</b><small>Descarga un archivo .json con toda la partida. Puedes importarlo desde "Cargar partida" (también en otro dispositivo)<br>${state.ui.saveFailed?'⚠️ El guardado automático está fallando: exporta ya':(state.ui.lastSave?`✅ Guardado automático: ${new Date(state.ui.lastSave).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}`:'')}</small></span></button>`:''}
@@ -10374,8 +10429,8 @@ function achPopup(a){ const q=window._achQ||(window._achQ=[]); q.push(a); if(q.l
 function achShowNext(){ const q=window._achQ||[]; const a=q[0]; if(!a) return;
   const el=document.createElement('div'); el.className='ach-pop';
   el.innerHTML=`<span class="ach-pop-ic">${achIcon(a,30)}</span><span class="ach-pop-tx"><small>Logro desbloqueado${a.pts?` · ${a.pts}G`:''}</small><b>${esc(a.name)}</b></span>`;
-  document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add('in'));
-  setTimeout(()=>{ el.classList.remove('in'); setTimeout(()=>{ el.remove(); q.shift(); achShowNext(); }, 450); }, 4200); }
+  document.body.appendChild(el); achSitio(el); requestAnimationFrame(()=>el.classList.add('in')); const iv=setInterval(()=>achSitio(el), 250);
+  setTimeout(()=>{ clearInterval(iv); el.classList.remove('in'); setTimeout(()=>{ el.remove(); q.shift(); achShowNext(); }, 450); }, 4200); }
 function openAchievements(fromSettings){
   const st=achStore(); const all=ACHIEVEMENTS; const done=all.filter(a=>st[a.id]);
   const pts=all.reduce((t,a)=>t+(a.pts||0),0), got=done.reduce((t,a)=>t+(a.pts||0),0); const pct=all.length?Math.round(done.length*100/all.length):0;
@@ -10726,28 +10781,30 @@ function ptCard(s, k){ const it=k===INTL.key; let rows, st, ur, name=ldef(k).nam
 function palVista(v){ state.ui.palVista=v; render(); }
 function palViewSw(){ const t=state.ui.palVista==='tab'?'tab':'camp', b=(k,l)=>`<button class="hs-tab ${t===k?'on':''}" aria-pressed="${t===k}" onclick="palVista('${k}')">${l}</button>`; return `<div class="hs-tabs pal-view">${b('camp','🏆 Campeones')}${b('tab','📊 Clasificaciones')}</div>`; }
 function palTablesHtml(){ const S=ptSeasons().slice().reverse(); if(!S.length) return '<div class="empty-state">Cuando empiece tu primera temporada verás aquí cómo va cada FMS. Al acabar, se queda guardado cómo terminó cada año.</div>';
-  const s=S.find(x=>x.year===state.ui.palYear) || S[0], K=ptKeys(s);
+  const s=S.find(x=>x.year===state.ui.palYear) || S[0], K=ptKeys(s), mia=k=>(s.activeKeys||[]).includes(k), U=K.filter(k=>!mia(k));
   return `<div class="hs-tabs pal-years">${S.map(x=>`<button class="hs-tab ${x===s?'on':''}" onclick="state.ui.palYear=${x.year}; render()">${yl(x.year)}${x.phase==='live'?' <small>en juego</small>':''}</button>`).join('')}</div>
-  <div class="pal-tabs">${K.map(k=>ptCard(s,k)).join('')}${ptIntl(s)?ptCard(s,INTL.key):''}</div>
+  <div class="pal-tabs">${K.filter(mia).map(k=>ptCard(s,k)).join('')}${ptIntl(s)?ptCard(s,INTL.key):''}</div>
+  ${U.length?pleg('ptur','Las de Urban Roosters',U.length,()=>`<div class="pal-tabs">${U.map(k=>ptCard(s,k)).join('')}</div>`):''}
   <p class="step-note pal-sub">Junto a los puntos, las batallas ganadas y perdidas (las réplicas cuentan). Toca una FMS para ver sus jornadas.</p>`; }
 // las temporadas de una FMS (o del Internacional), de la última a la primera
 function ptOfComp(k){ return ptSeasons().filter(s=>k===INTL.key ? !!ptIntl(s) : !!ptLeague(s,k)).reverse(); }function renderPalmares(){
   if(state.ui.palVista==='tab') return `<div class="detail-head"><h1>Palmarés</h1></div>${palViewSw()}
   <p class="step-note pal-sub">Cómo quedó cada FMS en cada temporada de tu partida, las lleves tú o Urban Roosters.</p>${palTablesHtml()}`;
   const q=nrz(state.ui.palQ||''), comps=palmaresComps();
-  const big=(t,ok,sub)=>`<div class="section-title"><h2>${t}</h2></div>${sub?`<p class="step-note pal-sub">${sub}</p>`:''}<div class="pal-grid">${comps.filter(c=>ok(c) && !compOff(c.key)).map(palCard).join('')}</div>`;
-  const mini=(t,ok,sub,ex)=>`<div class="section-title"><h2>${t}</h2></div>${sub?`<p class="step-note pal-sub">${sub}</p>`:''}${ex||''}<div class="pal-minis">${comps.filter(ok).map(c=>palMini(c)).join('')}</div>`;
+  const big=(t,ok)=>`<div class="section-title"><h2>${t}</h2></div><div class="pal-grid">${comps.filter(c=>ok(c) && !compOff(c.key)).map(palCard).join('')}</div>`;
+  const mas=(id,t,mini,ok,sub,ex)=>{ const L=comps.filter(c=>ok(c) && (mini || !compOff(c.key))); return L.length ? pleg('pal_'+id, t, L.length, ()=>`${sub?`<p class="step-note pal-sub">${sub}</p>`:''}${ex||''}<div class="${mini?'pal-minis':'pal-grid'}">${L.map(c=>mini?palMini(c):palCard(c)).join('')}</div>`) : ''; };
   const on=!!(state.company && state.company.oldC);
   let body;
   if(q.length>1){ const L=comps.map(c=>{ const R=palRows(c), hit=R.filter(e=>e.who.some(w=>palIs(w,q))); return {c, hit, ok:nrz(c.name).includes(q)||(c.kind==='hist'&&nrz(c.d.c).includes(q))}; }).filter(x=>x.ok||x.hit.length).sort((a,b)=>b.hit.length-a.hit.length);
     const n=L.reduce((a,x)=>a+(x.c.kind==='wr'?0:x.hit.length),0);
     body=L.length ? `<p class="step-note pal-sub" style="margin-top:12px">${L.length} ${L.length===1?'competición':'competiciones'}${n?` · ${n} ${n===1?'título':'títulos'}`:''}</p><div class="pal-minis">${L.map(x=>palMini(x.c,x.hit)).join('')}</div>` : '<div class="empty-state">Ninguna competición ni ningún campeón coincide con la búsqueda.</div>'; }
-  else body=big('FMS',c=>['fms','intl','fwc','fu'].includes(c.kind))+big('Red Bull Batalla',c=>c.kind==='rb'||c.kind==='rbi')+big('Grandes internacionales',c=>c.grp==='big')+big('Batallas escritas',c=>c.kind==='wr')+big('Competiciones under',c=>c.kind==='under' && !c.grp)
-    +mini('Finales nacionales',c=>c.kind==='hist'&&c.d.g==='nat','Los campeones de cada país en las competiciones internacionales.')
-    +mini('Red Bull Batalla: nacionales de antes',c=>c.kind==='hist'&&c.d.g==='rbn','Países que tuvieron su propia final nacional. Ahora se juegan el sitio en la Red Bull Sudamérica, la de Centroamérica o la de EE. UU.')
-    +mini('Ya no se celebran',c=>OLD_COMPS.has(c.key)||(c.kind==='hist'&&c.d.g==='old'),'Forman parte de la historia y no salen en el calendario: no consta ninguna edición reciente.',
+  else body=big('FMS',c=>['fms','intl','fwc','fu'].includes(c.kind))+big('Red Bull Batalla',c=>c.kind==='rb'||c.kind==='rbi')+'<div style="height:14px"></div>'
+    +mas('big','Grandes internacionales',0,c=>c.grp==='big')+mas('und','Competiciones under',0,c=>c.kind==='under' && !c.grp)+mas('wr','Batallas escritas',0,c=>c.kind==='wr')
+    +mas('nat','Finales nacionales',1,c=>c.kind==='hist'&&c.d.g==='nat','Los campeones de cada país en las competiciones internacionales.')
+    +mas('rbn','Red Bull Batalla: nacionales de antes',1,c=>c.kind==='hist'&&c.d.g==='rbn','Países que tuvieron su propia final nacional. Ahora se juegan el sitio en la Red Bull Sudamérica, la de Centroamérica o la de EE. UU.')
+    +mas('old','Ya no se celebran',1,c=>OLD_COMPS.has(c.key)||(c.kind==='hist'&&c.d.g==='old'),'Forman parte de la historia y no salen en el calendario: no consta ninguna edición reciente.',
       state.company?`<label class="old-sw"><input type="checkbox" ${on?'checked':''} onchange="setOldC(this.checked)"><span><b>Recuperarlas en mi partida</b><small>God Level, Ghetto Dreams League, El Club de la Pelea y la Copa Federación volverían a jugarse${cur()&&cur().phase!=='pre'?' desde la próxima temporada':''}.</small></span></label>`:'')
-    +mini('Otros torneos',c=>c.kind==='hist'&&c.d.g==='oth','Solo están aquí, en el palmarés: no se juegan en tu partida.')+memStrip();
+    +mas('oth','Otros torneos',1,c=>c.kind==='hist'&&c.d.g==='oth','Solo están aquí, en el palmarés: no se juegan en tu partida.')+memStrip();
   return `<div class="detail-head"><h1>Palmarés</h1></div>${palViewSw()}
   <p class="step-note pal-sub">La historia real de cada competición hasta ${realCut()-1} y, desde ahí, los campeones de tu partida. Toca una para ver el ranking de títulos y el año a año.</p>
   <input id="palQ" class="ex-q" placeholder="Buscar una competición o un campeón" value="${esc(state.ui.palQ||'')}" oninput="state.ui.palQ=this.value; render()">
@@ -11048,17 +11105,14 @@ function renderAscStep(s){
   const txt = a.mode==='rank' ? 'Ranking de ascenso: los competidores de cada país que no están en su FMS suman puntos en las under y en Red Bull. El primero sube la temporada que viene.'
     : a.mode==='under' ? `FMS Under: cada liga nacional tiene un torneo de 8 aspirantes después de su última jornada (ponlo en el calendario como una J${JORNADAS+1} / J${WS_JORNADAS+1}). El campeón sube la temporada que viene.`
     : 'Sin ascenso: solo descienden los dos últimos y eliges libremente a quién fichas.';
-  return `<div class="step ok" style="margin-top:14px;">
-    <div class="step-head"><div class="step-num">5</div><h3>Ascenso <button class="info-btn" onclick="showAscInfo()" aria-label="Cómo funciona el ascenso">i</button></h3></div>
+  return `<section class="op"><h3>Ascenso <button class="info-btn" onclick="showAscInfo()" aria-label="Cómo funciona el ascenso">i</button></h3>
     <div class="mode-toggle" role="group" aria-label="Ascenso">
       <button class="seg ${a.mode==='off'?'on':''}" onclick="setAscMode('off')">Desactivado</button>
       <button class="seg ${a.mode==='rank'?'on':''}" onclick="setAscMode('rank')">Ranking de ascenso</button>
       <button class="seg ${a.mode==='under'?'on':''} ${st<1?'locked':''}" onclick="setAscMode('under')" title="${st<1?'Se desbloquea con 1 estrella':'Torneo de ascenso al final de cada liga'}">${st<1?'🔒 ':''}FMS Under</button>
     </div>
     ${a.mode!=='off'?`<label class="asc-vom ${a.vom?'on':''}"><input type="checkbox" ${a.vom?'checked':''} onchange="toggleVom()"> <b>⚔️ Vida o muerte</b><small>El 8º de cada liga jugará un play off contra el 2º del ascenso en la J1 de la temporada que viene.</small></label>`:''}
-    <p class="step-note" style="margin-top:8px;">${txt}</p>
-    ${ascPreInfo(s)}
-  </div>`;
+    <p class="step-note" style="margin-top:8px;">${txt}</p></section>`;
 }
 // lo que trae esta temporada desde la anterior: ascendidos, empates y play offs
 function ascPreInfo(s){ const rows=[];
